@@ -1,7 +1,9 @@
 # tag: eevdf
 
-共 113 篇
+共 115 篇
 
+- [sched-20261122-009](../../2026/11/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.md) `fix/medium/under_review` — Wei Yang 的 v3 修复 `run_delay`（/proc/<tid>/schedstat 第 2 字段）统计高估：被「parked on the runqueue while blocked」的任务（proxy-exec donor 迁到 mutex owner 的 CPU，或 DELAY_DEQUEUE 睡眠者跨 CPU 迁移）在未带 `ENQUEUE_RESTORE` 重挂时，`s
+- [sched-20261122-005](../../2026/11/sched-20261122-005-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.md) `fix/medium/under_review` — Peng Huang 修 sched_ext tickless 下 RT/DL/IRQ/HW 负载平均陈旧的问题：`scx_switched_all()` 时 `scheduler_tick()` 跳过 `sched_balance_trigger()`，`__update_blocked_others()` 不再衰减这些 other-class 负载平均，它们只能依赖 `scx_tick()` 
 - [sched-20261118-023](../../2026/11/sched-20261118-023-sched-fair-avoid-transient-double-accounting-for-delayed-t.md) `fix/medium/merged_tip` — K Prateek Nayak 的 delayed-dequeue 记账修复**今日合入 tip/sched/urgent**（commit `486c3d06b902`）：delayed 任务被 delay 时 `set_delayed()` 已调整 `h_nr_runnable`，但带 `DEQUEUE_DELAYED` 的 dequeue 又在 `dequeue_hierarchy()` 里
 - [sched-20261118-022](../../2026/11/sched-20261118-022-sched-fair-make-cfs-rq-idle-the-sum-of-ancestor-tg-idle.md) `fix/medium/merged_tip` — Peter Zijlstra 的 cgroup SCHED_IDLE 抢占修复 **patch 2 今日合入 tip/sched/urgent**（commit `75545668ae0f`）：把 `cfs_rq::idle` 从「tg::idle 的拷贝」改为「所有祖先 tg::idle 之和」，使 `se_is_idle()` 能感知祖先路径上任意一层的 idle cgroup，修复单 run
 - [sched-20261118-010](../../2026/11/sched-20261118-010-sched-eevdf-fix-vprot-across-reweighting.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。

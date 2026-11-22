@@ -1,7 +1,13 @@
 # tag: sched_ext
 
-共 351 篇
+共 357 篇
 
+- [sched-20261122-008](../../2026/11/sched-20261122-008-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — Ingo Molnar 向 Linus 发 sched/urgent 修复 pull request（tip 树 `sched-urgent-2026-11-22`，顶部 commit 342fe98c34311969950fa58a840fd0b95a16c9dd），含四枚此前各自补丁系列已过 review 的正确性修复：cfs_rq::idle 处理重构（Peter Zijlstra）、del
+- [sched-20261122-007](../../2026/11/sched-20261122-007-sched-ext-block-donor-on-rt-mutex-setprio-switch-to-scx.md) `fix/medium/under_review` — Peng Huang 补 sched_ext 代理 donor 清理的一处遗漏：`scx_prepare_setscheduler()` 和 `scx_root_enable_workfn()` 都会在进入 sched_ext 前阻断 retained proxy donor，但 `rt_mutex_setprio()` 在 PI deboost 把受阻 RT/DL donor 交回 `ext_s
+- [sched-20261122-006](../../2026/11/sched-20261122-006-sched-proxy-sched-ext-skip-proxy-exec-on-scx-owner-with-hold.md) `fix/medium/under_review` — Peng Huang 修 proxy-exec 与 sched_ext 远程 DSQ 转移的竞态：当另一个 CPU 认领了 `@p->scx.holding_cpu` 并放下 DSQ 锁、切换到 `@p` 的源 rq 锁时，源 CPU 的 `find_proxy_task()` 仍可能选中这个「被认领中」的 SCX owner，迫使转移方拿到源 rq 锁后中止放置、把任务弹回 `reject_ds
+- [sched-20261122-005](../../2026/11/sched-20261122-005-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.md) `fix/medium/under_review` — Peng Huang 修 sched_ext tickless 下 RT/DL/IRQ/HW 负载平均陈旧的问题：`scx_switched_all()` 时 `scheduler_tick()` 跳过 `sched_balance_trigger()`，`__update_blocked_others()` 不再衰减这些 other-class 负载平均，它们只能依赖 `scx_tick()` 
+- [sched-20261122-004](../../2026/11/sched-20261122-004-sched-pelt-skip-dormant-cfs-util-sum-under-scx-switched-all.md) `fix/medium/under_review` — Peng Huang 修 sched_ext 全量接管下 PELT 冻结的问题：`scx_switched_all()` 时 fair 任务全部迁到 sched_ext、`rq->cfs.avg.util_sum` 停止更新并保留切换前的陈旧负载；CPU 进 idle 时 `update_idle_rq_clock_pelt()` 仍累加这份休眠负载，一旦与活跃 RT/DL 负载叠加达到阈值就把 
+- [sched-20261122-001](../../2026/11/sched-20261122-001-sched-core-pass-enqueue-rq-selected-on-initial-enqueue.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-015](../../2026/11/sched-20261121-015-sched-core-pass-enqueue-rq-selected-on-initial-enqueue.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-012](../../2026/11/sched-20261121-012-tools-sched-ext-add-arena-btf-type-tag-to-the-arena-qualifie.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-011](../../2026/11/sched-20261121-011-sched-ext-prefer-v2-kfunc-names-in-compat-bpf-h.md) `fix/low/under_review` — Ihor Solodrai 的 bpf-next v2 系列之 2/6：配合 libbpf「按原型选 kfunc 变体」的新行为，让 `compat.bpf.h` 优先解析 `___v2` kfunc 名，避免 wrapper 悄悄回退到 `___v1`（如 `scx_bpf_dsq_move_to_local()` 丢掉 `enq_flags`）。bpf-ci 机器人当日复审指出一个遗漏：`__

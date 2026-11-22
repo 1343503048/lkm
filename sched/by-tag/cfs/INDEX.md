@@ -1,7 +1,9 @@
 # tag: cfs
 
-共 359 篇
+共 361 篇
 
+- [sched-20261122-008](../../2026/11/sched-20261122-008-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — Ingo Molnar 向 Linus 发 sched/urgent 修复 pull request（tip 树 `sched-urgent-2026-11-22`，顶部 commit 342fe98c34311969950fa58a840fd0b95a16c9dd），含四枚此前各自补丁系列已过 review 的正确性修复：cfs_rq::idle 处理重构（Peter Zijlstra）、del
+- [sched-20261122-004](../../2026/11/sched-20261122-004-sched-pelt-skip-dormant-cfs-util-sum-under-scx-switched-all.md) `fix/medium/under_review` — Peng Huang 修 sched_ext 全量接管下 PELT 冻结的问题：`scx_switched_all()` 时 fair 任务全部迁到 sched_ext、`rq->cfs.avg.util_sum` 停止更新并保留切换前的陈旧负载；CPU 进 idle 时 `update_idle_rq_clock_pelt()` 仍累加这份休眠负载，一旦与活跃 RT/DL 负载叠加达到阈值就把 
 - [sched-20261121-010](../../2026/11/sched-20261121-010-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-003](../../2026/11/sched-20261121-003-sched-fair-add-to-comment.md) `fix/under_review` — Manuel Ebner 发一行注释修复，给 `SCHED_TUNABLESCALING_LOG` 默认值公式注释补上漏掉的右括号。
 - [sched-20261120-022](../../2026/11/sched-20261120-022-sched-fair-distribute-burst-woken-tasks-when-rq-depth-reache.md) `feature/stalled` — 本文为增量更新，完整脉络见下。

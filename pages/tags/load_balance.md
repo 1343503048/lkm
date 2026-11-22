@@ -2,9 +2,10 @@
 layout: default
 tag: "load_balance"
 title: "标签: load_balance"
-article_count: 225
+article_count: 226
 ---
 
+- [sched-20261122-008](/lkm/2026/11/22/sched-20261122-008-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261120-004](/lkm/2026/11/20/sched-20261120-004-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/under_review` — sched: Fix load accounting and improve imbalance calculation
 - [sched-20261120-022](/lkm/2026/11/20/sched-20261120-022-sched-fair-distribute-burst-woken-tasks-when-rq-depth-reache.html) `feature/none/stalled` — sched/fair: Distribute burst-woken tasks when rq depth reaches 3x average
 - [sched-20261119-003](/lkm/2026/11/19/sched-20261119-003-sched-core-fix-a-toctou-bug-in-sched-non-preferred-cpu-push.html) `fix/medium/under_review` — sched/core: Fix a TOCTOU bug in sched_non_preferred_cpu_push_stop()

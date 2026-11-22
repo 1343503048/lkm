@@ -1,7 +1,10 @@
 # tag: proxy_execution
 
-共 100 篇
+共 103 篇
 
+- [sched-20261122-009](../../2026/11/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.md) `fix/medium/under_review` — Wei Yang 的 v3 修复 `run_delay`（/proc/<tid>/schedstat 第 2 字段）统计高估：被「parked on the runqueue while blocked」的任务（proxy-exec donor 迁到 mutex owner 的 CPU，或 DELAY_DEQUEUE 睡眠者跨 CPU 迁移）在未带 `ENQUEUE_RESTORE` 重挂时，`s
+- [sched-20261122-007](../../2026/11/sched-20261122-007-sched-ext-block-donor-on-rt-mutex-setprio-switch-to-scx.md) `fix/medium/under_review` — Peng Huang 补 sched_ext 代理 donor 清理的一处遗漏：`scx_prepare_setscheduler()` 和 `scx_root_enable_workfn()` 都会在进入 sched_ext 前阻断 retained proxy donor，但 `rt_mutex_setprio()` 在 PI deboost 把受阻 RT/DL donor 交回 `ext_s
+- [sched-20261122-006](../../2026/11/sched-20261122-006-sched-proxy-sched-ext-skip-proxy-exec-on-scx-owner-with-hold.md) `fix/medium/under_review` — Peng Huang 修 proxy-exec 与 sched_ext 远程 DSQ 转移的竞态：当另一个 CPU 认领了 `@p->scx.holding_cpu` 并放下 DSQ 锁、切换到 `@p` 的源 rq 锁时，源 CPU 的 `find_proxy_task()` 仍可能选中这个「被认领中」的 SCX owner，迫使转移方拿到源 rq 锁后中止放置、把任务弹回 `reject_ds
 - [sched-20261103-008](../../2026/11/sched-20261103-008-proxy-reset-donor-warning-from-sched-proxy-block-task-when-p.md) `bug/low/under_review` — Tejun Heo 报告 proxy execution 的一个 WARN：`sched_proxy_block_task()` 在 p 同时是 donor 时无条件调 `proxy_reset_donor()`，而后者 `WARN_ON_ONCE(rq->donor == rq->curr)` 会在 p 既是 curr 又是 donor 时触发。可在一分钟内复现，但作者称「除此之外运行中没有别的
 - [sched-20261103-007](../../2026/11/sched-20261103-007-sched-core-don-t-lower-rq-next-class-in-proxy-reset-donor.md) `fix/medium/under_review` — Tejun Heo 的 proxy execution urgent 修复：`proxy_reset_donor()` 无条件把 `rq->next_class` 设为 `rq->curr` 的类，会在「pick 掉锁后」窗口里把 RT wakeup 抬高过的 `next_class` 压低回 ext，导致 RT 任务要等下一次 schedule 才运行。修复改为只在 `curr->sched_c
 - [sched-20261102-016](../../2026/11/sched-20261102-016-sched-ext-fix-stale-pick-when-the-donor-changes-during-dispa.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见 related_articles。

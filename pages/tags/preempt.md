@@ -2,9 +2,10 @@
 layout: default
 tag: "preempt"
 title: "标签: preempt"
-article_count: 89
+article_count: 90
 ---
 
+- [sched-20261122-003](/lkm/2026/11/22/sched-20261122-003-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
 - [sched-20261121-002](/lkm/2026/11/21/sched-20261121-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
 - [sched-20261121-004](/lkm/2026/11/21/sched-20261121-004-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted
 - [sched-20261121-005](/lkm/2026/11/21/sched-20261121-005-tracing-sched-add-irq-preemption-lifecycle-tracepoints.html) `discussion/none/rfc` — tracing/sched: Add IRQ preemption lifecycle tracepoints

@@ -2,9 +2,11 @@
 layout: default
 tag: "eevdf"
 title: "标签: eevdf"
-article_count: 113
+article_count: 115
 ---
 
+- [sched-20261122-005](/lkm/2026/11/22/sched-20261122-005-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/under_review` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry
+- [sched-20261122-009](/lkm/2026/11/22/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.html) `fix/medium/under_review` — sched/stats: Fix run_delay over-count for tasks parked on the runqueue while blocked
 - [sched-20261118-005](/lkm/2026/11/18/sched-20261118-005-improving-latency-of-short-slice-tasks.html) `feature/none/under_review` — Improving latency of short slice tasks
 - [sched-20261118-010](/lkm/2026/11/18/sched-20261118-010-sched-eevdf-fix-vprot-across-reweighting.html) `fix/medium/under_review` — sched/eevdf: Fix vprot across reweighting
 - [sched-20261118-022](/lkm/2026/11/18/sched-20261118-022-sched-fair-make-cfs-rq-idle-the-sum-of-ancestor-tg-idle.html) `fix/medium/merged_tip` — sched/fair: Make cfs_rq::idle the sum of ancestor tg::idle

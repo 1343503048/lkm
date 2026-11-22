@@ -2,9 +2,12 @@
 layout: default
 tag: "proxy_execution"
 title: "标签: proxy_execution"
-article_count: 100
+article_count: 103
 ---
 
+- [sched-20261122-006](/lkm/2026/11/22/sched-20261122-006-sched-proxy-sched-ext-skip-proxy-exec-on-scx-owner-with-hold.html) `fix/medium/under_review` — sched/proxy, sched_ext: Skip proxy-exec on SCX owner with holding_cpu
+- [sched-20261122-007](/lkm/2026/11/22/sched-20261122-007-sched-ext-block-donor-on-rt-mutex-setprio-switch-to-scx.html) `fix/medium/under_review` — sched_ext: Block donor on rt_mutex_setprio() switch to SCX
+- [sched-20261122-009](/lkm/2026/11/22/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.html) `fix/medium/under_review` — sched/stats: Fix run_delay over-count for tasks parked on the runqueue while blocked
 - [sched-20261103-007](/lkm/2026/11/03/sched-20261103-007-sched-core-don-t-lower-rq-next-class-in-proxy-reset-donor.html) `fix/medium/under_review` — sched/core: Don't lower rq->next_class in proxy_reset_donor()
 - [sched-20261103-008](/lkm/2026/11/03/sched-20261103-008-proxy-reset-donor-warning-from-sched-proxy-block-task-when-p.html) `bug/low/under_review` — proxy_reset_donor() warning from sched_proxy_block_task() when p is curr
 - [sched-20261102-012](/lkm/2026/11/02/sched-20261102-012-sched-stats-fix-run-delay-over-count-for-proxy-migrated-bloc.html) `fix/medium/under_review` — sched/stats: Fix run_delay over-count for proxy-migrated blocked donors

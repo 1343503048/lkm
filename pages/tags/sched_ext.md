@@ -2,9 +2,15 @@
 layout: default
 tag: "sched_ext"
 title: "标签: sched_ext"
-article_count: 351
+article_count: 357
 ---
 
+- [sched-20261122-001](/lkm/2026/11/22/sched-20261122-001-sched-core-pass-enqueue-rq-selected-on-initial-enqueue.html) `fix/medium/merged_tip` — sched/core: Pass ENQUEUE_RQ_SELECTED on initial enqueue
+- [sched-20261122-004](/lkm/2026/11/22/sched-20261122-004-sched-pelt-skip-dormant-cfs-util-sum-under-scx-switched-all.html) `fix/medium/under_review` — sched/pelt: Skip dormant cfs util_sum under scx_switched_all
+- [sched-20261122-005](/lkm/2026/11/22/sched-20261122-005-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/under_review` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry
+- [sched-20261122-006](/lkm/2026/11/22/sched-20261122-006-sched-proxy-sched-ext-skip-proxy-exec-on-scx-owner-with-hold.html) `fix/medium/under_review` — sched/proxy, sched_ext: Skip proxy-exec on SCX owner with holding_cpu
+- [sched-20261122-007](/lkm/2026/11/22/sched-20261122-007-sched-ext-block-donor-on-rt-mutex-setprio-switch-to-scx.html) `fix/medium/under_review` — sched_ext: Block donor on rt_mutex_setprio() switch to SCX
+- [sched-20261122-008](/lkm/2026/11/22/sched-20261122-008-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261121-011](/lkm/2026/11/21/sched-20261121-011-sched-ext-prefer-v2-kfunc-names-in-compat-bpf-h.html) `fix/low/under_review` — sched_ext: Prefer ___v2 kfunc names in compat.bpf.h
 - [sched-20261121-012](/lkm/2026/11/21/sched-20261121-012-tools-sched-ext-add-arena-btf-type-tag-to-the-arena-qualifie.html) `fix/low/merged_tip` — tools/sched_ext: Add "arena" BTF type tag to the __arena qualifier
 - [sched-20261121-015](/lkm/2026/11/21/sched-20261121-015-sched-core-pass-enqueue-rq-selected-on-initial-enqueue.html) `fix/medium/under_review` — sched/core: Pass ENQUEUE_RQ_SELECTED on initial enqueue
