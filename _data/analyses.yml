@@ -25,6 +25,11 @@ entries:
     url: /analysis/2026-10-sched-features-perf-analysis.html
     date: 2026-10-15
     note: 187 篇日报 · 104 系列 · 补丁代码与实测数据
+  - category: patches
+    title: 2026-11-18 ~ 12-17 · 重点补丁与特性
+    url: /analysis/2026-12-sched-features-perf-analysis.html
+    date: 2026-12-18
+    note: 528 篇日报 · 259 系列 · 补丁代码与实测数据
   - category: forums
     title: LPC 2026 · 调度与实时议题
     url: /analysis/2026-lpc-sched-topics.html

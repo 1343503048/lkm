@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-10 LKML 调度子系统：重点补丁与特性分析</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F0F2F5; --card: #FFFFFF; --fg: #1A1A2E; --muted: #6B7280;
+  --border: #E5E7EB; --accent: #2563EB; --accent-light: #DBEAFE;
+  --green: #059669; --green-light: #D1FAE5;
+  --red: #DC2626; --red-light: #FEE2E2;
+  --orange: #D97706; --orange-light: #FEF3C7;
+  --purple: #7C3AED; --purple-light: #EDE9FE;
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 17.5px; }
+body { font-family: 'IBM Plex Sans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.65; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Nav ── */
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 2rem; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.nav-brand { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+.nav-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; gap: 1.25rem; }
+.nav-links a { color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+
+/* ── Layout ── */
+.wrap { display: flex; gap: 2rem; max-width: 1240px; margin: 0 auto; padding: 2rem 2rem 4rem; align-items: flex-start; }
+.toc { width: 250px; flex-shrink: 0; position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow-y: auto; }
+.toc-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.6rem; padding-left: 0.75rem; }
+.toc a { display: block; padding: 0.3rem 0.75rem; font-size: 0.83rem; color: var(--muted); border-left: 2px solid transparent; border-radius: 0 6px 6px 0; }
+.toc a:hover { color: var(--accent); text-decoration: none; background: var(--card); }
+.toc a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-light); font-weight: 600; }
+.toc .toc-sep { margin: 0.5rem 0.75rem; border-top: 1px dashed var(--border); }
+main { flex: 1; min-width: 0; }
+
+/* ── Hero ── */
+.hero { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 2.2rem 2.4rem; box-shadow: var(--shadow); margin-bottom: 1.6rem; }
+.hero .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); font-weight: 600; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+.hero h1 { font-size: 1.7rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.6rem; }
+.hero .sub { color: var(--muted); font-size: 0.92rem; max-width: 760px; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.8rem; margin-top: 1.4rem; }
+.stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.8rem 1rem; text-align: center; }
+.stat-box .n { font-family: 'JetBrains Mono', monospace; font-size: 1.45rem; font-weight: 700; color: var(--accent); }
+.stat-box .l { font-size: 0.75rem; color: var(--muted); }
+
+/* ── Pillars ── */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-bottom: 2rem; }
+.pillar { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; box-shadow: var(--shadow); border-top: 3px solid var(--accent); }
+.pillar.p2 { border-top-color: var(--green); }
+.pillar.p3 { border-top-color: var(--purple); }
+.pillar h3 { font-size: 0.95rem; margin-bottom: 0.4rem; }
+.pillar p { font-size: 0.83rem; color: var(--muted); }
+
+/* ── Sections ── */
+section { margin-bottom: 2.2rem; scroll-margin-top: 76px; }
+.sec-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.4rem; }
+.sec-no { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 0.1rem 0.5rem; }
+h2 { font-size: 1.28rem; font-weight: 700; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.7rem; box-shadow: var(--shadow); }
+.meta-line { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.2rem 0 1rem; }
+.meta-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+.meta-chip b { color: var(--fg); font-weight: 600; }
+h3.sub { font-size: 1.02rem; font-weight: 700; margin: 1.4rem 0 0.5rem; padding-left: 0.6rem; border-left: 3px solid var(--accent); }
+h4 { font-size: 0.92rem; font-weight: 700; margin: 1.1rem 0 0.4rem; color: #374151; }
+p { margin-bottom: 0.75rem; font-size: 0.92rem; }
+ul.dash { margin: 0 0 0.75rem 1.1rem; }
+ul.dash li { margin-bottom: 0.35rem; font-size: 0.92rem; }
+
+/* badges */
+.badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 0.12rem 0.55rem; border-radius: 999px; vertical-align: middle; }
+.b-merged { background: var(--green-light); color: var(--green); }
+.b-review { background: var(--accent-light); color: var(--accent); }
+.b-rfc { background: var(--purple-light); color: var(--purple); }
+.b-high { background: var(--orange-light); color: var(--orange); }
+.b-na { background: var(--red-light); color: var(--red); }
+
+/* quotes */
+.quote { border-left: 3px solid var(--orange); background: var(--orange-light); border-radius: 0 10px 10px 0; padding: 0.7rem 1rem; margin: 0.8rem 0; font-size: 0.88rem; }
+.quote .who { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; font-style: normal; }
+.quote em { font-style: italic; }
+
+/* code — GitHub 风格 */
+.code { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; margin: 0.9rem 0; overflow: hidden; }
+.code-title { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 5px 12px; background: #f6f8fa; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; color: #57606a; border-bottom: 1px solid #d0d7de; }
+.code-title .dots { display: none; }
+.code-title .d { display: none; }
+.code pre { margin: 0; padding: 8px 0; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 14px; line-height: 1.45; color: #24292f; }
+.cl { display: block; white-space: pre; padding: 0 12px; }
+.cl.add { background: #e6ffec; color: #116329; }
+.cl.del { background: #ffebe9; color: #82071e; }
+.cl.ctx { color: #24292f; }
+.cl.cmt { color: #6e7781; font-style: italic; }
+.cl.hi  { background: #fff8c5; color: #4d2d00; }
+
+/* data table */
+table.data { width: 100%; border-collapse: collapse; margin: 0.9rem 0; font-size: 0.85rem; background: var(--card); }
+table.data th { background: var(--bg); text-align: left; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+table.data th, table.data td { padding: 0.5rem 0.8rem; border: 1px solid var(--border); }
+table.data td.num { font-family: 'JetBrains Mono', monospace; }
+.pos { color: var(--green); font-weight: 600; }
+.neg { color: var(--red); font-weight: 600; }
+
+/* metric chips */
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; margin: 0.9rem 0; }
+.metric { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 0.9rem; }
+.metric .mv { font-family: 'JetBrains Mono', monospace; font-size: 1.05rem; font-weight: 700; }
+.metric .ml { font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+.mv.g { color: var(--green); } .mv.r { color: var(--red); } .mv.b { color: var(--accent); } .mv.o { color: var(--orange); }
+
+/* bugfix cards */
+.bug-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0.9rem; }
+.bug { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; box-shadow: var(--shadow); }
+.bug h4 { margin: 0 0 0.4rem; font-size: 0.88rem; }
+.bug p { font-size: 0.82rem; color: #4B5563; margin-bottom: 0.4rem; }
+.bug .nums { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); background: var(--accent-light); border-radius: 6px; padding: 0.25rem 0.5rem; display: inline-block; }
+
+.foot-note { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px dashed var(--border); font-size: 0.8rem; color: var(--muted); }
+.verdict { background: var(--accent-light); border-radius: 10px; padding: 0.7rem 1rem; font-size: 0.88rem; margin-top: 0.9rem; }
+.verdict b { color: var(--accent); }
+
+footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+footer a { color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .toc { display: none; }
+  .wrap { padding: 1.2rem 1rem 3rem; }
+  .hero { padding: 1.5rem 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand"><span class="dot"></span> sched-lkml :: 2026-11~12 review</div>
+  <div class="nav-links">
+    <a href="../analysis/">分析中心</a>
+    <a href="../">日报首页</a>
+    <a href="https://github.com/1343503048/lkm">GitHub</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<aside class="toc">
+  <div class="toc-title">目录</div>
+  <a href="#s01">1. SIS_UTIL 回归与 Revert 之争</a>
+  <a href="#s02">2. EEVDF / fair 收尾</a>
+  <a href="#s03">3. deadline 带宽记账长跑</a>
+  <a href="#s04">4. Proxy Execution 收口</a>
+  <a href="#s05">5. sched_ext 修复潮</a>
+  <a href="#s06">6. core scheduling 正确性</a>
+  <a href="#s07">7. Cache-aware / NUMA / topology</a>
+  <a href="#s08">8. 隔离 / cpuset / uclamp / PSI</a>
+  <div class="toc-sep"></div>
+  <a href="#s09">附录：回归与高危 bug 追踪</a>
+  <a href="#s10">收尾观察</a>
+</aside>
+
+<main>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero" id="top">
+  <div class="kicker">KERNEL SCHED · LKML PERIODIC REVIEW</div>
+  <h1>2026-11-18 ~ 12-17 调度子系统：重点补丁与特性分析</h1>
+  <p class="sub">数据来源：本仓库 <code>sched/2026/11/</code> 与 <code>sched/2026/12/</code> 下 2026-11-18 ~ 2026-12-17 共 <b>528 篇</b>日报文章（去重后 259 个逻辑系列）。深析条目均引用补丁关键代码与邮件原始数据；纯正确性小修复与回归追踪见附录简报。文中 lore 链接均为邮件真实 Message-ID 直链。</p>
+  <div class="stat-row">
+    <div class="stat-box"><div class="n">259</div><div class="l">逻辑系列</div></div>
+    <div class="stat-box"><div class="n">53</div><div class="l">已 merged 系列</div></div>
+    <div class="stat-box"><div class="n">381</div><div class="l">篇次评审中</div></div>
+    <div class="stat-box"><div class="n">28</div><div class="l">深析 / 追踪条目</div></div>
+  </div>
+</div>
+
+<div class="pillars">
+  <div class="pillar">
+    <h3>① 回归治理与 EEVDF/fair 收尾</h3>
+    <p>SIS_UTIL 限流回归触发 Revert 之争，最终以 <code>max(llc_weight, 32)</code> 修复合入；h_nr_runnable 泄漏、PELT delayed wakeup、reset lag v4 等密集收尾。</p>
+  </div>
+  <div class="pillar p2">
+    <h3>② sched_ext 修复潮 + kfunc 契约</h3>
+    <p>v7.4-rc4/rc5/rc6 修复批连续合入主线；bstr OOB、KF_RCU_PROTECTED、rq-lock-sensitive kfunc 拒绝、<code>bpf_priv</code> 新接口等安全与生命周期补强。</p>
+  </div>
+  <div class="pillar p3">
+    <h3>③ DL 带宽记账长跑与 Proxy Exec 收口</h3>
+    <p>Mathieu 的 deadline 带宽记账系列 v10→v16、两批提交合入 tip/sched/core；Proxy Exec v34 sleeping/deactivated owner 处理、next_class 收敛与 core scheduling 正确性修复。</p>
+  </div>
+</div>
+
+<!-- ═══════════ SECTIONS ═══════════ -->
+<!-- ═══════════ 01 SIS_UTIL 回归与 Revert ═══════════ -->
+<section id="s01">
+  <div class="sec-head"><span class="sec-no">01</span><h2>焦点：SIS_UTIL 限流把忙碌任务留在小核——从 Revert 之争到小 LLC 修复合入</h2></div>
+  <div class="card">
+    <div class="meta-line">
+      <span class="meta-chip">回归报告 <b>Usama Arif</b>（NVIDIA）· <b>James Buck</b></span>
+      <span class="meta-chip">维护者/拍板 <b>Vincent Guittot</b>（Linaro）· <b>Andrea Righi</b> · <b>Chen Yu</b>（Intel）</span>
+      <span class="meta-chip">被回退/修正 commit <b>61ea17a63719</b></span>
+      <span class="badge b-merged">小 LLC 修复已入主线 · c8d7d8951baa</span>
+      <span class="badge b-review">Grace 大 LLC 另由后续 RFC 跟进</span>
+      <span class="meta-chip">日报 sched-20261113-001 → 20261217-002</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p><code>61ea17a63719</code>（"sched/fair: Add SIS_UTIL support to select_idle_capacity()"）把 SIS_UTIL 的扫描预算套到了 <code>select_idle_capacity()</code> 上。唤醒路径里 <code>select_idle_sibling()</code> 先检查 target、previous、recently used CPU，都没选中时非对称容量路径才调用 <code>select_idle_capacity()</code> 搜索 allowed domain；而扫描预算由聚合的 CFS utilization 推导，<b>任务唤醒时高聚合 utilization 完全可以与 idle CPU 并存</b>。预算被压到 0 时函数在搜索开始前就返回 -1，调用方随即返回 target；预算非零但很小时，扫描在到达 idle big CPU 之前就被截断。两种失效模式的共同后果都是：忙任务留 little 核、big 核空闲。</p>
+
+    <p><b>第一类（零预算跳过）</b>——Usama Arif 在 72 核 NVIDIA Grace arm64 服务器（单 LLC、无 SMT，LLC 内 capacity 仅差 1013–1024）上复现：reference 与受影响内核都观测到零扫描 hint，但 reference 忽略 hint 仍搜索 domain，受影响内核直接返回。唤醒密集型延迟敏感生产负载的分钟级 p50 延迟从 reference 的 129ms 恶化到 223ms；关掉 SIS_UTIL 后 worker 主线程聚合非自愿上下文切换率从 71.6k/s 降到 13.3k/s，重新开启又升回 73.7k/s，五分钟关闭窗口内每请求内核 CPU 时间下降 10.9%，可用分钟级 p50 样本均值为 149ms（试运行前 241ms）。</p>
+
+    <p><b>第二类（预算太短）</b>——James Buck 在 Orange Pi 6（CIX CD8180 "Sky1"，12 核 big.LITTLE arm64，单 LLC、无 SMT，CPU capacity 分别为 0-1: 1024、2-5: 279、6-7: 905、8-9: 866、10-11: 984）上报告：任务 util 约 850–1018，超过任一 capacity 的 fitting 余量，只能靠扫描找最佳 idle CPU；8/12 CPU 忙时 <code>nr_idle_scan</code> 约 6（<code>x = 7200/12 = 600</code>、<code>y = 1024 - 600² * 117² / (10000 * 1024) ≈ 543</code>、<code>nr = 12 * 543 / 1024 ≈ 6</code>），从 cpu0 起只扫到 cpu0-5，idle 的 cpu6-11 从未被检查，线程被放到 279 capacity 的 little 核后下一轮扫描又从那里开始、持续滞留；负载高于约 85% 时 <code>nr</code> 降到 1，函数直接返回 -1。随后 Christian Loehle 在 Pixel 6（无 CLS）复现同样问题（主要影响 CPU7），Vincent 在 radxa O6（7.4-rc4 + tip/sched/core）上也复现（带 SIS_UTIL 124.4 vs 运行时 <code>NO_SIS_UTIL</code> 136.3），并注意到 little 核上长跑线程要 15–20ms 才被 load balance 迁到更大核。</p>
+
+    <div class="metrics">
+      <div class="metric"><div class="mv r">+72.9%</div><div class="ml">Grace 分钟级 p50 延迟：129ms → 223ms</div></div>
+      <div class="metric"><div class="mv b">71.6k/s → 13.3k/s</div><div class="ml">关 SIS_UTIL 后非自愿上下文切换率</div></div>
+      <div class="metric"><div class="mv r">-10.9%</div><div class="ml">五分钟关闭窗口每请求内核 CPU 时间</div></div>
+      <div class="metric"><div class="mv b">-18%</div><div class="ml">Orange Pi 6 llama.cpp pp512（123.5→109.0，v6.18.64 → 7.3.5）</div></div>
+    </div>
+
+    <h3 class="sub">方案/修复：从「整体 revert」到「按 LLC 规模修扫描预算」</h3>
+    <ul class="dash">
+      <li><b>路线 A：Usama 的 revert v1（11-13）</b>——直接回退 <code>61ea17a63719</code>，恢复对 allowed domain 的搜索，同时保留 capacity、uclamp 与 SMT 选择规则及其早退逻辑；带 <code>Reported-by: Arnav Aghav</code>、<code>Fixes: 61ea17a63719</code> 并 Cc stable。副作用是 domain 内没有合适 idle CPU 时可能重新需要全量扫描、扫描 CPU 成本回升。</li>
+      <li><b>Vincent 的迟到回复（11-23）</b>——他倾向不一定整体 revert，而是给系统 util 过载判定加一个 floor（4 或 3）保留固定开销：例如 4 CPU 上 3 CPU 全忙、1 CPU 全闲时仍会尝试找 CPU，72 CPU 上 62 CPU 全忙时仍会至少试一轮；并指出 <code>util_est</code> 会放大问题——它把任务的最大值累加，结果总高于 CPU 的真实 utilization，自己有一个「为 sched_util governor 保留 util_est、但在评估系统利用率时移除」的补丁。</li>
+      <li><b>第二份报告后 Andrea 倾向 revert</b>（11-24）——同时提出这只是先保底，之后需要统一讨论对称/非对称 CPU 选择的更好策略，并 @Prateek、@Vincent 征询。</li>
+      <li><b>K Prateek Nayak 的门控方案</b>（11-25）——把 <code>{set,test}_idle_cores()</code> 扩展到 !SMT 系统作为「本 LLC 是否有 idle core」的门控（类似 <code>!get_rd_overloaded()</code>），有 idle core 时直接 bypass SIS_UTIL；Vincent 表示数月前自己测过 !SMT 的 idle_cores tracking。</li>
+      <li><b>Vincent 的小 LLC 不公平数据</b>（11-25）——预算公式按 <code>llc_weight</code> 缩放：每 LLC 12 核时平均每 CPU 利用率超过 839 就跳过扫描（此时仍有超过 2 个 CPU 的算力未用，<code>util_est</code> 令情况更糟），64 核 LLC 同样利用率仍会尝试 5 个 CPU，更大 LLC 是 10 个 CPU。</li>
+      <li><b>Chen Yu 的 <code>max(llc_weight, 32)</code> 草拟 diff</b>——把小 LLC 按虚拟 32 核 LLC 缩放扫描数、结果再限回实际 <code>llc_weight</code>；Vincent 在自己的 radxa O6 上实测确认修复回归（llc 小于 32 CPU、平均每 CPU 利用率低于约 550 时 <code>nr_idle_scan</code> 保持满值）。11-27 以 RFC 发出，11-30 以正式 PATCH 重发（补上 <code>Fixes: 61ea17a63719</code>、<code>Reported-by: James Buck</code>、<code>Closes:</code> 与常量 32 的注释）。</li>
+    </ul>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>最终合入版关键改动（kernel/sched/fair.c，+9/−2）</span><span>update_idle_cpu_scan()</span></div>
+<pre><span class="cl ctx">	/* equation [2] */</span><span class="cl add hi">	y *= max(llc_weight, 32);</span><span class="cl ctx">	do_div(y, SCHED_CAPACITY_SCALE);</span><span class="cl add hi">	y = min_t(u64, y, llc_weight);</span></pre></div>
+
+    <p>Chen Yu 同时承认：<code>&lt;=32 CPUs per LLC</code> 的修法<b>解决不了 Usama 的 72 核 Grace 回退</b>。11-27 他针对大 LLC 提出「用 idle CPU 数量作为扫描深度下限」的草拟 diff，并在 <code>update_sd_lb_stats()</code> 中统计 <code>nr_idle</code> 传入；思路上可视为 <code>has_idle_cores</code> 向非 SMT 的扩展，但只作为下限、一般情况仍尊重 SIS_UTIL hint。Vincent 的回应是「This is worth being tried, in particular for system with high number of CPUs per LLC」，但该方案在窗口内始终停留在草拟 diff，未形成正式补丁。</p>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>未发出的草拟 diff：idle CPU 数量作为扫描深度下限（11-27）</span><span>kernel/sched/fair.c</span></div>
+<pre><span class="cl add">+#define SIS_UTIL_IDLE_MIN	2</span><span class="cl add">+</span><span class="cl ctx"> static void update_idle_cpu_scan(struct lb_env *env,</span><span class="cl del">-				 unsigned long sum_util)</span><span class="cl add">+				 unsigned long sum_util,</span><span class="cl add">+				 unsigned int nr_idle)</span><span class="cl ctx"> ...</span><span class="cl ctx"> 	y *= max(llc_weight, 32);</span><span class="cl ctx"> 	do_div(y, SCHED_CAPACITY_SCALE);</span><span class="cl ctx"> 	y = min_t(u64, y, llc_weight);</span><span class="cl add">+</span><span class="cl add">+	if (nr_idle &gt; SIS_UTIL_IDLE_MIN)</span><span class="cl add hi">+		y = max_t(u64, y, nr_idle);</span></pre></div>
+
+    <div class="quote">"Your case shows that a nonzero budget can stop the scan before reaching an idle big CPU ... Given both reports, reverting the commit seems the safest thing to do for now. That would restore the previous asym search behavior and we can revisit a better consistent strategy to cover both sym and asym CPU selection later."<span class="who">— Andrea Righi（11-24，@Prateek、@Vincent）</span></div>
+
+    <p><b>合入路径</b>：Chen Yu 的补丁 12-07 由 tip-bot2 合入 <code>tip/sched/urgent</code>，commit <code>c8d7d8951baad1e88a285148ced25a6173a70c00</code>（Author Chen Yu，Committer Peter Zijlstra，<code>Fixes: 61ea17a63719</code>、<code>Reported-by: James Buck</code>、<code>Suggested-by</code>/<code>Reviewed-by</code>/<code>Tested-by</code> Vincent Guittot）；12-12 Ingo 的 <code>sched-urgent-2026-12-12</code> pull（顶部 <code>da4a6f99fd04a91f5e27b829668a726df8bbf376</code>）把它与 PELT delayed wakeup、core-wide pick、accumulate_sum 溢出三枚修复一起打包，12-13 由 pr-tracker-bot 确认合入主线（merge commit <code>368c8aaaef5e76664339c54d364cd65e0a1970b0</code>）。Usama 的 revert 补丁自始至终<b>没有被收取</b>，社区选择了「修预算公式」而非回退。</p>
+
+    <h3 class="sub">效果与数据</h3>
+    <table class="data">
+      <tr><th>nr_idle_scan before → after（Load% = util_sum / (llc_weight * 1024)）</th><th class="num">LLC=8</th><th class="num">LLC=12</th><th class="num">LLC=16</th></tr>
+      <tr><td>10% / 30%</td><td class="num">7→8</td><td class="num">11→12 / 10→12</td><td class="num">15→16 / 14→16</td></tr>
+      <tr><td>50%</td><td class="num pos">5→8</td><td class="num pos">7→12</td><td class="num pos">10→16</td></tr>
+      <tr><td>60%</td><td class="num pos">4→8</td><td class="num pos">6→12</td><td class="num pos">8→16</td></tr>
+      <tr><td>70%</td><td class="num">2→8</td><td class="num">3→10</td><td class="num">5→10</td></tr>
+      <tr><td>80%</td><td class="num">1→4</td><td class="num">1→4</td><td class="num">2→4</td></tr>
+      <tr><td>82%</td><td class="num">0→2</td><td class="num">0→2</td><td class="num">1→2</td></tr>
+      <tr><td>85% 及以上</td><td class="num">0→0</td><td class="num">0→0</td><td class="num">0→0</td></tr>
+    </table>
+
+    <table class="data">
+      <tr><th>Orange Pi 6 · llama.cpp 8 线程 Qwen2.5-1.5B Q4_K_M（pp512 / tg128 tok/s）</th><th class="num">数据</th></tr>
+      <tr><td>v6.18（对照）</td><td class="num">123.5 / 36.5</td></tr>
+      <tr><td>v7.3.5（回归）</td><td class="num neg">109.0 / 29.5</td></tr>
+      <tr><td>v7.3.5 运行时 <code>NO_SIS_UTIL</code></td><td class="num">122.1 / 35.9</td></tr>
+      <tr><td>v7.3.5 + Chen Yu 补丁（11-26 复测）</td><td class="num pos">122.0 / 35.5</td></tr>
+    </table>
+
+    <p>其他平台的验证呈现「小平台修复、大平台中性、个别平台是 trade-off」的格局：Orange Pi 6 / Radxa O6 回归消失（James Buck T-b、Vincent T-b）；AMD Milan 上 redis/mysql 无显著差异、hackbench/schbench 噪声级改善；AMD 2x128C/256T Zen4c（K Prateek Nayak）hackbench 8-groups +2.15%、16-groups +1.91%，schbench wakeup p99 多数改善（1 worker +32.00%、2 workers +66.67%），tbench/netperf 负值归为 run-to-run 波动；NVIDIA Vera（Andrea Righi）无回退，给 Tested-by + Reviewed-by。反例是 Hygon 7447v（Li kunyu，384 logical cores，共享 L3 含 8 物理核/16 逻辑 CPU）：hackbench 多组回退 7.22%–18.01%，但 schbench p99 改善 10.90%–22.54%、stream-100 Copy/Scale +30.34%/+18.86%，Chen Yu 回复称这是 trade-off。Intel 大 LLC 服务器（每 LLC 通常 ≥32 CPU）行为不变。</p>
+
+    <h3 class="sub">后续走向：72 核 Grace 由 idle-hint bypass 与 fit-margin 两条补丁接棒</h3>
+    <p>小 LLC 修复合入后，Grace 这类超大 !SMT 非对称 LLC 的回归仍在：Usama 给出 72 核 Neoverse V2（单 LLC、无 SMT、约 92% busy）数据——per-CPU util 约 870（<code>util_est</code> 约 930）、<code>nr_idle_scan</code> 为 0，只有 7% 的唤醒落到 idle CPU（6.16 时为 69%），p50 请求延迟近乎翻倍，而 CPU 每秒进入 idle 高达 33K 次——平均数掩盖了瞬时 idle。他的 follow-up RFC <code>sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems</code>（+26/−10）把 <code>update_idle_core()</code> 的维护条件从仅 <code>sched_smt_active()</code> 扩展为 <code>sched_smt_active() || sched_asym_cpucap_active()</code>，在 <code>select_idle_capacity()</code> 中仅当 <code>sched_feat(SIS_UTIL) &amp;&amp; sd-&gt;shared &amp;&amp; !has_idle_cpu</code>（<code>has_idle_cpu = !sched_smt_active() &amp;&amp; test_idle_cores(target)</code>）时才用 <code>nr_idle_scan</code> 限流，扫描未找到 idle 时 <code>set_idle_cores(target, false)</code> 恢复限制。Chen Yu 的顾虑是 72 核 !SMT 大机上 <code>has_idle_cores</code> 太容易为真、可能让全量扫描几乎常驻，但表示若 Grace 上其余负载不回退就背书该提案。</p>
+    <ul class="dash">
+      <li><b>Grace 实测（Usama，12-17）</b>：hackbench thread -g 8 idle-hit 15% → 41%、-g 16 4% → 22%、pipe -g 8 7% → 15%；schbench -m2 -t36 wake p99 715 → 563us、request p99 4600 → 3724us，与 <code>NO_SIS_UTIL</code> 基本一致。</li>
+      <li><b>Meta 生产数据（Arnav Aghav，20 台/内核、约 44h、93–96% CPU）</b>：p50 −44%、p99 −23%、requests/host +3.5%、CPU/request 不变，给 <code>Tested-by</code>；同机基准 DjangoBench p95/p99 −11%/−16%、schbench -m8 -t16 rps +24%，但 schbench -m4 -t16 wakeup p99 36 → 527us（revert <code>61ea17a63719</code> 也可见）。</li>
+      <li><b>配合的另一半：Andrea 的 <code>asym_idle_fits_cpu()</code>（+38/−8）</b>——当没有 CPU 比当前 CPU 满足 <code>capacity_greater()</code>（约 5% 余量）时即视为 fit，避免 ~20% 余量把 util 870–930 的任务在容量差 &lt;3% 的 Vera CPU 上判为「无人可 fit」。Vera 数据：schbench -m4 -t22 wake p99 910 → 31us、rps 6862 → 7134；-t44 wake p99 2209 → 69us；hackbench pipe -g8 7.21 → 5.12s。</li>
+      <li><b>两补丁必须配合</b>——Andrea 的 Vera 四列对比显示 idle-hint 单独用会让扫描重新打开却没有任何 CPU 通过 <code>util_fits_cpu()</code>、空扫整个 domain：schbench -t 22 wake p99 base 12us → idle-hint 单独 521us → 两者合用 11us，idle hit 47% → 76%；hackbench -g 8（pipe）在 idle-hint 下 2.20s → 2.25s（约 2% 小回退，作者推测来自 idle entry 更新 hint）。截至 12-17，两枚补丁均无 sched/fair 维护者 review。</li>
+    </ul>
+
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261113153157.2495664-1-usama.arif@linux.dev/">Usama revert v1</a> · <a href="https://lore.kernel.org/all/CY5P221MB09262B7D6A68954CC1B3199FBD442@CY5P221MB0926.NAMP221.PROD.OUTLOOK.COM/">James 回归报告</a> · <a href="https://lore.kernel.org/all/awWOCejxtjP12xFX@gpd4/">Andrea 倾向 revert</a> · <a href="https://lore.kernel.org/all/awlJ2Fp94knZQDxS@chenyu-dev/">Chen Yu idle-CPU floor</a> · <a href="https://lore.kernel.org/all/20261127094038.3422499-1-yu.c.chen@intel.com/">small LLC RFC</a> · <a href="https://lore.kernel.org/all/ax0e36dzV-jdR-N7@gmail.com/">12-12 pull</a> · <a href="https://lore.kernel.org/all/179709484424.1401694.11094363197389868017.pr-tracker-bot@kernel.org/">主线合并确认</a> · <a href="https://lore.kernel.org/all/20261216141724.1653121-1-usama.arif@linux.dev/">idle-hint bypass v1</a> · <a href="https://lore.kernel.org/all/20261216174419.2427463-1-arighi@nvidia.com/">fit-margin 补丁</a></p>
+  </div>
+</section>
+
+<!-- ═══════════ 10 回归与高危 bug 追踪 ═══════════ -->
+<!-- ═══════════ 02 EEVDF 与 fair 调度收尾 ═══════════ -->
+<section id="s02">
+  <div class="sec-head"><span class="sec-no">02</span><h2>EEVDF 与 fair 调度收尾：短 slice 系列、PELT 与负载记账</h2></div>
+  <div class="card">
+    <div class="meta-line">
+      <span class="meta-chip">主线作者 <b>Vincent Guittot</b>（Linaro）</span>
+      <span class="meta-chip"><b>Chuyi Zhou</b>（ByteDance）</span>
+      <span class="meta-chip"><b>Lad Prabhakar</b>（Renesas）</span>
+      <span class="meta-chip"><b>Srikar Dronamraju</b>（IBM）</span>
+      <span class="badge b-merged">merged · 0cc4c16b6375</span>
+      <span class="badge b-merged">merged · 75545668ae0f</span>
+      <span class="badge b-merged">merged · 029fd68a2633</span>
+      <span class="badge b-merged">merged · 9dc6cae4904f</span>
+      <span class="badge b-review">under review · v4 20 补丁</span>
+      <span class="meta-chip">日报 sched-20261118-020/022 · 20261128-003 · 20261207-005 · 20261214-001 · 20261217-010/017</span>
+    </div>
+
+    <h3 class="sub">背景与问题：单 runqueue 化后的「边界账」</h3>
+    <p>11-18 至 12-17 的 fair/EEVDF 主线由两条线交织：一是 Vincent Guittot 的 20 补丁短 slice 系列（v3 → v4，12-11 发出）继续打磨 lag、min-slice 选核与 fair push；二是自 <code>85570f10a4c6 ("sched/eevdf: Move to a single runqueue")</code> 落地后暴露的一批记账边界——延迟出队/延迟唤醒的 PELT 时钟归属、<code>cfs_rq::idle</code> 的祖先聚合、<code>h_nr_runnable</code> 泄漏、delayed 任务的负载口径——在 11 月下旬到 12 月上旬集中以 urgent/core 修复收口。</p>
+    <p>这些修复大多只有一行到几十行，但后果从「PELT 负载失真」一直到「176 核机器 <code>Oops: divide error</code>」「Pixel 6 约 3 倍功耗回退」。它们与短 slice 系列一起，构成了 EEVDF 从「能跑」走向「层级与时钟边界正确」的收尾阶段。</p>
+
+    <h3 class="sub">① 一行 initialiser：h_nr_runnable 泄漏如何打断 176 核机器</h3>
+    <p>11-20 回归被 Lad Prabhakar 发现：<code>486c3d06b902 ("sched/fair: Avoid transient double accounting for delayed tasks")</code> 把 <code>dequeue_hierarchy()</code> 的 <code>h_nr_runnable</code> 从「除非 delayed 否则设为 1」改成「若 delayed 则设 0」，却把 initialiser 留在 0，导致 <code>h_nr_runnable</code> 恒为 0，dequeue 非 delayed 任务时不再递减 <code>cfs_rq-&gt;h_nr_runnable</code>：</p>
+
+    <div class="code"><div class="code-title"><span>修复 diff（1 行）</span><span>kernel/sched/fair.c</span></div>
+<pre><span class="cl ctx"> static void dequeue_hierarchy(struct task_struct *p, int flags)</span><span class="cl ctx"> {</span><span class="cl ctx"> 	struct sched_entity *se = &amp;p-&gt;se;</span><span class="cl ctx"> 	bool task_throttled = flags &amp; DEQUEUE_THROTTLE;</span><span class="cl ctx"> 	int h_nr_idle = task_has_idle_policy(p);</span><span class="cl del">-	int h_nr_runnable = 0;</span><span class="cl add">+	int h_nr_runnable = 1;</span><span class="cl ctx"> 	struct cfs_rq *cfs_rq;</span><span class="cl ctx"> 	bool dequeue = true;</span></pre></div>
+
+    <p>泄漏使计数只增不减，充大 <code>se-&gt;runnable_weight</code>、扭曲 PELT runnable_avg。Vlad Poenaru 在 Meta 的 v7.4-rc4 基线内核上给出最严重后果：176-CPU x86_64 跑 1 小时 stress-ng soak，16 台机器中 <b>15 台</b>触发 <code>Oops: divide error</code>（<code>RIP: update_load_avg+0x267/0x800</code>，调用链 <code>task_tick_fair</code> → <code>hrtick</code>），而 v7.4-rc3 基线 0 台。机理是泄漏把 <code>tg-&gt;runnable_avg &gt;&gt; 10</code> 推过 <code>INT_MAX</code>，<code>tg_tasks()</code> 返回负值，经 <code>calc_concur_shares()</code> 传给 <code>clamp_t()</code> 变成 group entity weight，最终 <code>update_tg_cfs_load()</code> 的 u32 除数（由 <code>0xfff8000000000000</code> 截断）变成 0。</p>
+
+    <div class="metrics">
+      <div class="metric"><div class="mv r">15 / 16</div><div class="ml">v7.4-rc4 机器除零崩溃（v7.4-rc3 为 0）</div></div>
+      <div class="metric"><div class="mv g">200 轮 0 崩溃</div><div class="ml">手工套单行改动后的 soak</div></div>
+      <div class="metric"><div class="mv o">~3x</div><div class="ml">Pixel 6 功耗回退，修复后恢复</div></div>
+      <div class="metric"><div class="mv g">402 / 402</div><div class="ml">tip 构建通过的配置数（skip 22）</div></div>
+    </div>
+    <p>补丁由 K Prateek Nayak 给 <code>Reviewed-by</code>，Chen Yu、Christian Loehle、Alexey Charkov 给 <code>Tested-by</code>（Pixel 6 功耗、RK3576 小核簇 idle 被钉最高频均恢复），并以 <code>029fd68a263364583b6f9b34d22761acf0a3940c</code> 进入 <code>tip/sched/urgent</code>；kernel test robot 此前也确认同根因导致 stress-ng switch pipe <code>ops_per_sec</code> −33.3%。</p>
+
+    <h3 class="sub">② Vincent 的 20 补丁 v4：短 slice 任务的 lag、选核与 push</h3>
+    <p>系列目标是解决短 slice 任务的两阶段问题：放置阶段不挑 CPU、放错后又无人推走。v4（12-11 发出，20 补丁，基线 <code>be663060d1</code>）分 5 组：patch 1–4 正 lag 衰减与 wakeup 重置；5–6 per-CPU lockless <code>min_slice</code>（<code>struct rq</code> 内，[100us:100ms]）与选 CPU 的 min-slice 检查；7–12 fair 的 push 回调；13–15 push 未跑上的短任务；16–19 feec 改用 OPP cost；20 修多任务同时醒来堆叠同一 idle CPU。本周两个焦点：</p>
+    <ul class="dash">
+      <li><b>patch 03/20 <code>sched/eevdf: Reset lag at wakeup when prev CPU has been idle</code></b>：在 dequeue 路径递增 <code>idle_seq</code>，wakeup 时若 prev CPU 的 <code>idle_seq</code> 变化则清 lag。Tim Chen 追问 RT/DL 占用时 CPU 变 idle 不更新 <code>idle_seq</code>、<code>DEQUEUE_SAVE</code> 误改；K Prateek Nayak 追问 <code>tg_unthrottle_up()</code> 入队是否也应保留 lag（否则 throttle 后 cfs_rq 空闲、每次唤醒重置 lag 会一直偏向短 deadline 任务），Vincent 回「Fair enough」并透露曾在 <code>rq-&gt;nr_running</code> 与 <code>cfs_rq-&gt;h_nr_queued</code> 间摇摆，考虑把递增移到 idle 类进入 idle 处，但 forced idle 下任务 pending 时也会递增。</li>
+      <li><b>patch 01/20 <code>sched/fair: Always clear se-&gt;exec_start when migrated</code></b>：把 <code>if (flags &amp; ENQUEUE_MIGRATED) se-&gt;exec_start = 0;</code> 从 <code>enqueue_entity()</code> 上移到 <code>enqueue_task_fair()</code> 入口，覆盖迁移到 throttled cfs_rq 时被提前返回跳过的路径；补上 <code>Fixes: e1fad12dcb66 ("sched/fair: Switch to task based throttle model")</code>。Kayra Cizmeci 用 TA/TB 双 throttled 场景加两处 trace 实测确认，给 <code>Tested-by</code>。</li>
+    </ul>
+    <p>zhidao su 在 12-17 围绕 patch 03 与 throttling 的交互给出单 vCPU QEMU 实测（<code>cpu.max=1ms/100ms</code>，3 个同权重任务）：保存的 lag 取自各任务 dequeue 时刻，<code>saved=[-86285, 0, -3451]</code> 对比全体在队时的 <code>[-86285, -136183, -205603]</code>；unthrottle 逐个 <code>place_entity()</code> 会改变 V 与已放置任务 lag，约 <b>40%</b> 周期顺序翻转（<code>saved=[-9434, 0, 553706]</code> → <code>final=[-123046, -123046, 553705]</code>）。他认为等权重空树情形成立、一般情形不成立，但就本系列而言 unthrottle 路径跳过 <code>clear_entity_local_lag()</code> 的 idle shortcut 是必要的；Kayra 强调设计意图是让被 throttle 的任务带着相对全体的 V 的真实 lag 回来。patch 03 的 <code>idle_seq</code> 递增位置因此在 v4 后仍未定稿。</p>
+
+    <div class="code"><div class="code-title"><span>v4 rebase 后的 ASYM 排名（zhidao su 指出的排序冲突）</span><span>kernel/sched/fair.c</span></div>
+<pre><span class="cl ctx">} else if (fits &gt; 0 &amp;&amp; task_slice &lt; get_rq_min_slice(cpu_rq(cpu))) {</span><span class="cl ctx">	fits = ASYM_BUSY_THREAD_FITS;		/* -2 */</span><span class="cl ctx">...</span><span class="cl ctx">if (preferred_core)</span><span class="cl ctx">	fits += ASYM_IDLE_CORE_BIAS;		/* -4 -&gt; ASYM_BUSY_FITS -6 */</span></pre></div>
+
+    <p>zhidao su 指出：<code>has_idle_cores</code> 置位时，上面的叠加会让运行长 slice 的 busy CPU（−6）排在同 core 的 idle SMT sibling（<code>ASYM_IDLE_THREAD_FITS</code>，−3）之前，wakee 抢占长 slice 任务而 sibling 闲置，与该层「idle core 永远优先」的注释矛盾，建议不要把 <code>ASYM_BUSY_THREAD_FITS</code> 纳入 core bias rebase。另有 Li kunyu 提议在 <code>select_idle_cpu()</code> 末尾遍历 <code>nohz.idle_cpus_mask</code>，被 Vincent 明确否决——该 mask 在大/ NUMA 机器访问昂贵、不随每次 exit idle 更新、且已有按 NUMA/LLC 拆分的 proposal，不愿再加一个 <code>for_each</code> 循环。</p>
+
+    <div class="metrics">
+      <div class="metric"><div class="mv g">1051us → 61us</div><div class="ml">dragonboard rb5 上 4 短任务同时醒来平均延迟</div></div>
+      <div class="metric"><div class="mv g">+15–25%</div><div class="ml">hackbench pipe（process/thread）</div></div>
+      <div class="metric"><div class="mv r">+14–25%</div><div class="ml">cyclictest 99.9 分位回退（v1）</div></div>
+      <div class="metric"><div class="mv b">v4 20 补丁</div><div class="ml">12-11 发出，仍 under review</div></div>
+    </div>
+    <p>12-12 的 6 封回复还暴露了补丁级问题：lkp 报 patch 11/15 共 5 条 W=1 thread-safety-analysis warning；zhidao su 指出 patch 12 从选好目标 CPU 到 <code>set_task_cpu()</code> 之间 <code>cpu_active</code> 可被 hotplug 清掉，Vincent 回「Good catch」，拟在 v5 加 <code>cpu_active(new_cpu)</code> 或改用 <code>is_cpu_allowed()</code>；仍缺 Peter Zijlstra 对 v4 的整体 review。</p>
+
+    <h3 class="sub">③ 已合入的一行：delayed wakeup 的 PELT 时钟归属</h3>
+    <p>Chuyi Zhou 12-04 发出单行修复：任务的 PELT 平均值追踪在其所属 group 的 cfs_rq 上；启用 CFS bandwidth control 时该 runqueue 的 PELT clock 不包含被 throttled 的时间。带 delayed dequeue 标记的任务唤醒时，<code>requeue_delayed_entity()</code> 用 root cfs_rq 做 EEVDF placement，并把这个 root cfs_rq 一并传给 <code>update_load_avg()</code>；若 group 之前被 throttle 过，root clock 会把任务 <code>last_update_time</code> 推进到 group clock 之后，下一次 group 更新看到负 delta，直接重置时间戳而不累计 load。</p>
+
+    <div class="code"><div class="code-title"><span>最终合入 diff（含 Peter 顺手重命名）</span><span>kernel/sched/fair.c</span></div>
+<pre><span class="cl ctx"> static void</span><span class="cl del">-requeue_delayed_entity(struct cfs_rq *cfs_rq, struct sched_entity *se)</span><span class="cl add">+requeue_delayed_task(struct cfs_rq *cfs_rq, struct sched_entity *se)</span><span class="cl ctx"> {</span><span class="cl ctx"> ...</span><span class="cl del">-	update_load_avg(cfs_rq, se, 0);</span><span class="cl add">+	update_load_avg(cfs_rq_of(se), se, 0);</span><span class="cl ctx"> 	clear_delayed(se);</span><span class="cl ctx"> }</span></pre></div>
+
+    <p>补丁带 <code>Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")</code>。Kayra Cizmeci 给 <code>Reviewed-by</code>（「Makes sense」），Peter Zijlstra 确认方案正确，并说明 <code>update_load_avg()</code> 由 <code>_entity</code> 函数沿 hierarchy 完成是常态，同时决定把函数改名为 <code>requeue_delayed_task()</code>：</p>
+    <div class="quote">“So yes; this seems right … I'll apply the patch and munge in the rename while there.”<span class="who">— Peter Zijlstra，sched 维护者（12-05 回复）</span></div>
+    <p>12-07 tip-bot2 通知合入 <code>tip/sched/urgent</code>：commit <code>0cc4c16b6375e4194f70d15f2395b2a12f466537</code>（Author Chuyi Zhou，Committer Peter Zijlstra），<code>kernel/sched/fair.c</code> +4/−4。只改 PELT 使用的 cfs_rq，不改变 placement 继续使用 root cfs_rq 的既有行为。</p>
+
+    <h3 class="sub">④ 合入收尾：idle 聚合、负载口径与默认 slice 快路径</h3>
+    <p><b>cgroup SCHED_IDLE 抢占的正确性底座</b>：Peter Zijlstra 的 patch 2 把 <code>cfs_rq::idle</code> 从「tg::idle 的拷贝」改为「所有祖先 tg::idle 之和」，使 <code>se_is_idle()</code> 能感知祖先路径上任意一层的 idle cgroup，修复单 runqueue 化后 flatten runqueue 时被忽略的 cgroup idle 抢占问题。已合入 <code>tip/sched/urgent</code>：<code>75545668ae0fd80c08fe8fd0c6799b2ba9284557</code>（AuthorDate 11-07，CommitterDate 11-18），<code>kernel/sched/fair.c</code> + <code>debug.c</code> + <code>sched.h</code> 约 +56/−35，带 <code>Fixes: 85570f10a4c6</code>，Vincent/Kayra/Josh 三方 <code>Reviewed-by</code>；此前 0-day 抓到 <code>!CONFIG_FAIR_GROUP_SCHED</code> 构建失败已随合入修复。</p>
+    <p>patch 3（idle 组之间不互相抢占）仍是 RFC：Josh Don 12-12 按 Peter 的 suggestion #1 给出 RFC diff——新增 <code>find_matching_se()</code> 与 <code>se_is_idle_local()</code>，在 <code>wakeup_preempt_sched_idle()</code> 中先把两侧 entity 上溯到共同父级下的兄弟层级，再用本地 idle 属性返回 <code>PREEMPT_WAKEUP_RESCHED/NONE/PICK</code>。Peter 11-12 的立场仍悬而未决：为 idle 任务抢占另一个 idle 任务没有意义，并建议「idle 属性应像极低权重一样暗示超长 slice」，用 EEVDF slice 机制自然实现。</p>
+
+    <p><b>负载口径与不对称组均衡</b>：Srikar Dronamraju 的 3 补丁系列在 12-07/08 合入 <code>tip/sched/core</code>（最终 hash，Committer Ingo Molnar）：<code>02846e7c35c5</code> 用 <code>cfs_h_nr_delayed()</code> 把 delayed-dequeued 任务从 <code>update_sg_lb_stats()</code> 的 <code>sum_nr_running</code> 排除，与 <code>group_runnable</code>/<code>h_nr_runnable</code> 口径一致；<code>305ff902a21e</code> 在组内 core 数不同的域改用 runnable 任务分布计算 imbalance（作者举例 Group A 2 cores/1 runnable vs Group B 4 cores/4 runnable，按 idle CPU 数会把工作错误拉向大组）；<code>3115c3686063</code> 简化 <code>cache_nice_tries</code> 初始化（默认 1，仅 <code>SD_SHARE_CPUCAPABILITY</code> → 0、<code>SD_NUMA</code> → 2）。Peter 最初对 patch 1 的 <code>h_nr_runnable</code>/<code>h_nr_queued</code> 口径疑问，最终以 <code>cfs_h_nr_delayed()</code> 明确排除回答。</p>
+
+    <p><b>默认 slice 快路径</b>：Chengfeng Lin 的 <code>sched/fair: Avoid redundant updates for unchanged default slices</code> 已合入 <code>tip/sched/core</code>（<code>9dc6cae4904ff34025704041d07c731937db10dc</code>，AuthorDate 10-19，CommitterDate 11-18，Peter committer）——此前 <code>attr.sched_runtime=0</code> 与 <code>se.slice</code> 直接比较恒不相等，未变的 <code>sched_setparam()</code> 也走完整参数更新；改为先比较 default/custom 模式再比时长，并覆盖「custom slice 恰等于默认」「遗留请求需重置隐式 uclamp」两个边界。</p>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">616.51ns → 162.39ns</div><div class="ml">i7-12700KF 每次 sched_setparam（v7.2）</div></div>
+      <div class="metric"><div class="mv b">75545668ae0f</div><div class="ml">cfs_rq::idle 祖先聚合（tip/urgent）</div></div>
+      <div class="metric"><div class="mv b">02846e7c35c5</div><div class="ml">delayed 任务排除出 sum_nr_running</div></div>
+    </div>
+
+    <h3 class="sub">其余 fair/EEVDF 动向（简报）</h3>
+    <ul class="dash">
+      <li><b>vprot 跨 reweighting 修复</b>（Kayra Cizmeci）：<code>reweight_eevdf()</code> 的 <code>on_rq</code> 分支平移/重置 <code>se-&gt;vprot</code>，<code>enqueue_task_fair()</code> 的 <code>!curr</code> 路径按 <code>task_current_donor()</code> 调 <code>cancel_protect_slice()</code>；v5 已获 Vincent <code>Reviewed-by</code>，作者 11-18 自测约 318000 次 curr reweight、其中约 48000 次存活无异常；12-09 Christian Loehle 认为非 urgent、应等下一个 merge window。</li>
+      <li><b>忽略 asym idle 选核的边际容量差</b>（Andrea Righi）：新增 <code>asym_idle_fits_cpu()</code>，当没有 CPU 比当前 <code>capacity_greater()</code>（约 5% 余量）时把 ~20% 余量判定的不 fit 仍视为 fit，避免每次唤醒退化到全 <code>sd_asym_cpucapacity</code> 扫描；Vera（2×88 核 SMT2，CPPC 999–1024）schbench m4 t22 wake p99 910→31 us、m4 t44 2209→69 us，hackbench pipe g8 7.21→5.12 s；Grace 生产实测单独使用未恢复 p50（+5%），与 idle-hint 补丁互补（后者 p50 −44%）。Usama Arif 给 <code>Tested-by</code>（Grace 无回退但很少触发），尚无 maintainer review。</li>
+      <li><b>EAS 能量估算一致性</b>（Lukasz Luba，2 补丁）：<code>find_energy_efficient_cpu()</code> 对同一 PD 的 baseline 与候选放置各自调用 <code>em_cpu_energy()</code> 独立查表，并发 EM 更新可在其中替换表，使「含任务」能量反而低于 baseline 并误判 util 变化、提前停止候选评估；新增 <code>em_perf_state_from_pd_all()</code> 按 PD 取一次快照贯穿 baseline 与所有候选。patch 1 带 <code>Fixes: 977230d5d503</code> 与 <code>Cc: stable</code>，系作者评审 Vincent v4 18/20 时发现，v1 尚无 review。</li>
+      <li><b>Domain 重建去掉逐组遍历</b>（Qiliang Yuan，v3 3 补丁）：给 <code>struct sched_class</code> 新增 <code>rq_attach_root()/rq_detach_root()</code>（仅 rt/dl 实现），重建时保持 active CPU 在线、只迁移 root domain 状态，fair 侧不再对每个 CPU 遍历全部 task group；作者自测 4000 cpu cgroup / 32 CPU VM：partition root 15.97→1.19 ms（−93%）、cpu offline 49.66→15.74 ms（−68%）、cpu online 37.39→13.33 ms（−64%）。Li kunyu 逐补丁正面评审，仍缺 Peter 正式 <code>Reviewed-by</code>，且依赖 tip/sched/core 上未进主线的 <code>c6ff5c553093</code>；12-05 gentle ping 无回复。</li>
+    </ul>
+
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261123001213.7609-1-prabhakar.mahadev-lad.rj@bp.renesas.com/">h_nr_runnable 原补丁</a> · <a href="https://lore.kernel.org/all/20261125142729.3161777-1-vlad.wing@gmail.com/">Vlad 崩溃报告</a> · <a href="https://lore.kernel.org/all/20261204122046.2745532-1-zhouchuyi@bytedance.com/">PELT 延迟唤醒补丁</a> · <a href="https://git.kernel.org/tip/0cc4c16b6375e4194f70d15f2395b2a12f466537">tip 0cc4c16b6375</a> · <a href="https://lore.kernel.org/all/20261107113639.GK2668200@noisy.programming.kicks-ass.net/">cfs_rq::idle 线程</a> · <a href="https://lore.kernel.org/all/20261211141119.1442608-1-vincent.guittot@linaro.org/">Vincent v4 cover</a> · <a href="https://lore.kernel.org/all/ax66W5CFWDkNcVSA@scheduler.schedules/">Kayra Tested-by</a> · <a href="https://lore.kernel.org/all/20261217063727.4023795-2-soolaugust@gmail.com/">zhidao su throttle 实测</a> · <a href="https://lore.kernel.org/all/20261120014946.1355234-5-srikar@linux.ibm.com/">负载口径系列</a> · <a href="https://git.kernel.org/tip/9dc6cae4904ff34025704041d07c731937db10dc">tip 9dc6cae4904f</a></p>
+  </div>
+</section>
+
+<!-- ═══════════ 03 sched/deadline ═══════════ -->
+<section id="s03">
+  <div class="sec-head"><span class="sec-no">03</span><h2>sched/deadline：带宽记账长跑（v10→v16）与 DL 子系统</h2></div>
+  <div class="card">
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Mathieu Desnoyers</b>（EfficiOS）</span>
+      <span class="meta-chip">维护者 <b>Juri Lelli</b> / <b>Peter Zijlstra</b> / <b>Ingo Molnar</b></span>
+      <span class="badge b-merged">merged · 17 commits · tip/sched/core</span>
+      <span class="badge b-high">critical</span>
+      <span class="badge b-review">under review · v16 58 补丁</span>
+      <span class="badge b-rfc">HCBS rfc v7</span>
+      <span class="meta-chip">日报 sched-20261105-001 … 20261217-008 · 20261207-013</span>
+    </div>
+
+    <h3 class="sub">背景与问题：从被退回的 4 个修复到系统性审计</h3>
+    <p>起点是 Juri Lelli 此前的 4 个 SCHED_DEADLINE 带宽记账修复被 Ingo 从 <code>tip/sched/urgent</code> 移除。Mathieu Desnoyers 随后系统梳理 <code>dl_bw</code>/<code>total_bw</code>/<code>this_bw</code>/<code>running_bw</code>/<code>extra_bw</code> 的记账边界，并按 Ingo 的「严格只含 -stable 可回退修复的子集」原则拆分：11-05 的 v2（21 补丁）已在 Juri 的 4 个修复之上再修 17 个 bug，其中 3 个可直接打死内核；11-18 v7 扩到 40 补丁时，Juri 首次提出把「地基修复子集」拆出先行合入。</p>
+    <p>问题域横跨：root domain 的 <code>total_bw</code> 或 rq 的 <code>this_bw</code> 记错，导致 domain 超额接纳 deadline 任务或拒绝本可容纳的任务；<code>SCHED_FLAG_RECLAIM</code> 任务 reclaim 过多/过少；schedutil 保持偏高的最低频率；其余 bug 让任务获得超过 reservation 的 runtime 或令 rt_mutex waiter 排序错误，deadline 任务因此错过截止期。三个最严重后果来自读码（一个在 VM 复现）：</p>
+    <ul class="dash">
+      <li><code>isolcpus=domain</code> 且关闭 admission control 时，root domain rebuild 命中 <code>BUG_ON()</code>（v16 patch 31）；</li>
+      <li>任务可能永不再运行（v16 patch 3）；</li>
+      <li>rt_mutex owner 可把已退出任务保留为 deadline donor，KASAN 报 use-after-free（patches 1/2，在 VM 中复现）。</li>
+    </ul>
+
+    <h3 class="sub">为何修：会打死内核、死锁与永不运行的记账 bug</h3>
+    <ul class="dash">
+      <li><b>root domain 0 active CPU 除零</b>：<code>__dl_sub()/__dl_add()</code> 用 <code>dl_bw_cpus()</code> 除，hotplug 时 default root domain 可为 0 active CPU，debugfs 写 runtime/period 即可触发 oops；8-CPU VM reproducer 第一轮 offline/online 即崩，改为无 active CPU 时只改 <code>total_bw</code>，修复后 20 轮无警告（<code>71dd99104e48</code>，<code>Fixes: daec57983670</code>）。</li>
+      <li><b>从已清零参数 refill boost → CPU lockup</b>：deadline waiter 退出后参数在 0-lag 被清零，owner 仍通过 <code>dl.pi_se</code> 引用它，<code>replenish_dl_entity()</code> 在 <code>dl_runtime=0</code> 上死循环（持 rq lock、关中断）；关闭该修复时 <code>sysrq_running_owner</code> guest 3/3 lockup（<code>8021f7efc442</code>，<code>Fixes: a5e7be3b28a2</code>）。</li>
+      <li><b>被 throttle 的任务切出再切回后永不再运行</b>：replenishment timer 在任务类外触发时什么都不做，任务回类后仍等已触发 timer，既不在 dl_rq 也无 pending timer；<code>throttled_round_trip</code> 在 v7.3/v7.4-rc2 8/8 失败，修复后通过（<code>7a000e058f4a</code>）。</li>
+      <li><b>长 period 下 0-lag 64 位溢出</b>：<code>zerolag_time = deadline - runtime * dl_period / dl_runtime</code> 在 4s period、runtime 余量 &gt;2.3s 即溢出，quota 变负、0-lag 落到 deadline 之后，带宽晚数秒释放（x86-64 guest 中第二任务等 5.95s 才拿到配额）；32 位还会截断甚至除零。改用 <code>mul_u64_u64_div_u64()</code> 128 位计算（<code>7f7014875c06</code>）。</li>
+      <li><b>SCHED_FLAG_KEEP_PARAMS 半改 policy/class</b>：<code>__sched_setscheduler()</code> 只应用一半并返回 0，DEADLINE→OTHER 留类内释放带宽、DEADLINE on other policy 预留带宽但 <code>dl_bw=0</code> 无法释放；改为对 policy/class 变更返回 <code>EINVAL</code> 并把 <code>sched_dl_overflow()</code> 移到最后（<code>9789c255d376</code>，<code>Fixes: a509a7cd7974</code>）；另对 kept params 跳过 admission（<code>31a37c792da5</code>，<code>Reviewed-by: Juri Lelli</code>，<code>Cc: stable</code>）。</li>
+      <li><b>sysrq-n 永久死锁</b>：<code>__sched_setscheduler()</code> 对涉及 DEADLINE 的变更取 <code>cpuset_mutex</code>、仅 <code>pi</code> 置位时释放；<code>normalize_rt_tasks()</code> 持 <code>tasklist_lock</code> 且 <code>pi</code> 未置位，mutex 永不释放，之后所有 DEADLINE 变更永久阻塞（fix <code>4bad7e20794b</code>，<code>Fixes: 111cd11bbc54</code>，触发 <code>BUG: sleeping function called from invalid context</code>）。</li>
+      <li><b>其他第一系列修复</b>：对 zombie 任务 <code>sched_setattr(SCHED_DEADLINE)</code> 成功计入 <code>total_bw</code> 却永不释放（<code>da6fc316d5e8</code>，Juri Lelli，<code>-ESRCH</code>）；任务类外睡眠时离开类不释放带宽、反复操作填满 <code>total_bw</code> 令 <code>sched_setattr</code>/CPU offline <code>-EBUSY</code>（<code>e2a0c3f25bd9</code>，<code>asleep_round_trip</code>）；<code>sched_setaffinity()</code> 与 <code>sched_setattr()</code> 竞态让任务 affinity 窄于 root domain，1,000,000 轮中约 92–98 万次成功（<code>9072cd3028f7</code>，Andrea Parri，改为在 <code>__set_cpus_allowed_ptr_locked()</code> 同一把锁下检查）；boosted owner 无法改 policy，<code>sysrq_boosted_owner</code> 修复前首 period 跑 99–100ms、修复后 10–11ms（<code>3b97ebf090d8</code>）。</li>
+    </ul>
+
+    <h3 class="sub">系列演进与合入情况（v10 → v16）</h3>
+    <p><b>第一系列（地基修复）</b>于 11-19 从 v7 拆出、一天内迭代 v1→v3，11-20 在 Juri 实测全绿（<code>deadline_switch_test</code> 5/5、<code>deadline_bw_test</code> 46/47、sched_ext selftests 40/40）并表态「starting to look good」后到 v5。12-07 由 Ingo Molnar 作为 committer 将 <b>17 个提交</b>全部合入 <code>tip/sched/core</code>：14 个修复 + 1 个 <code>sched/debug</code> + 2 个 selftest（<code>deadline_bw_test</code> 47 用例、<code>deadline_switch_test</code> 5 用例），代表提交 <code>9789c255d376bf34791761fda392710dc9530b83</code>；多个修复带 <code>Cc: stable</code>（如 <code>0640c3fd65de</code>、<code>31a37c792da5</code>、<code>da6fc316d5e8</code>）。在 v7.4-rc2 上，<code>deadline_bw_test</code> 的 <code>hotplug_server</code> 触发除零直接崩内核，3 个 <code>deadline_switch_test</code> 用例失败，sysrq 用例因 <code>cpuset_mutex</code> 遗留无法运行。</p>
+
+    <p><b>第二系列（其余 42 个修复）</b>在 v7 之后按 Juri 要求把 PI 部分拆出，反复重排：v8（33 补丁）→ v10（40 补丁，+11432/−531，累计修 32 个 bug）→ v11（43）→ v12（43）→ v13（36，最大变化是 PI 拆到独立系列，仅留 patch 1/2 修 PI 后果；基座为含第一系列的 <code>af472be82873</code>）→ v14（39）→ v15（58 补丁 / 42 修复，基于已含第一系列的 <code>tip sched/core af472be82873</code>；patch 15 取代 Juri 被 Ingo 从 sched/urgent 移除的 fix 1/4）→ v16（58 补丁，12-15 发出、12-16 线程入缓存）。</p>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">17</div><div class="ml">第一系列提交已进 tip/sched/core（12-07）</div></div>
+      <div class="metric"><div class="mv b">58</div><div class="ml">v16 补丁数（42 个修复）</div></div>
+      <div class="metric"><div class="mv g">159 / 159</div><div class="ml">v15 测试用例，40 个 4–10 vCPU QEMU guest 全过</div></div>
+      <div class="metric"><div class="mv r">~46%</div><div class="ml">rebuild 循环中 fair server debugfs 写入 EBUSY（patches 10/58 修复）</div></div>
+    </div>
+    <p>测试规模随版本膨胀：v13 cover 记录 148 个用例在 20 个 4–8 vCPU QEMU guest 全过、3 个 kmemleak guest 无泄漏、36 个补丁逐 patch 编译通过；v15 增至 159 个用例在 40 个 QEMU guest 全过。12-15 v16 线程中 Juri 对 patch 02/58 <code>Hold a reference on the deadline donor of a boosted task</code> 给出 <code>Reviewed-by</code>；12-17 Mathieu 对 sashiko 关于 v16 的发现逐项回复 28 个补丁线程，明确 v17 将改 patches 02/03/09/18/20/29/30/31/35/36/58，Peter Zijlstra 首次给出正面快速评估：</p>
+    <div class="quote">“quick read through those patches mentioned and the changes discussed for v17 seem reasonably”<span class="who">— Peter Zijlstra，sched 维护者（12-17）</span></div>
+
+    <h3 class="sub">评审焦点：拆分、体量与 AI 复审</h3>
+    <ul class="dash">
+      <li><b>Ingo 的 stable 规则</b>：修复在前、stable 可截取；23 个 &gt;100 行的 <code>Cc stable</code> 补丁是否改用 <code>stable+noautosel</code> 仍需维护者裁决；作者按主题分组并在 cover 标出回退依赖（1–17 需一起回退、21–23 一组等）。</li>
+      <li><b>Juri Lelli 的 patch 5 分歧（v13）</b>：认为实现约 100 行、半数为注释、难读；提出两项独立修复先行——<code>check_dl_overrun()</code> 无 rq lock 清 <code>dl_overrun</code> 丢位（<code>Fixes: 34be39305a77</code>），以及 <code>sched_dl_overflow()</code> 对 0-lag 前回类任务不折扣旧带宽（<code>Fixes: 387e31300b57</code>）；并给出更简洁方案：0-lag 释放时保留 constrained task 的 deadline、只清 runtime，从而不需要 timer 重启与 <code>dl_inactive_pending</code>。对 patch 02/58 donor 引用，Juri 认可 v13 以来三点变化（无 WARN、fallback 更窄、旧 donor 在释放 rq lock 后再 put），给出 <code>Reviewed-by</code>：</li>
+    </ul>
+    <div class="quote">“This is what I had in mind, and the patch looks OK to me”<span class="who">— Juri Lelli，sched/deadline 维护者（对 v16 patch 02/58）</span></div>
+    <ul class="dash">
+      <li><b>Peter Zijlstra</b>：v15 cover 请他 review patch 1–3、评估 patch 12 的全局锁与 patch 13 遍历 task list 的 1.2ms 开销；12-17 的「reasonably」为 v17 推进释放正面信号，但 global lock 取舍尚未逐项拍板。</li>
+      <li><b>sashiko-bot 自动复审</b>：v14 对 12 个补丁报 51 项（1 High + 18 Medium + 32 Low）；v15 对 29 个补丁报 1 High（patch 48 <code>mul_u64_u64_div_u64()</code> 溢出）与数十项；v16 对 17 个补丁报 <b>74 项</b>（1 High + 46 Medium + 27 Low）。唯一 High 始终在 patch 48 <code>dl_setattr_place()</code>：far-future deadline 令 wakeup 溢出；Medium 集中在 PI-boosted/former-DL 任务在 policy 检查、fallback rq、root domain 归属中被漏掉，以及 CPU offline/cpuset attach/rebuild 间竞态。</li>
+      <li><b>其他</b>：Waiman Long 的 cpuset 7 个问题（是否 cpuset hotplug update dry run、offline 留下 valid 但无 CPU 的 partition 是否预期）待答；David Laight 确认 patch 20 取负顺序并质疑 RCU/全局锁；作者多次以「KCSAN 在 sched 目录不报告（<code>KCSAN_SANITIZE := n</code>）」等说明将部分项归入 Known limits。</li>
+    </ul>
+
+    <h3 class="sub">DL 子系统其他方向：dl_server、hotplug/affinity、sysfs 与 HCBS</h3>
+    <p><b>core scheduling 下 DL server 饥饿（已合入）</b>：Fernand Sieber（Amazon）五补丁修复带 cookie 的 SCHED_FIFO 在 SMT sibling 上运行时 CFS 任务只拿到 0.000% 而非 fair server 预留 5% 的问题——两个独立机制叠加：core-wide pick 对 <code>rq-&gt;dl_server</code> 的交接错误，以及 deferred server 被误计 forced-idle 时间。11-23 合入 <code>tip/sched/urgent</code>：<code>d2583cb03113</code>（Clear stale rq-&gt;dl_server）、<code>f4626e1c3c14</code>（Don't charge core-sched forced idle，<code>Fixes: a110a81c52a9</code>，Cc stable）、<code>6d6fca38f51f</code>（<code>cs_dl_server_test</code>）；但让 selftest 通过所必需的 ranking 补丁 <code>87a825f3c680</code> 被分到 <code>tip/sched/core</code>，导致 sched/urgent 上缺少它时 selftest 在 QEMU 8/8 失败（CFS 份额 0–1% vs 2.5% 下限）。实测：两者都修时份额 4.0–5.2%，任一缺失为 0.0%。</p>
+
+    <p><b>dl_server 的 tick dependency 回归</b>：commit <code>52d15521eb75</code> 为修 CPU hotplug stall 不再把 dl_server 计入 <code>rq-&gt;nr_running</code>，但 <code>inc_dl_tasks()/dec_dl_tasks()</code> 同时负责更新 tick dependency，于是 server (de)queue 后无人重算；<code>TICK_DEP_BIT_SCHED</code> 在 server 出队后可能长期残留，nohz_full CPU 上单任务持续以 HZ 收 tick：</p>
+    <div class="code"><div class="code-title"><span>恢复 server 分支的 tick dependency 更新（+5 行）</span><span>kernel/sched/deadline.c</span></div>
+<pre><span class="cl ctx"> 	dl_rq-&gt;dl_nr_running++;</span><span class="cl ctx"> </span><span class="cl add">+	/* Servers aren't in nr_running, but sched_can_stop_tick() sees them. */</span><span class="cl ctx"> 	if (!dl_server(dl_se))</span><span class="cl ctx"> 		add_nr_running(rq_of_dl_rq(dl_rq), 1);</span><span class="cl add">+	else</span><span class="cl add">+		sched_update_tick_dependency(rq_of_dl_rq(dl_rq));</span></pre></div>
+    <p>Michal Blaszczyk 在 4-vCPU QEMU（<code>nohz_full=1-3</code>、<code>HZ=1000</code>、scx_simple 单 <code>SCX_SLICE_INF</code> 任务 pin CPU 2）实测本地 timer 中断从 333–1009/s 降到 0–1/s；v2 增加 <code>rq-&gt;online</code> 检查避免在 offline CPU 设置 dependency，12-16 Juri 给 <code>Reviewed-by</code>、Frederic Weisbecker 确认检查 <code>rq-&gt;online</code> 正确。</p>
+
+    <p><b>offline rq 污染 cpupri/cpudl 与 DL affinity 检查</b>：Keisuke Nishimura 的两条单补丁均围绕「<code>rq-&gt;online</code> 已清但 <code>cpu_online()</code> 仍为 true 时 fair server 等 DL entity 仍在该 rq enqueue/dequeue」。<code>sched/deadline: Do not register offline runqueues in cpupri/cpudl</code> 在 <code>inc_dl_deadline()/dec_dl_deadline()</code> 上加 <code>rq-&gt;online</code> 保护，避免覆盖 <code>CPUPRI_INVALID</code> 并在旧 root domain 留下 stale 值；Juri 12-17 复核指出 cpudl 部分有真实可见后果（<code>isolcpus=domain,2</code> 反复 hotplug CPU 7 时 DL 任务会被 <code>find_later_rq()</code> 放到另一 root domain 的 CPU 7，tip sched/core 可复现），要求补第二个 <code>Fixes: 6bfd6d72f51c5</code> 并保持 <code>earliest_dl.curr</code> 更新顺序：</p>
+    <div class="code"><div class="code-title"><span>Juri 要求保持的更新顺序（不扩大 earliest_dl.curr 读取窗口）</span><span>kernel/sched/deadline.c</span></div>
+<pre><span class="cl ctx">		if (rq-&gt;online &amp;&amp; dl_rq-&gt;earliest_dl.curr == 0)</span><span class="cl ctx">			cpupri_set(...CPUPRI_HIGHER);</span><span class="cl ctx">		dl_rq-&gt;earliest_dl.curr = deadline;</span><span class="cl ctx">		if (rq-&gt;online)</span><span class="cl ctx">			cpudl_set(...);</span></pre></div>
+    <p>给条件 <code>Reviewed-by</code>，并安排并入 Mathieu 的拆分系列（Keisuke 保持 author）。另一条 <code>sched/deadline: Use rd->online for DL affinity checks</code> 把两处 <code>cpumask_subset(rd-&gt;span, ...)</code> 改为 <code>rd-&gt;online</code>：</p>
+    <div class="code"><div class="code-title"><span>v1 diff（Juri 要求 v2 改为 rd-&gt;span &amp; cpu_active_mask）</span><span>kernel/sched/syscalls.c</span></div>
+<pre><span class="cl del">-			if (!cpumask_subset(rd-&gt;span, &amp;p-&gt;cpus_mask) ||</span><span class="cl add">+			if (!cpumask_subset(rd-&gt;online, &amp;p-&gt;cpus_mask) ||</span><span class="cl ctx"> 			    rq-&gt;rd-&gt;dl_bw.bw == 0) {</span><span class="cl ctx"> ...</span><span class="cl del">-	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)-&gt;rd)-&gt;span, mask))</span><span class="cl add">+	if (!cpumask_subset(rcu_dereference_root_domain(task_rq(p)-&gt;rd)-&gt;online, mask))</span></pre></div>
+    <p>Juri 12-17 肯定方向但指出 <code>rd-&gt;online</code> 两个问题：睡在离线 CPU 上的 DL 任务 <code>task_rq(p)-&gt;rd</code> 为 <code>def_root_domain</code>，若系统无 isolated CPU 则其 online mask 为空、subset 检查对任意 mask 都通过，且 <code>set_cpus_allowed_dl()</code> 会据 <code>dl_task_needs_bw_move()</code> 从 <code>def_root_domain</code> 扣除从未加过的带宽导致 <code>total_bw</code> 回绕；isolated CPU 上线时 <code>rd-&gt;online</code> 滞后于 <code>cpu_active_mask</code>。要求改为 <code>rd-&gt;span &amp; cpu_active_mask</code>、空集仍失败，并并入 Mathieu v16 patch 16/21 之上（Keisuke 保持 author）。</p>
+
+    <p><b>DL 准入控制迁到 sysfs</b>：Sebastian Andrzej Siewior 的 RT throttling 整理系列从 v4 → v5（7 补丁）→ v7（12-14 发出），把全局 DL 准入从 <code>/proc/sys/kernel/sched_rt_{period,runtime}_us</code> 迁到 <code>/sys/kernel/sched/dl_{period,runtime}_us</code>，procfs 保留兼容并双向镜像，同时新增 per-CPU <code>fair_server_{period,runtime}_ns</code> 与 ABI 文档。Juri 曾指出 v4 缺陷：写 sysfs 不更新 <code>sysctl_sched_rt_*</code>，先写 <code>dl_period_us=2000000</code> 再经 proc 写 <code>sched_rt_runtime_us=-1</code> 会把 period 重置回 1s；v5 改为值一致但仍遭 0-day 构建失败（sparc64-allmodconfig / sh-allmodconfig 在 <code>deadline.c:4282</code> 的 <code>lockdep_assert_held(sched_dl_update_lock)</code> 报 2 errors）。12-17 的 v7 讨论转向文档措辞：Matteo Martelli 建议补上 fair servers 默认保留 5% CPU 的说明，Sebastian 对 patch 2/7 接受、对 patch 1/7 指出 rt-throttling 只与 group-RT scheduler 有关，仍坚持 <code>RT_GROUP_SCHED</code> 是应被移除的坏机制；v5 构建失败是否已在 v6/v7 修复未见缓存确认。</p>
+
+    <p><b>Hierarchical Constant Bandwidth Server（RFC v7）</b>：Yuri Andriaccio 与 Luca Abeni 的 29 补丁 RFC，用逐 cgroup 的 deadline server 替代现有 <code>RT_GROUP_SCHED</code>，集成 cpuset/hotplug/多 CPU override 并允许非特权 FIFO/RR；v7 rebase 到 7.4-rc1，新增 <code>dl_freq_invariant</code>、cgroup-v2 接口（<code>cpu.rt.effective.local</code>、<code>cpu.rt.max</code>）等。12-04 Sebastian Andrzej Siewior 首次实质评审：旧实现 broken 且仅 v1，若 HCBS 本质是新东西应另起名字、把全局开关放 sysfs 并明确标为 stable ABI，而不是披着 <code>RT_GROUP_SCHED</code> 外衣；Luca 表示「If this approach is wrong, we'll change it」。12-12 Karl Mehltretter 又报告 RFC patch 10/29 <code>dl_init_tg()</code> 的配额逃逸：重写未变化的 <code>cpu.rt.max</code> 也会给组内 dl server 新预算，arm64 QEMU 中 C（2000/20000）占用从 10% 升到 86%、E（80000/100000）从 80% 降到 13%，嵌套 P/Q 只重写 Q 使 P 的任务从 40% 升到 59%。</p>
+
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/cover.1795115075.git.mathieu.desnoyers@efficios.com/">第一系列 v5 cover</a> · <a href="https://lore.kernel.org/all/179664011305.2286038.6254218595523074556.tip-bot2@tip-bot2/">tip-bot2 selftest 合入</a> · <a href="https://lore.kernel.org/all/cover.1796146461.git.mathieu.desnoyers@efficios.com/">v13 cover</a> · <a href="https://lore.kernel.org/all/cover.1797008330.git.mathieu.desnoyers@efficios.com/">v15 cover</a> · <a href="https://lore.kernel.org/all/cover.1797258819.git.mathieu.desnoyers@efficios.com/">v16 cover</a> · <a href="https://lore.kernel.org/all/20261217154129.GX2668804@noisy.programming.kicks-ass.net/">Peter 12-17 回复</a> · <a href="https://lore.kernel.org/all/ayFRhPKS_LTS0dRm@jlelli-thinkpadt14gen4.remote.csb/">Juri R-b patch 02/58</a> · <a href="https://lore.kernel.org/all/sashiko-outbox-269145@kernel.org/">sashiko patch 48 High</a> · <a href="https://lore.kernel.org/all/20261209111510.346562-1-michalblk@google.com/">dl_server tick dependency</a> · <a href="https://lore.kernel.org/all/20261207144641.295484-1-keisuke.nishimura@inria.fr/">cpupri/cpudl offline rq</a> · <a href="https://lore.kernel.org/all/20261207144504.294612-1-keisuke.nishimura@inria.fr/">rd-&gt;online affinity</a> · <a href="https://lore.kernel.org/all/20261209-sched_dl-v5-2-2a3fa8558f35@linutronix.de/">DL admission sysfs v5</a> · <a href="https://lore.kernel.org/all/20261109163616.195264-1-yurand2000@gmail.com/">HCBS RFC v7</a> · <a href="https://lore.kernel.org/all/20261211192648.62914-1-kmehltretter@gmail.com/">dl_init_tg 配额逃逸报告</a> · <a href="https://lore.kernel.org/all/20261112161548.78189-1-sieberf@amazon.com/">core-sched DL server v1 cover</a></p>
+  </div>
+</section>
+<section id="s04">
+  <div class="sec-head"><span class="sec-no">04</span><h2>Proxy Execution：sleeping owner 与 proxy 路径收口</h2></div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>John Stultz</b>（Google）</span>
+      <span class="meta-chip">维护者 <b>Peter Zijlstra</b>（Intel，亲自重写 patch 14）</span>
+      <span class="meta-chip">测试/评审 <b>K Prateek Nayak</b>（AMD）、<b>Mathieu Desnoyers</b>（EfficiOS）</span>
+      <span class="badge b-rfc">RFC v34 · 无 v35</span>
+      <span class="badge b-high">high · 开机 crash</span>
+      <span class="meta-chip">日报 sched-20261125-005 / 20261202-002 / 20261212-001 / 20261215-005 / 20261216-014</span>
+    </div>
+
+    <h3 class="sub">背景与问题：为什么 sleeping owner 特别棘手</h3>
+    <p>Proxy execution 会把因 mutex 阻塞的 donor 保留在 runqueue 上，让 mutex owner 借用 donor 的调度上下文运行。第 5/7 阶段「Sleeping Owner Handling」处理的是更刁钻的情形：<b>任务阻塞在 mutex 上，而它等待的 owner 自己也在睡眠</b>。此时无法 boost 一个睡眠中的 owner，只能把 waiter deactivate 并挂到 owner 的列表上；等 owner 被唤醒时，再在同一个 runqueue 上把 waiter 重新激活，让它反过来 boost owner。难点在于 waiter 可以形成<b>树</b>、中间节点也可能被唤醒，级联唤醒需要额外的列表管理来避免真递归，还要处理链循环与 owner 的生命周期。</p>
+    <p>此前确认的直接唤醒缺陷（派生自 Mathieu Desnoyers 的 RFC v1 1/8）：owner 的 <code>mutex_unlock()</code> 清掉 donor 的 <code>blocked_on</code> 并唤醒它，但 <code>ttwu_runnable()</code> 的 <code>wakeup_preempt()</code> 把 donor 与 <code>rq-&gt;donor</code>（此时就是 donor 自己）比较，不会请求抢占；owner 继续占用 FIFO 99 等高优先级上下文直到自己睡眠。Ramin Moussavi 在单 CPU 生产硬件上的复现显示 FIFO 99 任务最多迟到 <b>51ms</b> 级，加原型补丁后降到 <b>5.6ms</b> 级（6.18.y 三处原型，详见日报 sched-20261125-005）。v34 则把这一类唤醒修复与 sleeping owner 核心机制打包成 <b>14 补丁</b>（12-02 发出），同时聚合 PSI 保留、DL/RT blocked 唤醒、<code>blocked_donor</code> 反向指针、<code>migrate_task_rq()</code> 调用、core-sched wakeup 路径、<code>DEACTIVATE_SPECIAL</code>、<code>migrate_task_rq_dl()</code> 放宽与 RCU/proxy-exec 死锁修复。</p>
+
+    <h3 class="sub">方案：从 v34 到 Peter Zijlstra 的 12-12 重写</h3>
+    <p>v34 核心 patch 14（<code>sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()</code>）把 waiter 挂到 sleeping owner 的 <code>blocked_head</code>，owner 唤醒时由 <code>activate_blocked_waiters()</code> 在同 rq 重新激活，并引入 <code>blocked_lock</code>、waiter 树与链循环检测。但 12-10/12-11 的评审先后出现：Peter 否定 patch 10（「Futex gets to ensure it never introduces a cycle」）、否定 patch 08 把 proxy move 记为 migration、认为 patch 09 changelog 不清晰；John 撤回 patch 07/10、宣布 patch 09 待重写；Zhan Xusheng 报出 patch 14 的 wakelist 竞态（QEMU 4 CPU 221/229/216、2 CPU 141/140/154 次滞留，test-only 跳过 <code>TASK_WAKING</code> 后降到 3/0/0 与 0/0/0），K Prateek 补充同一路径的 owner UAF 窗口。</p>
+    <p>12-12 <b>Peter Zijlstra 直接重写 patch 14</b>，判定原实现「a ton of races」，并推送到 <code>queue.git/sched/proxy</code>：</p>
+    <ul class="dash">
+      <li><b>新增任务字段</b>：<code>task_struct</code> 在 <code>CONFIG_SCHED_PROXY_EXEC</code> 下增加 <code>blocked_head</code>（挂在该任务上的 waiter 列表）、<code>blocked_node</code>（挂在别人 <code>blocked_head</code> 上的节点）、<code>sleeping_owner</code>（其节点所挂的 owner）；用 <code>DEFINE_GUARD(get_task, ...)</code> 在持锁期间保住 owner 引用。</li>
+      <li><b>只在 <code>ttwu_do_activate()</code> 排空</b>：新增 <code>ttwu_activate_task()</code>，在持有 <code>p-&gt;blocked_lock</code> 时调用 <code>activate_task()</code>、<code>wakeup_preempt()</code>，随后调用 <code>activate_blocked_waiters()</code>；<code>activate_task()</code> 本身不再被包装，migration 等路径不触发这套机制，避免 waiter 先于真实任务被选中后又被塞回列表的半完成状态。</li>
+      <li><b>挂到 sleeping owner</b>：<code>find_proxy_task()</code> 在 <code>!owner-&gt;on_rq || owner-&gt;se.sched_delayed</code> 时调用 <code>proxy_enqueue_on_owner()</code>：取引用、<code>WRITE_ONCE(p-&gt;sleeping_owner, owner)</code>、<code>list_add(&amp;p-&gt;blocked_node, &amp;owner-&gt;blocked_head)</code>、<code>proxy_resched_idle(rq)</code>，再以 <code>block_task(rq, p, state, DEQUEUE_SPECIAL)</code> 避免任务以 <code>sched_delayed</code> 留在 rq 上。</li>
+      <li><b>无锁 ttwu 侧同步</b>：因已在 <code>rq-&gt;lock</code> 下不能再拿 <code>pi-&gt;lock</code>，<code>try_to_wake_up()</code> 改为 <code>smp_rmb()</code> 后读 <code>proxy_sleeping_owner(p)</code>，用 <code>blocked_lock</code> 与 <code>proxy_enqueue_on_owner()</code>/<code>activate_blocked_waiter()</code> 串行化；<code>ttwu_do_wakeup()</code> 增加 <code>list_empty(&amp;p-&gt;blocked_head)</code> 与 <code>!p-&gt;sleeping_owner</code> 的 lockdep 断言。</li>
+    </ul>
+
+    <div class="quote">「a ton of races」…「it boots, it doesn't insta crash」但「might be horribly broken」；关于改用无锁 <code>sleeping_owner</code> + <code>blocked_lock</code>，他承认「这仍是 lockless，我也不喜欢，但可能已是权衡下来最不坏的」。<span class="who">— Peter Zijlstra，12-12 重写 patch 14 邮件（日报 sched-20261212-001 转述）</span></div>
+
+    <p>v34 伴随修复中，两处被 Peter 明确改写的代码直接落进了后续版本讨论：</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>v34 patch 05 的 mask/class-change 修法与 patch 08 的 migrate_task_rq 调用（12-10 邮件）</span><span>kernel/sched/core.c</span></div>
+<pre><span class="cl ctx">-	if (task_cpu(p) == p-&gt;wake_cpu &amp;&amp; !rt_or_dl_task(p))</span><span class="cl add">+	if (task_cpu(p) == p-&gt;wake_cpu &amp;&amp; !rt_or_dl_task(p) &amp;&amp;</span><span class="cl add">+	    cpumask_test_cpu(task_cpu(p), p-&gt;cpus_ptr))</span><span class="cl ctx"> 		return false;</span><span class="cl ctx"></span><span class="cl ctx"> 	wake_cpu = p-&gt;wake_cpu;</span><span class="cl add">+	if (p-&gt;sched_class-&gt;migrate_task_rq)</span><span class="cl add">+		p-&gt;sched_class-&gt;migrate_task_rq(p, new_cpu);</span><span class="cl ctx"> 	__set_task_cpu(p, cpu);</span><span class="cl ctx"> 	p-&gt;wake_cpu = wake_cpu;</span></pre></div>
+
+    <h3 class="sub">状态：维护者重写仍未跑通（12-12 → 12-16）</h3>
+    <ul class="dash">
+      <li><b>12-12</b>：John 当天报告新方案在其机器上<b>开机即崩溃</b>——先命中 <code>ttwu_do_wakeup()</code> 中 <code>p-&gt;blocked_head</code> 非空的 WARN，随后一连串 warning 后 crash；怀疑需交换清 <code>blocked_head</code> 与取 <code>blocked_lock</code> 的顺序，并指出 sleeping owner 为 <code>sched_delayed</code> 时 <code>on_rq</code> 语义存疑。</li>
+      <li><b>12-14</b>：K Prateek 给出可开机运行的最小修正 diff 并定位 <code>WARN</code> 来源（<code>ttwu_runnable() -&gt; ttwu_do_wakeup()</code> 路径看不到任何为 delayed 任务调用 <code>activate_blocked_waiters()</code> 的地方）；在应用 Peter 建议前曾命中 <code>BUG_ON(p-&gt;sleeping_owner != owner)</code>（<code>__proxy_remove_from_sleeping_owner()</code>）。</li>
+      <li><b>12-15</b>：两位测试者确认 Peter 重写版仍未修好。John 报告开机 3.76s 即出现 <code>list_add corruption</code>（<code>__schedule -&gt; proxy_enqueue_on_owner (core.c:7370) -&gt; find_proxy_task (core.c:7502)</code>，<code>test-ww_mutex stress_inorder_work</code>）随后空指针 crash；K Prateek 用 ww_mutex selftest 定位到根因——<code>activate_blocked_waiters()</code> 把 <code>owner-&gt;blocked_head</code> splice 到本地 <code>stack</code> 后<b>过早释放</b> <code>owner-&gt;blocked_lock</code>，而并发 <code>ttwu()</code> 仍可持 <code>p-&gt;sleeping_owner-&gt;blocked_lock</code> 从链表摘除节点，导致 stack list 损坏。其修正 diff 三处：① 按 owner 持锁逐个遍历、遇到 <code>owner != p-&gt;sleeping_owner</code> 跳过子链；② <code>proxy_needs_return()</code> 快路径加 <code>smp_mb()</code> + <code>list_empty(&amp;p-&gt;blocked_head)</code> 并在需要时调用 <code>activate_blocked_waiters()</code>；③ <code>proxy_enqueue_on_owner()</code> 挂链后复查 <code>READ_ONCE(owner-&gt;on_rq) &amp;&amp; !READ_ONCE(owner-&gt;se.sched_delayed)</code>，已入队则撤销挂链。K Prateek 自述在 ww-mutex selftest 与 sched-messaging 上「测试了一些」，512 CPU 系统 ww selftest 会 hang、<code>maxcpus=8</code> 才能跑完。</li>
+      <li><b>12-16</b>：John 在 7.4.0-rc6（PREEMPT full）+ <code>sched/proxy</code> 上仍见大量 <code>kernel/sched/sched.h:1741</code> WARNING（自 <code>do_set_cpus_allowed+0xaf/0xc0</code> 起，<code>torture_shuffle</code>），最终出现 <code>BUG: scheduling while atomic: lock_torture_wr/531/0x00000002</code>；他计划先发一组只针对 upstream proxy 栈的 fixup，再重测 Peter 版 sleeping owner。K Prateek 分析认为 <code>activate_blocked_waiter()</code> 中 <code>proxy_set_task_cpu()</code> 可能在 affinity change 中途改变状态，<code>sched/proxy</code> 下普通 <code>task_rq_lock()</code> 无法保证 <code>task_on_rq_queued()</code> 不变，需改用 <code>rq_lock()</code> + <code>TASK_ON_RQ_MIGRATING</code> 保护。</li>
+    </ul>
+    <div class="metrics">
+      <div class="metric"><div class="mv r">221/229/216</div><div class="ml">Zhan QEMU 4 CPU 滞留计数（test-only 跳过 → 3/0/0）</div></div>
+      <div class="metric"><div class="mv o">27/30 → 0/30</div><div class="ml">Mathieu 自建 mutex/FIFO 测试：stale blocked_donor（加 Peter mask hunk 后）</div></div>
+      <div class="metric"><div class="mv r">3.76s</div><div class="ml">John 启动即 <code>list_add corruption</code> 后 NPD</div></div>
+      <div class="metric"><div class="mv o">low</div><div class="ml">合入评估 likelihood；无 v35，patch 07/10 已撤回、09 待重写</div></div>
+    </div>
+    <div class="verdict"><b>评估</b>：方向已由维护者亲自给出并迭代两轮，但核心 patch 14 连续两天被报告 boot crash / list corruption / NPD；K Prateek 的修正 diff 尚未被 Peter/John 确认，512 CPU 压测未完成。sleeping owner handling 短期仍不具备上游合入条件。</div>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261202035248.1210026-1-jstultz@google.com/">v34 cover</a> · <a href="https://lore.kernel.org/all/20261211163400.GF2668804@noisy.programming.kicks-ass.net/">Peter 重写 patch 14</a> · <a href="https://lore.kernel.org/all/CANDhNCrcruBpooqLgvdQgisZzcqy-+QSEWBQtJv1=fu75a4Q_g@mail.gmail.com/">John 报告 boot crash</a> · <a href="https://lore.kernel.org/all/CANDhNCrGMFTVYgkCoug6w-4CHgWXj+OOT4Wi8_f6x8wy4Do_9A@mail.gmail.com/">John 12-16 WARN 报告</a> · <a href="https://lore.kernel.org/all/84c5299e-15c7-449e-93cc-6912a11c3151@amd.com/">K Prateek 12-16 分析</a> · <a href="https://lore.kernel.org/all/20261202083057.2073247-1-zhanxusheng1024@gmail.com/">Zhan patch 14 wakelist 竞态报告</a></p>
+  </div>
+
+  <div class="card">
+    <h3 class="sub" style="margin-top:0;">唤醒路径与 proxy 收口：RT/DL 唤醒、<code>next_class</code> 与 sched_ext 交叉</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Mathieu Desnoyers</b>（EfficiOS）、<b>Tejun Heo</b>、<b>Peng Huang</b>（Google）</span>
+      <span class="meta-chip">数据 <b>Ramin Moussavi</b>（单 CPU 硬件实测）</span>
+      <span class="badge b-merged">merged · e604ec6f3c03</span>
+      <span class="meta-chip">日报 sched-20261122-006 / 20261125-005 / 20261208-016 / 20261216-004 / 20261217-013</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>Mathieu 的 RFC v1（8 补丁）之 1/8 针对「proxy 下被阻塞任务被唤醒却不重调度」：owner 的 <code>mutex_unlock()</code> 唤醒 donor 时，<code>ttwu_runnable()</code> 里的 <code>wakeup_preempt()</code> 把 donor 与 <code>rq-&gt;donor</code>（即它自己）比较而不触发抢占，owner 继续占用 FIFO 99 等上下文。Ramin 在 ARM Cortex-A5 / SAMA5D2 单 CPU（6.18.64、PREEMPT、HZ=100、<code>SCHED_PROXY_EXEC=y</code>）上给出生产现场复现：约 65 个 SCHED_FIFO 线程的工业以太网交换机固件里，一个 FIFO 99 线程每天约两次卡顿 25–60ms，期间 <code>need_resched</code> 从未置位；另外 6.18.y 还有 signal 导致 <code>TASK_RUNNING + blocked_on</code> 与锁被抢两个唤醒 no-op 路径。报告同时指出 UP 上 <code>proxy_needs_return()</code> 的 <code>task_cpu(p) == p-&gt;wake_cpu</code> shortcut 恒被命中，donor 永远不走 <code>proxy_reset_donor()</code>，因此 resched 必须放在 fast path 也能到达的位置。</p>
+
+    <h3 class="sub">方案：RT/DL 走完整唤醒路径 + 原生代理锁保护</h3>
+    <p>v34 patch 04/14（<code>sched/proxy: Wake blocked RT and deadline tasks through the full path</code>，Mathieu 撰写、John 简化条件）解决另一条回归：<code>7918cf369361</code> 的原地唤醒跳过 <code>select_task_rq()</code>、pushable 列表与调度类 <code>task_woken()</code>，导致被唤醒的 RT/DL 任务不可 push，两 CPU 测试中 SCHED_FIFO 任务在 mutex 释放后要等高优先级任务停下才在 500ms 后运行。修法让 RT/deadline 任务在同 CPU 也走完整唤醒路径：</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>patch 04/14：proxy_needs_return() 排除 RT/deadline 的原地唤醒（+6/−1）</span><span>kernel/sched/core.c</span></div>
+<pre><span class="cl ctx">@@ static inline bool proxy_needs_return(struct rq *rq, struct task_struct *p)</span><span class="cl ctx"> 	 * only set p-&gt;wake_cpu when !p-&gt;on_rq, and since here p-&gt;on_rq, this</span><span class="cl ctx"> 	 * will not apply. But if it did, this check is the safe way around</span><span class="cl ctx"> 	 * and would migrate.</span><span class="cl add">+	 *</span><span class="cl add">+	 * The RT and deadline classes place a task at wake-up:</span><span class="cl add">+	 * select_task_rq(), the pushable list, a push to another CPU. An</span><span class="cl add">+	 * in-place wake-up skips all of that. So their tasks take the full</span><span class="cl add">+	 * wake-up path too.</span><span class="cl ctx"> 	 */</span><span class="cl del">-	if (task_cpu(p) == p-&gt;wake_cpu)</span><span class="cl add">+	if (task_cpu(p) == p-&gt;wake_cpu &amp;&amp; !rt_or_dl_task(p))</span><span class="cl ctx"> 		return false;</span></pre></div>
+    <p>K Prateek Nayak 对该补丁给出 <code>Reviewed-by</code>；12-08 Peter Zijlstra 回复「I suppose the proposed ENQUEUE_BLOCKED thing ... might also help here. But sure, lets do this for now.」——接受当前修法，同时保留 2026-09-16 提出的 <code>ENQUEUE_BLOCKED</code> 通用方案作为长期演进方向。</p>
+
+    <h3 class="sub">其他收口项</h3>
+    <ul class="dash">
+      <li><b><code>proxy_reset_donor()</code> 不再压低 <code>rq-&gt;next_class</code></b>（Tejun Heo，<span class="badge b-merged">merged · e604ec6f3c03</span>）：原代码无条件 <code>rq-&gt;next_class = rq-&gt;curr-&gt;sched_class</code>，会在掉锁 pick 窗口把 RT wakeup 抬高的 <code>next_class</code> 压回 ext，使 RT 任务等到下一次 schedule；改为仅当 <code>sched_class_above(rq-&gt;curr-&gt;sched_class, rq-&gt;next_class)</code> 时抬高。12-16 Tejun ping 后 Peter 回复「Sorry, drowned in the noise, have it now. Will queue.」并合入 <code>tip/sched/urgent</code>（+6/−1，<code>Fixes: c6fe97c34a1a</code>）。</li>
+      <li><b>SCX owner 的 <code>holding_cpu</code> 跳过 proxy-exec</b>（Peng Huang，11-22，under review）：另一个 CPU 已认领 <code>p-&gt;scx.holding_cpu</code> 并放下 DSQ 锁、转取源 rq 锁时，源 CPU 的 <code>find_proxy_task()</code> 仍可能选中这个被认领中的 owner，迫使转移方把任务弹回 <code>reject_dsq</code>；修复是暴露 <code>scx_task_held()</code>（<code>task_on_scx(p) &amp;&amp; READ_ONCE(p-&gt;scx.holding_cpu) &gt;= 0</code>），命中时 <code>goto resched_idle</code>，并把 <code>holding_cpu</code> 的读写统一为 <code>READ_ONCE()</code>/<code>WRITE_ONCE()</code>。</li>
+      <li><b>类切换时的 proxy donor 阻断</b>（Peng Huang，12-17 v2，3 补丁，under review/low）：修补 <code>rt_mutex_setprio()</code> 与 <code>__sched_setscheduler()</code> 切入 <code>ext_sched_class</code> 时遗漏的 retained donor 阻断，并新增 <code>p == rq-&gt;curr</code> 时不调 <code>proxy_reset_donor()</code>、DL donor 延迟到 <code>sched_change_begin()</code> 阻断以修 <code>dl_b-&gt;total_bw</code> 泄漏。但 Andrea Righi 指出与基于 <code>switching_to()</code> 的 series 重叠、多数补丁将被取代，建议把 <code>SCHED_FLAG_KEEP_PARAMS</code> 的 spurious callback 单发 core fix。</li>
+    </ul>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">51ms → 5.6ms</div><div class="ml">Ramin Reproducer A：FIFO 80 任务 M 最大迟到</div></div>
+      <div class="metric"><div class="mv g">18.7ms → 4.97ms</div><div class="ml">Reproducer B：D 任务最大迟到（三处改动全上）</div></div>
+      <div class="metric"><div class="mv b">e604ec6f3c03</div><div class="ml">next_class 修复合入 tip/sched/urgent（12-16）</div></div>
+    </div>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261116192638.233125-2-mathieu.desnoyers@efficios.com/">RFC 1/8</a> · <a href="https://lore.kernel.org/all/179553677252.1695019.11863871723071982366@yacoub.de/">Ramin 实地报告与 6.18.y 原型</a> · <a href="https://lore.kernel.org/all/20261202035248.1210026-5-jstultz@google.com/">v34 patch 04/14</a> · <a href="https://lore.kernel.org/all/20261208124548.GZ2668804@noisy.programming.kicks-ass.net/">Peter「lets do this for now」</a> · <a href="https://lore.kernel.org/all/20261102192907.2177529-1-tj@kernel.org/">Tejun next_class 原补丁</a> · <a href="https://lore.kernel.org/all/20261122035254.2891197-1-penghuang@google.com/">holding_cpu 补丁</a> · <a href="https://lore.kernel.org/all/cover.1797477291.git.penghuang@google.com/">proxy donor class switch v2</a></p>
+  </div>
+</section>
+
+<section id="s05">
+  <div class="sec-head"><span class="sec-no">05</span><h2>sched_ext 修复潮与生态：v7.4-rc4/rc5/rc6 与 kfunc 契约</h2></div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="meta-line">
+      <span class="meta-chip">维护者 <b>Tejun Heo</b>（sched_ext）、<b>Andrea Righi</b>（NVIDIA）</span>
+      <span class="meta-chip">合入 <b>Linus Torvalds</b></span>
+      <span class="badge b-merged">merged · rc4/rc5/rc6 三轮 pull</span>
+      <span class="meta-chip">日报 sched-20261126-009 / 20261205-006 / 20261210-015</span>
+    </div>
+
+    <h3 class="sub">三轮 [GIT PULL]：从 rc4 到 rc6</h3>
+    <p>11-18 至 12-17 期间 sched_ext 进入集中修整期，Tejun Heo 连续向 Linus 发出三轮 v7.4 修复 pull，均已被合入主线：</p>
+    <table class="data">
+      <tr><th>修复批</th><th>提交规模</th><th>合入 commit</th><th>核心内容</th></tr>
+      <tr><td>rc4（<code>sched_ext-for-7.4-rc4-fixes</code>，top <code>97e1c7d467d0</code>）</td><td class="num">7 提交，9 文件 +323/−25</td><td class="num">f441d24349a3</td><td>enable/disable 与换类竞态、无 private stacks 的 JIT 架构（riscv64）加载失败、<code>ops.dump()/init_cids()</code> 中禁止移动任务 kfunc、fork 后首次 enqueue 补 <code>ENQUEUE_RQ_SELECTED</code>、<code>KF_RCU_PROTECTED</code> 的假 lockdep 告警</td></tr>
+      <tr><td>rc5（<code>sched_ext-for-7.4-rc5-fixes</code>，top <code>82cd5232be43</code>）</td><td class="num">12 提交，12 文件 +1407/−159</td><td class="num">1f9c740f15da</td><td>bstr kfunc 无界格式串读取、<code>ops.exit_task()</code> 后重置任务字段、<code>sched_ext_dead()</code> 不跳过 NONE 任务、dispatch/dequeue 锁竞态与移除 <code>scx_wait_dispatching()</code>、core-sched 强制 <code>SCX_CAP_BASE</code>、拒绝 rq-lock 敏感 kfunc（附 4 个 selftest）</td></tr>
+      <tr><td>rc6（<code>sched_ext-for-7.4-rc6-fixes</code>，top <code>c65f28c86c4b</code>）</td><td class="num">2 提交，2 文件 +53/−22</td><td class="num">1746acc780bf</td><td>Hang Zhengyang：fork 期间换类/cgroup 迁移导致任务被 enable 两次或对未 enable 任务 disable</td></tr>
+    </table>
+    <div class="quote">「Yes. I've pulled this one, but going forward it would be good to keep the fixes branch for fixes only.」<span class="who">— Linus Torvalds 对 rc5 pull（含 4 个新 selftest）的回复；Tejun 随后主动询问是否把 selftests 移到开发分支（日报 sched-20261205-006）</span></div>
+    <p>rc6 pull 只含 2 个内核文件改动，符合「fixes 分支只放修复」的新流程要求；rc5/rc6 的提交分别可在 12-05/12-10 日报中追踪到 pr-tracker-bot 的合并确认。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/64abac4b00009285ade1874468a34990@kernel.org/">rc4 pull</a> · <a href="https://lore.kernel.org/all/6d3898fd23bd2d67f573f5dc5018094c@kernel.org/">rc5 pull</a> · <a href="https://lore.kernel.org/all/CAHk-=wh-JCr_ep_WhNb=b3VG9EUQd2FdxeAvE8yxq8-c5KUzoA@mail.gmail.com/">Linus rc5 回复</a> · <a href="https://lore.kernel.org/all/6276fb7baf7a4ab50e0e717d781fa512@kernel.org/">rc6 pull</a></p>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">深析一：kfunc 安全与契约收紧（bstr 越界、RCU 误报、锁上下文拒绝）</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Andrea Righi</b>（NVIDIA）、<b>Kuba Piecuch</b>（Google）</span>
+      <span class="meta-chip">原报告 <b>Masoud Aghasi</b></span>
+      <span class="meta-chip">维护者 <b>Tejun Heo</b></span>
+      <span class="badge b-merged">merged · sched_ext/for-7.4-fixes</span>
+      <span class="meta-chip">日报 sched-20261124-017 / 20261201-001 / 20261205-006 / 20261201-005 / 20261201-006</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p><b>bstr 格式串越界（Andrea Righi）</b>：四个 bstr kfunc（<code>scx_bpf_exit_bstr()</code>、<code>scx_bpf_error_bstr()</code>、<code>scx_bpf_dump_bstr()</code>、<code>scx_bpf_sub_kill_bstr()</code>）把 BPF 程序传入的 format 原样交给 <code>bpf_bprintf_prepare(fmt, UINT_MAX, ...)</code>。verifier 只验证 <code>fmt</code> 有 1 字节可读，于是未终止的 format 会让 <code>strnchr()</code> 越界扫描 BPF 对象（甚至进入未映射内存）；format 通常位于可写 <code>.data</code> map，还能在 <code>bpf_bprintf_prepare()</code> 与 <code>bstr_printf()</code> 之间被改写（TOCTOU）。Masoud Aghasi 的报告给出 KASAN 现场：</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>Masoud Aghasi 报告的 KASAN 栈（日报 sched-20261130-011）</span><span>dmesg</span></div>
+<pre><span class="cl ctx">  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]</span><span class="cl ctx">  RIP: 0010:strlen+0x25/0x70</span><span class="cl ctx">  Call Trace:</span><span class="cl ctx">   &lt;IRQ&gt;</span><span class="cl ctx">   bstr_printf+0x182/0x8d0</span><span class="cl ctx">   __bstr_format+0x12e/0x1b0</span><span class="cl ctx">   scx_bpf_dump_bstr+0xe2/0x310</span></pre></div>
+
+    <h3 class="sub">方案：快照内核缓冲区 + 重入保护（v3）</h3>
+    <ul class="dash">
+      <li>新增 <code>scx_snapshot_fmt(char *dst, size_t size, const char *fmt)</code>：用 <code>strncpy_from_kernel_nofault()</code> 做 bounded、fault-safe 拷贝，返回 <code>== size</code> 时以 <code>-E2BIG</code> 拒绝；<code>SCX_BSTR_FMT_LEN = 1024</code>，与 exit message 的 <code>SCX_EXIT_MSG_LEN</code> 相同，不影响现实 format。</li>
+      <li><code>__bstr_format()</code> 只用快照 <code>fmt_buf</code> 调 <code>bpf_bprintf_prepare()</code> 与 <code>bstr_printf()</code>，不再触碰 BPF 提供的原指针。快照缓冲区不能放栈（这些 kfunc 可在 NMI 上下文运行），因此复用 <code>scx_exit_info.fmt</code>（<code>alloc_exit_info()</code> 中 <code>kzalloc(SCX_BSTR_FMT_LEN)</code>）与 <code>scx_bstr_buf.fmt</code>（由 <code>scx_dump_lock</code> 串行化）。</li>
+      <li>v1 的快照方案 → v2 增加「禁止 tracing 程序调用 <code>scx_bpf_dump_bstr()</code>」→ v3 按 Tejun 意见去掉 no_tracing 补丁，改为 <code>struct scx_dump_data.busy</code>：在 dumping CPU 上忽略嵌套调用，使修复自包含、便于 stable 回退。带 <code>Fixes: f0e1a0643a59</code>、<code>Cc: stable # v6.12+</code>，Tejun 12-01 回复「Applied to sched_ext/for-7.4-fixes.」。</li>
+    </ul>
+    <p><b>KF_RCU_PROTECTED 的假 warning（Kuba Piecuch）</b>：<code>scx_bpf_dsq_peek()</code> 与 <code>scx_bpf_tid_to_task()</code> 用 <code>rcu_dereference()</code> 但依赖 <code>KF_RCU_PROTECTED</code>；<code>bpf_timer_cb()</code> 从 hrtimer softirq 运行且没有 <code>rcu_read_lock()</code>，在这些上下文调用会触发 <code>WARNING: suspicious RCU usage kernel/sched/ext/ext.c:11170</code>（sleepable 程序套 <code>bpf_preempt_disable()</code> 同理）。这是 lockdep 误报而非 UAF。按 Andrea 意见，v2 不逐个加 <code>rcu_read_lock()</code>，而是改用 <code>rcu_dereference_all()</code>（匹配 <code>scx_prog_sched()</code>/<code>rhashtable_lookup()</code>），并顺带把 <code>scx_bpf_cpu_curr()/scx_bpf_cid_curr()</code> 从 <code>guard(rcu)()+rcu_dereference()</code> 改为 <code>rcu_dereference_all()</code>，去掉每次调用的 RCU 读侧加/解锁开销（<code>ext.c</code> +4/−8，<code>Fixes: 44f5c8ec5b9a</code>/<code>41e3312861ea</code>，Andrea 给 <code>Reviewed-by</code>）。</p>
+    <p><b><code>ops.sub_caps_updated()</code> 的上下文约束（Kuba Piecuch）</b>：父调度器的 <code>scx_bpf_sub_grant()/sub_revoke()</code> 会同步投递子调度器的 <code>ops.sub_caps_updated()</code>，该回调继承调用者的锁上下文（如 rq 锁），在其中调用 rq-lock 敏感 kfunc 会作用于错误上下文（例如 <code>scx_bpf_cidperf_set()</code> 报 <code>Invalid target CPU</code> 并中止子调度器）。Kuba 最初的 RFC 提议延迟到 per-CPU hard irq_work，被 Tejun 明确否定：同步投递是有意设计，回调只用于追踪并向下传播 caps，真正生效后的动作应放 <code>ops.sub_ecaps_updated()</code>。最终拆成两件：</p>
+    <ul class="dash">
+      <li>运行时强制：<code>sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()</code>（2 补丁），12-01 Tejun「Applied 1-2 to sched_ext/for-7.4-fixes.」，随 rc5 pull 合入；</li>
+      <li>文档澄清：<code>Clarify ops.sub_caps_updated() context and intended use</code> v2（<code>internal.h</code>/<code>sub.c</code> +34/−9），明确「Use this only to track held caps and propagate grants and revokes to children ... Do not act on caps here (e.g. ... calling rq-lock-sensitive kfuncs such as <code>scx_bpf_cidperf_set()</code>)」，Tejun「Applied to sched_ext/for-7.5」。</li>
+    </ul>
+    <div class="quote">「The problem is that runnable tasks may not be on any DSQ. The BPF scheduler can hold tasks in its own data structures between ops.enqueue() and ops.dispatch()...」/ 关于 <code>sub_caps_updated</code> 的失败模式，Tejun 反问「Isn't this more of a documentation problem than anything else?」<span class="who">— Tejun Heo，日报 sched-20261216-006 与 sched-20261201-006 转述</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="mv b">1024</div><div class="ml">SCX_BSTR_FMT_LEN；format 含 NUL ≥ 1024 即 <code>-E2BIG</code></div></div>
+      <div class="metric"><div class="mv g">+4/−8</div><div class="ml">KF_RCU_PROTECTED 修复（ext.c，改用 <code>rcu_dereference_all()</code>）</div></div>
+      <div class="metric"><div class="mv g">+34/−9</div><div class="ml">sub_caps_updated 文档澄清 v2（for-7.5）</div></div>
+    </div>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261130171947.1433169-1-arighi@nvidia.com/">bstr v3</a> · <a href="https://lore.kernel.org/all/20261130054957.570822-1-maghasi@disroot.org/">Masoud 原始报告</a> · <a href="https://lore.kernel.org/all/f169fcfeae8226eab4b4abd2223318bb@kernel.org/">Tejun 合入 bstr</a> · <a href="https://lore.kernel.org/all/20261124103043.339553-1-jpiecuch@google.com/">KF_RCU_PROTECTED v2</a> · <a href="https://lore.kernel.org/all/20261130155148.2948874-1-jpiecuch@google.com/">sub_caps kfunc 拒绝</a> · <a href="https://lore.kernel.org/all/20261130173531.340393-1-jpiecuch@google.com/">sub_caps 文档 v2</a></p>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">深析二：任务生命周期与 dispatch 并发（fork 竞态、ops_state 锁、watchdog）</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Hang Zhengyang</b>、<b>Kuba Piecuch</b>（Google）、<b>Masoud Aghasi</b>、<b>Andrea Righi</b>（NVIDIA）</span>
+      <span class="meta-chip">维护者 <b>Tejun Heo</b></span>
+      <span class="badge b-merged">merged · sched_ext/for-7.4-fixes / rc5 / rc6</span>
+      <span class="meta-chip">日报 sched-20261125-011 / 20261205-003 / 20261208-015 / 20261208-009 / 20261217-009 / 20261214-013</span>
+    </div>
+
+    <h3 class="sub">fork 与 scx_post_fork() 的两条竞态</h3>
+    <p>新任务在 <code>scx_post_fork()</code> 之前就已按 PID 可见，并停留在 <code>SCX_TASK_INIT</code>。此时另两个路径可以动它：① 另一任务用 <code>sched_setscheduler()</code> 把它移入/移出 ext 类（<code>switching_to_scx()</code> 会 enable、<code>switched_from_scx()</code> 会 disable），随后 <code>scx_post_fork()</code> 再做一次状态转移，导致 <code>ops.enable()</code> 跑两遍或对从未 enable 的任务调 <code>ops.disable()</code>；② 在 <code>cgroup_post_fork()</code> 与 <code>scx_post_fork()</code> 之间写 <code>cgroup.procs</code> 迁移到另一调度器的 cgroup，<code>scx_rehome_task()</code> 会提前把任务置 <code>READY</code> 并在 ext 类上 enable，随后再次 enable。现场告警：</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>fork 竞态下的状态机告警（日报 sched-20261204-006）</span><span>dmesg</span></div>
+<pre><span class="cl ctx">[    8.241338] sched_ext: Invalid task state transition 0x4000000 -&gt; 0x8000000 for scxfk[266]</span></pre></div>
+    <ul class="dash">
+      <li><b>patch 1/2</b>（<code>Fixes: f0e1a0643a59</code>，<code>Cc: stable # v6.12+</code>）：<code>scx_post_fork()</code> 把 <code>scx_set_task_state(p, SCX_TASK_READY)</code> 移入 <code>task_rq_lock()</code> 内，并在同一 rq lock 下检查 <code>p-&gt;sched_class == &amp;ext_sched_class</code> 后才 enable；<code>switching_to_scx()</code> 遇 <code>SCX_TASK_INIT</code> 跳过 enable，<code>switched_from_scx()</code> 先读一次状态，仅当 state 既非 NONE 也非 INIT 才 disable。</li>
+      <li><b>patch 2/2</b>（<code>Fixes: bf9dee58ab56</code>，Tejun 追加 <code>Cc: stable # v7.3+</code>）：<code>scx_rehome_task()</code> 在 <code>scx_prepare_task_sched_change()</code> 之前保存原状态，若为 <code>SCX_TASK_INIT</code> 则保持 INIT、不置 READY、不 enable，把「<code>%INIT → %READY</code>」统一交给 <code>scx_post_fork()</code>。</li>
+    </ul>
+    <p>作者 v1 验证：加 debug-only 延迟到 <code>scx_post_fork()</code> 前，7 个类切换/迁移 case 修复前全部 warn 或 enable 两次、修复后干净；不加延迟连续迁移 700 秒，修复前 46133 个任务中 38 个被 enable 两次，修复后 44174 个中为 0；sched_ext selftests 全部通过。v2 按 Tejun 意见只改注释与风格（<code>ext.c</code>/<code>sub.c</code> 合计 +53/−22），12-05 Tejun「Applied 1-2 to sched_ext/for-7.4-fixes」，并随 rc6 pull 进入主线。</p>
+
+    <h3 class="sub">dispatch 的 ops_state / ops.dequeue() 锁竞态</h3>
+    <p>Kuba v2（4 补丁，12-05 随 rc5 pull 合入）修 <code>finish_dispatch()</code> 流程中的三类问题：① 任务在 <code>SCX_OPSS_DISPATCHING</code> 期间已可见于 DSQ，另一 CPU 消费并重新入队后其 QUEUED 状态被 dispatcher 的迟到 <code>ops_state = NONE</code> 覆盖，任务永久卡住；② remote 任务插入 <code>SCX_DSQ_GLOBAL</code> 时对 <code>p-&gt;scx.flags</code> 的 RMW 未持任务 rq 锁，可能丢失 <code>SCX_TASK_SUB_INIT</code>；③ <code>ops.dequeue()</code> 在错误的 <code>scx_locked_rq()</code> 下运行（例如 <code>scx_bpf_cpuperf_set(task_cpu(p), ...)</code> 报 <code>Invalid target CPU 1</code> 并中止子调度器）。修法是在目标 DSQ/rq 仍持锁时、调用 <code>ops.dequeue()</code> 之前清零 <code>ops_state</code>；通过新抽出的 <code>release_dispatching_and_lock_task_rq()</code> 在任务 rq 锁下把 remote 任务插入 global DSQ；destroyed user DSQ 时清 <code>ops_state</code> 后直接返回、交给 <code>scx_bypass()</code> 恢复，删除 <code>scx_wait_dispatching()</code>；附 <code>dequeue_remote</code> selftest（无 patch 2 时失败）。带 <code>Fixes: ebf1ccff79c4</code>/<code>cb86607ada73</code>、<code>Cc: stable # v7.1+</code>。</p>
+
+    <h3 class="sub">其余生命周期/稳定性修复</h3>
+    <ul class="dash">
+      <li><b>watchdog 检测不全</b>（Masoud Aghasi，12-07 v1，under review）：<code>check_rq_for_timeouts()</code> 与 <code>scx_watchdog_workfn()</code> 找到第一个超时 runnable task 就 break，导致一次 pass 无法检测多个独立 stalled sub-scheduler（<code>Fixes: 2c91169377f4</code>）。Tejun 质疑一次触发多次 exit 会压垮机器；作者给出 32-CPU 系统 1 root + 31 child、30s timeout/15s 间隔下最后一个 child 可能延迟约 8 分钟后提出跳过 aborting/root abort 即停/限制数量等折中，尚无 v2。</li>
+      <li><b><code>this_rq()</code> 假设</b>（Tejun 上游 <code>3dd52416e44a</code>，Kuba 6.18.y 回移 v2，3 补丁）：core scheduling 下 <code>ops.dispatch()</code> 可针对 sibling rq 执行，多个 kfunc 路径假定运行 CPU 与被 dispatch 的 rq 一致，导致 <code>scx_dsq_move()</code> 死锁或 <code>SCX_DSQ_LOCAL</code> 解析到错误 CPU；改用 <code>scx_locked_rq()</code>。v2 按 Sashiko 意见先回移两个前置 commit（保存/恢复 <code>scx_locked_rq</code>、<code>switch_rq_lock()</code>），在 v6.18.67（SMT-2 4-CPU VM、PROVE_LOCKING/PROVE_RCU）上 sibling <code>SCX_DSQ_LOCAL</code> 从 base 5/5 失败变为 5/5 通过，递归锁死锁 3/3 → 5/5 通过，远程 <code>SCX_DSQ_LOCAL_ON</code> 10/10 无 warning，runner 23/23。</li>
+      <li><b>PM bypass 计数失衡</b>（Andrea Righi，12-16 v2，under review）：<code>scx_pm_handler()</code> 在 PREPARE/POST 各自查找 <code>scx_root</code>，但 <code>bypass_depth</code> 自 <code>5c8d98a1b4de</code> 起是 per-<code>scx_sched</code> 的；PM 周期中 userspace 重启调度器会让新 root 以 <code>bypass_depth == 0</code> 启动，POST 将其打到 −1 触发 <code>dec_bypass_depth()</code> WARN（<code>ext.c:7123</code>），下一次 PREPARE 又触发 <code>inc_bypass_depth()</code> WARN（<code>ext.c:7108</code>）。v2 用 <code>scx_pm_depth</code> 计数支持嵌套周期、<code>sch-&gt;pm_bypassed</code> 标记持有者，并给出 virtme-ng 确定性复现；<code>Fixes: 5c8d98a1b4de</code>、<code>Cc: stable # v7.1+</code>。</li>
+      <li><b>dispatch_one() 丢 kick</b>（Kuba，12-12 v1，4 补丁）：<code>dispatch_one()</code> 释放 <code>rq-&gt;lock</code> 期间到达的 <code>SCX_KICK_IDLE</code>/<code>SCX_KICK_PREEMPT</code>/<code>SCX_KICK_WAIT</code> 可能被高优先级 donor 过滤、被 keep-last/<code>scx_rescue_keep()</code> 抵消或让 waiter 等到 slice 耗尽；用 <code>SCX_RQ_IN_DISPATCH</code> 放宽 <code>kick_one_cpu()</code> 过滤、新增 <code>SCX_RQ_DISPATCH_KICKED</code>/<code>SCX_RQ_DISPATCH_PREEMPTED</code> 以 <code>SCX_DSP_RETRY</code> 重跑 pick，附 <code>dispatch_kick</code> selftest（<code>Fixes: a9c1fbbd6dad</code>/<code>81aae789181b</code>，<code>Cc: stable</code>）。</li>
+      <li><b>删除无锁 <code>scx_rq_clock_invalidate()</code></b>（Tejun 上游 <code>d44093323131</code>，Kuba 6.18.y 适配 12-14）：该调用对 <code>rq-&gt;scx.flags</code> 做无锁 RMW，而其它写者都在 rq lock 下；作者论证缓存时钟在禁用期间不可被重新验证、下次启用前的 rq lock 周期也会刷新，因此直接删除整段 <code>for_each_possible_cpu()</code> 循环，<code>Fixes: 3a9910b5904d</code>。</li>
+      <li><b>reset task fields after ops.exit_task()</b>（Changwoo Min，<code>Fixes: 5771e79e461e</code>，<code>Reported-by: Andrea Righi</code>）：v2 patch 1 把 <code>scx_reset_task_fields()</code> 从 <code>ops.disable()</code> 前移到 <code>ops.exit_task()</code> 之后，修 <code>dsq_vtime</code>/<code>bpf_priv</code> 在 sub-scheduler handoff 时泄漏给下一个调度器；与 bpf_priv 系列一并合入 rc5 pull。</li>
+      <li><b>简单修复</b>：<code>sched_ext: Don't skip NONE tasks in sched_ext_dead()</code>（Chris Mason，rc5 pull）；<code>scx_enq_cpu_selected</code> 标志保持见 section 06。</li>
+    </ul>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">38 → 0</div><div class="ml">700s 迁移压测：修复前 46133 任务中 38 个 double-enable，修复后 44174 个中 0 个</div></div>
+      <div class="metric"><div class="mv g">5/5 · 0 lockdep</div><div class="ml">6.18.y v2 sibling <code>SCX_DSQ_LOCAL</code> 测试（base 5/5 失败）</div></div>
+      <div class="metric"><div class="mv o">约 8 分钟</div><div class="ml">31 child 同时 stall 时最后一个的检测延迟（作者计算）</div></div>
+    </div>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261204012744.195571-1-hang.zhengyang1010@gmail.com/">fork 竞态 v1</a> · <a href="https://lore.kernel.org/all/20261205030427.933980-1-hang.zhengyang1010@gmail.com/">fork v2</a> · <a href="https://lore.kernel.org/all/20261125112553.1539758-1-jpiecuch@google.com/">dispatch 锁 v2</a> · <a href="https://lore.kernel.org/all/20261207124356.3756630-1-maghasi@disroot.org/">watchdog 补丁</a> · <a href="https://lore.kernel.org/all/20261208120928.224840-1-jpiecuch@google.com/">this_rq v2 cover</a> · <a href="https://lore.kernel.org/all/20261216232109.2625703-1-arighi@nvidia.com/">PM bypass v2</a> · <a href="https://lore.kernel.org/all/20261214142726.3217537-1-jpiecuch@google.com/">6.18.y clock invalidate 删除</a></p>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">深析三：新接口 <code>p-&gt;scx.bpf_priv</code> 与 dl_server/SCX 交互</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Changwoo Min</b>（Igalia）、<b>Hang Zhengyang</b>、<b>Tejun Heo</b>、<b>Michal Blaszczyk</b>、<b>Peng Huang</b>（Google）</span>
+      <span class="badge b-review">under review · bpf_priv v2 / dl_server</span>
+      <span class="meta-chip">日报 sched-20261123-009 / 20261203-004 / 20261209-007 / 20261216-006 / 20261217-016</span>
+    </div>
+
+    <h3 class="sub">bpf_priv：O(1) 任务上下文查找</h3>
+    <p>BPF 调度器把每任务上下文放在 task local storage 或 arena 中，几乎每个回调都要 <code>bpf_task_storage_get()</code>；tracing 程序读上下文也要先查 storage；sub-scheduler 场景下还需区分「谁的值」。Changwoo Min 的系列新增 <code>struct sched_ext_entity.bpf_priv</code>（opaque u64，内核绝不 dereference），由任务所属调度器通过 <code>scx_bpf_task_set_priv()</code> 设置（通常是 task context 的 arena 指针），任意 BPF 程序一次普通 load 即可读取；配套 <code>scx_bpf_sched_id()</code>/<code>scx_bpf_task_sched_id()</code>（单调递增、永不复用的 id）给值打 tag。v1 5 补丁为 <code>bpf_data</code>/<code>set_data</code>，Andrea Righi 评审提出三点后 v2 扩为 8 补丁（+944/−8）：</p>
+    <ul class="dash">
+      <li>改名为 <code>bpf_priv</code> / <code>scx_bpf_task_set_priv()</code> / compat reader <code>scx_bpf_task_priv()</code>；</li>
+      <li>新增 patch 1 把字段重置移到 <code>ops.exit_task()</code> 之后（<code>Fixes: 5771e79e461e</code>），修 <code>ops.exit_task()</code> 仍可写入导致 sub-scheduler handoff 泄漏；</li>
+      <li>新增 patch 2 在 <code>ops.enable()</code> 前标记任务 <code>SCX_TASK_ENABLED</code>，<code>scx_bpf_task_set_priv()</code> 只接受 enabled 任务，取消 v1 对 <code>ops.enable()</code> 的例外；</li>
+      <li>新增 <code>sched_id</code>、<code>task_bpf_priv</code>、<code>sub_handoff</code> 三个 selftest，覆盖 SCHED_EXT/SCHED_FIFO 切换、卸载、fork 与 sub-scheduler handoff。</li>
+    </ul>
+    <p>作者性能数据（2-socket AMD EPYC 9R45，192 CPU，SMT off，7.4-rc4）：sysbench OLTP/MariaDB 固定 60% 饱和吞吐下，<code>bpf_stats</code> 显示 <code>ops.select_cpu()</code> 每次调用便宜 <b>9%</b>、<code>ops.running()</code> 便宜 <b>12%</b>，scx_lavd BPF 程序占用总 CPU 时间少 <b>6%</b>；stress-ng futex 吞吐 +10%、memtier p99 延迟 +12%，其它负载无变差。</p>
+
+    <h3 class="sub">dl_server 保护缺口与 ext_server 启动时机</h3>
+    <p><b>Hang Zhengyang 的两处 dl_server 缺口</b>（11-23 v1，2 补丁，附复现/压测数据）：① full mode disable 时 <code>scx_root_disable()</code> 只在最后的 <code>dl_server_swap_bw()</code> 循环才重新 attach fair_server，但任务早已回落到 fair，等待 RCU grace period 的 disable 会被 RT 任务饿死的 fair 任务卡住（栈停在 <code>synchronize_rcu_normal -&gt; rcu_sync_enter -&gt; scx_root_disable</code>）；修法是在 <code>was_switched_all</code> 为真、清除 <code>__scx_switched_all</code> 之前就对每个 possible CPU attach fair_server（<code>Fixes: e7b63427fdb4</code>，<code>Cc: stable # v7.2+</code>）。② <code>enqueue_task_scx()</code> 只在 <code>rq-&gt;scx.nr_running</code> 0→1 时启动 ext_server，而 disable 期间 <code>scx_claim_exit()</code> 置 aborting 后 DSQ 不再取任务、<code>nr_running</code> 保持 &gt;0，停止的 ext_server 不会重启（现场 <code>rcu_preempt kthread starved for 65011 jiffies!</code>）；改为每次 enqueue 无条件 <code>dl_server_start(&amp;rq-&gt;ext_server)</code>（<code>Fixes: cd959a356205</code>，<code>Cc: stable # v7.0+</code>）。</p>
+    <table class="data">
+      <tr><th>作者自测（8 vCPU KVM，PREEMPT_RCU、NO_HZ_FULL，scx_simple）</th><th class="num">无补丁</th><th class="num">patch 1</th><th class="num">patch 2</th><th class="num">两补丁</th></tr>
+      <tr><td>patch 1 复现（stuck）</td><td class="num neg">37/300</td><td class="num pos">0/300</td><td class="num">-</td><td class="num pos">0/300</td></tr>
+      <tr><td>同上 KASAN+lockdep</td><td class="num neg">3/100</td><td class="num pos">0/100</td><td class="num">-</td><td class="num pos">0/100</td></tr>
+      <tr><td>15 分钟 stress（KASAN+lockdep）</td><td class="num neg">hung 4 min</td><td class="num">hung 2–5 min</td><td class="num">1/3 hung</td><td class="num pos">6/7 ok</td></tr>
+      <tr><td>perf bench sched messaging（均值）</td><td class="num">1.849 s</td><td class="num">-</td><td class="num">-</td><td class="num pos">1.821 s</td></tr>
+    </table>
+    <p><b>ext_server 从 tick 启动</b>（Tejun Heo，11-25 v1，for-7.5，5 文件 +182/−4）：<code>ext_server</code> 只在首次入队时启动、pick 无任务就停止，而 BPF 调度器可把任务运行在任意 CPU；若目标 CPU 的 ext_server 已停且无新 enqueue（例如被更高调度类占用），任务只能等 watchdog（<code>scx_central</code> + SCHED_FIFO 自旋可复现 &gt;10s 停滞）。方案是在高优先级类占用 CPU 时从 tick 启动 ext_server（本地 DSQ 有任务立即启动；否则若 SCX 有 runnable 任务则至多每 server 周期一次），用 per-node populated rq 计数判断而无需每 tick 扫描；patch 2 在 nohz_full CPU 上从 <code>sched_tick_remote()</code> 做同样的事。Peter 认为实现「pretty awful」、建议由 DSQ 负责；Tejun 解释 runnable 任务不一定在任一 DSQ 上，只有 <code>ops.dispatch()</code> 知道目标 CPU；Andrea Righi 又提出「local DSQ 插入 + BPF kick 目标 CPU 时启动 ext_server」的替代设计。12-16 Tejun 再次 ping，三条路线仍未选定。</p>
+
+    <p><b>dl_server 出队不清 tick dependency</b>（Michal Blaszczyk，12-09，+5 行）：<code>52d15521eb75</code> 为修 hotplug stall 让 dl_server 不计入 <code>rq-&gt;nr_running</code>，但 <code>inc_dl_tasks()/dec_dl_tasks()</code> 同时负责更新 tick dependency，于是 server 出队后 <code>TICK_DEP_BIT_SCHED</code> 可能长期残留，nohz_full CPU 上本可 tickless 的任务持续以 HZ 频率收 tick。补丁在 server 分支显式调用 <code>sched_update_tick_dependency()</code>：</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>inc_dl_tasks()：恢复 server (de)queue 的 tick dependency 更新（+5 行）</span><span>kernel/sched/deadline.c</span></div>
+<pre><span class="cl ctx"> 	dl_rq-&gt;dl_nr_running++;</span><span class="cl ctx"> </span><span class="cl add">+	/* Servers aren't in nr_running, but sched_can_stop_tick() sees them. */</span><span class="cl ctx"> 	if (!dl_server(dl_se))</span><span class="cl ctx"> 		add_nr_running(rq_of_dl_rq(dl_rq), 1);</span><span class="cl add">+	else</span><span class="cl add">+		sched_update_tick_dependency(rq_of_dl_rq(dl_rq));</span></pre></div>
+    <p>4-vCPU QEMU（<code>nohz_full=1-3</code>、<code>HZ=1000</code>、<code>SCX_SLICE_INF</code> 任务 pin CPU 2）上本地 timer 中断从 <b>333–1009/s</b> 降到 <b>0–1/s</b>；<code>Fixes: 52d15521eb75</code>，尚无 review。</p>
+
+    <p><b>scx_switched_all 下 fair 负载残留</b>（Peng Huang，v4）：<code>scx_switched_all()</code> 后 <code>rq-&gt;cfs.avg.util_sum</code> 冻结，CPU idle 时 <code>update_idle_rq_clock_pelt()</code> 仍累加陈旧负载，可能把 rq 判为 overutilized 并卡住 <code>rq_clock_pelt()</code>、连带冻结 RT/DL 的 PELT；v4 明确为「一次性 flush 空 cfs_rq 上 pending 的 <code>cfs_rq-&gt;removed</code> 条目」，在 <code>scx_enable()</code> 的 per-CPU 循环中调用导出的 <code>__sched_balance_update_blocked_averages(rq)</code>。12-17 zhidao su 报告 7.1 QEMU（<code>CFS_BANDWIDTH</code>、<code>cpu.max=1ms/100ms</code>、scx_simple）上被 throttle 且无排队的 cfs_rq 已被 <code>tg_throttle_down()</code> 从 <code>rq-&gt;leaf_cfs_rq_list</code> 摘除、flush 从不访问它，询问是否需在 <code>tg_unthrottle_up()</code> 中 flush；作者尚未回复。</p>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">-9% / -12%</div><div class="ml">bpf_priv：<code>ops.select_cpu()</code> / <code>ops.running()</code> 每次调用开销（192-CPU EPYC）</div></div>
+      <div class="metric"><div class="mv g">-6%</div><div class="ml">scx_lavd BPF 程序占用总 CPU 时间</div></div>
+      <div class="metric"><div class="mv g">37/300 → 0/300</div><div class="ml">dl_server patch 1 复现（patch 2 配合后 6/7 stress 通过）</div></div>
+    </div>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261201054850.780664-1-changwoo@igalia.com/">bpf_data v1 cover</a> · <a href="https://lore.kernel.org/all/20261203045618.982539-1-changwoo@igalia.com/">bpf_priv v2 cover</a> · <a href="https://lore.kernel.org/all/20261123-scx-dlsrv-v1-0-87c342d8246e@gmail.com/">dl_server 缺口 cover</a> · <a href="https://lore.kernel.org/all/20261125103420.2785659-1-tj@kernel.org/">ext_server tick v1</a> · <a href="https://lore.kernel.org/all/20261209111510.346562-1-michalblk@google.com/">dl_server tick dependency</a> · <a href="https://lore.kernel.org/all/2994b4b3c3e5aa6b1a78f4fc240fb3b0@kernel.org/">Tejun 12-16 ping</a></p>
+  </div>
+
+  <div class="card">
+    <h3 class="sub" style="margin-top:0;">其余动态一句简报</h3>
+    <ul class="dash">
+      <li><b>Reenqueue IMMED tasks when a higher class wins the pick</b>（Kuba Piecuch，11-25 RFC，2 补丁）：<code>SCX_ENQ_IMMED</code> 依赖 <code>rq-&gt;next_class</code>/<code>wakeup_preempt_scx()</code> 检测更高类，但调度策略提升、DL replenish、带宽解除节流、ext dl_server 选到 SCX 后 RT 接管、core-sched forced-idle 后 RT 唤醒等路径绕过该钩子；补丁在 <code>__schedule()</code> 统一 pick 路径后新增 <code>scx_settle_pick()</code> 延迟 reenqueue 本地 DSQ，附 <code>immed_strand</code> selftest。无当日评审。</li>
+      <li><b>Fix stale fair load weight after renice under SCX</b>（Steven Rostedt，12-05）：Claude Code 生成的一行补丁被 Tejun 先合入 <code>sched_ext/for-7.4-fixes</code> 又撤回；Andrea 指出正确方向是 <code>switching_to_fair()</code> 重建权重并同步 <code>se-&gt;avg.load_avg</code>（Zicheng v4 旧系列），邮件列表随后演变为一场关于 AI 生成补丁署名/责任/<code>Assisted-by</code> vs <code>Vibe-coded-with:</code> 的长讨论，补丁被搁置。</li>
+      <li><b>Support L2 cache isolation / switching_to() 代理 donor 契约</b>：Andrea Righi 的 <code>sched: Let switching_to() decide whether to keep a retained proxy donor</code>（<code>20261126111649.208476-1-arighi@nvidia.com</code>）成为 Peter 认可方向，与 Peng Huang 的 proxy donor class-switch 系列功能重叠（见 section 04）。</li>
+      <li><b>sched_ext selftest / 文档</b>：<code>ops.enqueue()/dispatch()</code> 等若干 selftest 随 rc5 pull 合入；<code>sched_ext: Prefer v2 kfunc names in compat.bpf.h</code>、<code>tools/sched-ext</code> arena BTF 与冷评审健壮性修复在窗口内持续更新（日报 11-19/11-21/12-11 等）。</li>
+    </ul>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261125112553.1539758-1-jpiecuch@google.com/">dispatch 锁</a> · <a href="https://lore.kernel.org/all/20261126182255.4146389-1-jpiecuch@google.com/">try_steal_cookie（见 section 06）</a></p>
+  </div>
+</section>
+
+<section id="s06">
+  <div class="sec-head"><span class="sec-no">06</span><h2>core scheduling 与调度核心正确性</h2></div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Ibrahim Elshahed</b>（Amazon）、Co-developed-by <b>Roman Kagan</b></span>
+      <span class="meta-chip">维护者 <b>Peter Zijlstra</b>、<b>Ingo Molnar</b></span>
+      <span class="badge b-merged">merged · tip/sched/urgent + tip/sched/core</span>
+      <span class="meta-chip">日报 sched-20261118-002 / 20261120-003 / 20261123-020 / 20261207-009</span>
+    </div>
+
+    <h3 class="sub">背景与问题：SM_IDLE fast path 后的 stale <code>core_pick</code> 与 forced idle</h3>
+    <p>core scheduling 下，core-wide 选择会把 pick 留在 idle sibling 的 <code>rq-&gt;core_pick</code> 并强制另一 sibling idle。若被选任务在 idle sibling 调度前被迁移走、且它是该 rq 上唯一任务，<code>SM_IDLE</code> fast path 会让该 sibling 无 pick 地回到 idle——core 随后带着残留状态维持 forced idle、无事可跑；forced-idle 记账还会继续使用过期指针，甚至在任务及其 cgroup 已释放后读写，造成 <code>__cgroup_account_cputime_field()</code> oops 或 KASAN use-after-free。v1 两补丁发出后 Peter 质疑 patch 2 的 <code>rq-&gt;core_pick</code> 条件冗余并建议补 selftests，v2（11-20）改为 3 补丁。</p>
+
+    <h3 class="sub">方案：dequeue 清 <code>core_pick</code> + forced-idle 时禁走 fast path</h3>
+    <ul class="dash">
+      <li><b>patch 1/3 <code>Clear a stale rq-&gt;core_pick after dequeue</code></b>（<code>Fixes: 4feee7d12603</code>，<code>Cc: stable</code>）：被选任务 dequeue 时清 <code>rq-&gt;core_pick</code>（以及 <code>rq-&gt;core_dl_server</code>），避免指针残留到下一次 <code>pick_next_task()</code> 覆盖，期间被迫 idle 记账记给已不在该 rq 运行的任务。</li>
+      <li><b>patch 2/3 <code>Don't take the idle fast path while the core is forced idle</code></b>（<code>Fixes: 3dcac251b066</code>，<code>Cc: stable</code>）：丢弃 v1 的 <code>rq-&gt;core_pick</code> 条件，仅在 core 处于 forced idle 时不走 <code>SM_IDLE</code> fast path。</li>
+      <li><b>patch 3/3 <code>selftests/sched: Add a test for stuck forced idle under core scheduling</code></b>：一个带 cookie 的任务循环 yield，每次尝试唤醒另一 sibling 上另一 cookie 的 SCHED_FIFO 任务以触发 core-wide pick + forced idle，随后在 0–50 µs 内把它迁到另一 core；yielding 任务须在 20 ms 内恢复推进。第二项测试在 stall 后 kill 任务、移除 cgroup、等 100 ms 让 RCU 释放，再跑短命任务以捕捉 stale <code>core_pick</code> 指向已释放任务导致的 UAF。最终 selftest 以 <code>a3130bcaad88780910e90a873dfbb976ebd5f29a</code> 合入 <code>tip/sched/core</code>（新增 <code>tools/testing/selftests/sched/cs_forceidle_test.c</code> 471 行）。</li>
+    </ul>
+    <p>两枚修复合入 <code>tip/sched/urgent</code>：<code>b704f052aa94</code>、<code>029c90c449bf</code>；11-23 首次 tip-bot 通知后，selftest 又先后以 <code>c47af8566706</code>、<code>74ce3843347b</code> 更新，12-07 最终定为 <code>a3130bca</code>。</p>
+
+    <h3 class="sub">效果</h3>
+    <table class="data">
+      <tr><th>测试（KVM guest 2c×2t，schedstats=enable）</th><th class="num">无补丁</th><th class="num">单独 patch 1</th><th class="num">单独 patch 2</th><th class="num">v2 全系列</th></tr>
+      <tr><td>两次/多次 240s boot</td><td class="num neg">两次 boot 均在 <code>__cgroup_account_cputime_field()</code> oops</td><td class="num">-</td><td class="num">-</td><td class="num pos">6 次 / 972562 次尝试：0 stuck、0 oops</td></tr>
+      <tr><td><code>cs_forceidle_test</code></td><td class="num neg">11 次全崩（0.4–2.2s，KASAN slab-UAF in <code>__account_forceidle_time()</code>）</td><td class="num neg">42/43/34 stall</td><td class="num pos">0 stall</td><td class="num pos">10/10 通过、dmesg 干净</td></tr>
+    </table>
+    <p>no-migrate 对照（194596 次尝试）同样干净。Peter 与 Ibrahim 的讨论在 v2 全部收敛，三枚均带 Peter <code>Signed-off-by</code>；Ingo 将修复收入 <code>tip/sched/urgent</code>、selftest 收入 <code>tip/sched/core</code> 并作为 committer 于 12-07 合入。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261120105822.7770-1-lshahed@amazon.de/">v2 cover</a> · <a href="https://lore.kernel.org/all/179663743993.2286038.18035665351813979145.tip-bot2@tip-bot2/">12-07 tip-bot2 selftest 合入</a> · <a href="https://git.kernel.org/tip/a3130bcaad88780910e90a873dfbb976ebd5f29a">tip selftest commit</a></p>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Fernand Sieber</b>（Amazon）</span>
+      <span class="meta-chip">维护者 <b>Peter Zijlstra</b>、<b>Ingo Molnar</b></span>
+      <span class="badge b-merged">merged · tip/sched/urgent</span>
+      <span class="meta-chip">日报 sched-20261113-002 / 20261123-021 / 20261129-010</span>
+    </div>
+    <h3 class="sub" >背景与问题：core scheduling 下 DL server 份额为 0.000%</h3>
+    <p>core scheduling 下，默认 fair server（50ms/1s，预留 5% CPU）的份额实测只有 <b>0.000%</b>：一个 CFS 任务在 SMT sibling 上与带 cookie 的 SCHED_FIFO 任务同核运行时，整个 RT 任务运行期间都拿不到 server 带宽（ext server 同样饿死）。根因由两个独立机制共同造成，单独修任意一处份额仍停留在 ~0%：</p>
+    <ul class="dash">
+      <li><b>deferred server 被计入 forced-idle 时间</b>：<code>update_curr_idle()</code> 把 forced-idle 时间扣在 fair/ext server 上，导致 runtime 在被 throttle 期间就耗尽、<code>replenish_dl_new_period()</code> 把激活推后整整一个 period；修复在 <code>update_curr_idle()</code> 中若 <code>forced_idle_rq(rq)</code> 直接 return（<code>f4626e1c3c14</code>）。</li>
+      <li><b>core-wide pick 的 DL server 排序按普通任务处理</b>：<code>pick_task()</code> 把 server 记录在 <code>rq-&gt;dl_server</code>，而 <code>p-&gt;dl_server</code> 只在任务被 switch in 才设置；core-wide 选择仍用 <code>prio_less()</code> 排各 sibling 的 pick，于是 sibling 的 server 刚 pick 出来的任务被按普通 fair/ext 任务排序、输给另一 sibling 的 RT 任务。此外还有 forced-idle 时 stale <code>rq-&gt;dl_server</code> 让 idle 被当成 deadline server 携带、idle 赢过可运行 sibling 任务的问题（<code>d2583cb03113</code>）。</li>
+    </ul>
+
+    <h3 class="sub">方案：按 sibling pick 经由的 server 参与 deadline 排序</h3>
+    <p>最终重做并合入 <code>tip/sched/urgent</code> 的 ranking 补丁 <code>edf8ee40167473828c1ae20ab9c6442f2e66dded</code>（<code>kernel/sched/core.c</code> 35+/16−，<code>Fixes: bd9bbc96e835</code>）做了三件事：<code>__task_prio(p, dl_server)</code> 不再看 <code>p-&gt;dl_server</code>，改看传入的 <code>dl_server</code> 参数返回 <code>-1</code>；拆出 <code>__prio_less(a, a_dl_server, b, b_dl_server, in_fi)</code>，deadline 比较使用 <code>a_dl_server ?: &amp;a-&gt;dl</code> 与 <code>b_dl_server ?: &amp;b-&gt;dl</code>，而 <code>prio_less(a, b, in_fi)</code> 保留给 core tree（core tree 上的任务并非正在被 pick，<code>p-&gt;dl_server</code> 仍有效）；<code>pick_next_task()</code> 新增 <code>max_dl_server</code>，每轮在设置 <code>rq_i-&gt;core_pick = p; rq_i-&gt;core_dl_server = rq_i-&gt;dl_server;</code> 后用 <code>__prio_less(max, max_dl_server, p, rq_i-&gt;dl_server, fi_before)</code> 选最大并更新 <code>max_dl_server</code>。Peter 曾评价 ranking 方案「I don't love this, but I don't see another way either, so yes」，并对 2/5 给出折叠替代实现；11-23 曾出现「ranking 进 sched/core、selftest 进 sched/urgent」导致 selftest 必挂的分支拆分问题，Fernand 回帖指出后，Ingo 于 11-29 将 <code>edf8ee40</code> 重做并移入 <code>tip/sched/urgent</code>，同轮 <code>[GIT PULL] scheduler fixes</code>（<code>sched-urgent-2026-11-29</code>）包含其 4 个提交。</p>
+
+    <h3 class="sub">效果</h3>
+    <table class="data">
+      <tr><th>测量</th><th class="num">预留份额</th><th class="num">实测</th></tr>
+      <tr><td>5s 窗口，plain tip</td><td class="num">5%</td><td class="num neg">10/10 失败，0.000%</td></tr>
+      <tr><td>5s 窗口，全系列</td><td class="num">5%</td><td class="num pos">31/31 通过，3.99–5.19%</td></tr>
+      <tr><td>2 cores × 2 threads selftest（idle charge + core-wide DL server pick 都修）</td><td class="num">5%</td><td class="num pos">4.0–5.2%</td></tr>
+      <tr><td>同上任一缺失（含缺 ranking）</td><td class="num">5%</td><td class="num neg">0.0%（缺 ranking 时 selftest 8/8 失败，CFS 0–1% vs 2.5% 下限）</td></tr>
+    </table>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261112161548.78189-1-sieberf@amazon.com/">v1 cover</a> · <a href="https://lore.kernel.org/all/179596082758.1190409.3375537221335737018.tip-bot2@tip-bot2/">edf8ee40 合入通知</a> · <a href="https://lore.kernel.org/all/awwwY8hActOg4A7U@gmail.com/">Ingo GIT PULL scheduler fixes</a></p>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>K Prateek Nayak</b>（AMD）</span>
+      <span class="meta-chip">回归跟踪 <b>Thorsten Leemhuis</b>；Debugged/Tested-by <b>Mihail Mihov</b></span>
+      <span class="meta-chip">维护者 <b>Peter Zijlstra</b>、committer <b>Ingo Molnar</b></span>
+      <span class="badge b-merged">merged · tip/sched/core</span>
+      <span class="meta-chip">日报 sched-20261207-016 / 20261208-010</span>
+    </div>
+
+    <h3 class="sub">背景与问题：从 2026-06 搁置至今的 core scheduling 延迟回归</h3>
+    <p>「core scheduling latency with idle load」回归从 2026-06-05 起挂在列表上；12-07 Thorsten Leemhuis 追问是否已修，Peter 明确回答「It has not; Prateek, can you write a proper Changelog to go with it?」。根因：引入 flat cgroup pick 之前，每个有 queued entity 的 cfs_rq 都在 force-idle 序列跟踪自己的 <code>zero_vruntime</code>（<code>zero_vruntime_fi</code>），供共同祖先处的 fair 任务 core-wide pick 使用；转换为 flattened pick 后所有 vruntime 追踪只在 root cfs_rq，<code>rq-&gt;cfs</code> 才是 core-wide pick 其它决策的唯一依据，只有 root 应追踪 <code>zero_vruntime_fi</code>。但 <code>85570f10a4c6 ("sched/eevdf: Move to a single runqueue")</code> 把 <code>cfs_prio_less()</code> 里的 <code>zero_vruntime_fi</code> 更新丢掉了；而 <code>cfs_prio_less()</code> 会在任务 enqueue 路径经 <code>rb_sched_core_less() -&gt; __sched_core_less() -&gt; prio_less() -&gt; __prio_less()</code> 被调用，唤醒/迁移到 idle CPU 的任务若未立即抢占 core-wide pick，<code>zero_vruntime_fi</code> 未更新会导致 forced-idle 下错误选核与巨大延迟（cyclictest 尾部延迟从几十 µs 恶化到 3ms 级）。</p>
+
+    <h3 class="sub">方案：<code>se_fi_update()</code> → <code>cfs_rq_fi_update()</code>，恢复 <code>cfs_prio_less()</code> 中的更新</h3>
+    <ul class="dash">
+      <li>把 <code>se_fi_update(const struct sched_entity *se, ...)</code> 重命名/改写为 <code>cfs_rq_fi_update(struct cfs_rq *cfs_rq, unsigned int fi_seq, bool forceidle)</code>：不再 <code>for_each_sched_entity()</code> 遍历层级，直接操作 root cfs_rq——若 <code>forceidle &amp;&amp; cfs_rq-&gt;forceidle_seq == fi_seq</code> 返回，否则设置 <code>forceidle_seq</code> 并 <code>cfs_rq-&gt;zero_vruntime_fi = cfs_rq-&gt;zero_vruntime</code>。</li>
+      <li><code>task_vruntime_update()</code> 改为调用 <code>cfs_rq_fi_update(&amp;rq-&gt;cfs, rq-&gt;core-&gt;core_forceidle_seq, in_fi)</code>（仍先检查 <code>p-&gt;sched_class != &amp;fair_sched_class</code> 返回）。</li>
+      <li>在 <code>cfs_prio_less()</code> 取得 <code>cfs_rqa = &amp;task_rq(a)-&gt;cfs</code>、<code>cfs_rqb = &amp;task_rq(b)-&gt;cfs</code> 后，对两者调用 <code>cfs_rq_fi_update(..., rq-&gt;core-&gt;core_forceidle_seq, in_fi)</code>，再计算 <code>se-&gt;vruntime</code> 与 <code>zero_vruntime_fi</code> 归一化后的 <code>delta</code>，从而恢复 enqueue 路径丢失的更新。</li>
+    </ul>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>cyclictest tail latency（数值）与修复前后对比（commit message 原文）</span><span>data</span></div>
+<pre><span class="cl ctx">o i7-1185G7 (4C/8T) (PREEMPT_LAZY, HZ=300) credits to Mihail:</span><span class="cl ctx"></span><span class="cl ctx">  kernel              no cookie  cookie</span><span class="cl ctx">  v7.4-rc3            53         3290</span><span class="cl ctx">  v7.4-rc3 + patch    53         54</span><span class="cl ctx"></span><span class="cl ctx">o 4th Generation AMD EPYC (PREEMPT_LAZY, HZ=250, HRTICK):</span><span class="cl ctx"></span><span class="cl ctx">  kernel              no cookie cookie</span><span class="cl ctx">  v7.4-rc6            63        3160</span><span class="cl ctx">  v7.4-rc6 + patch    63        64</span></pre></div>
+    <p>补丁（<code>kernel/sched/fair.c</code>，+11/−17）12-08 由 K Prateek 基于 <code>tip:sched/urgent</code>（<code>c8d7d8951baa</code>）发出，带 <code>Fixes: 85570f10a4c6</code>、<code>Closes</code> 回归链接、<code>Debugged-by/Tested-by</code>；Mihail 指出注释旧名与「in a CFS hierarchy」已过时，Peter 回复「Fixed, thanks!」并在合入版修正为 <code>cfs_rq_fi_update</code>/<code>cfs_rq-&gt;zero_vruntime_fi</code>。约一小时后 tip-bot2 通知 <code>ff8007b7c4a1c44253b9768ad665192e34254a63</code> 已由 Ingo Molnar 合入 <code>tip/sched/core</code>（12-08 14:04:44 +01:00）。作者称在带 sched-messaging coresched stress 的机器上运行数小时正常。</p>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">3290 → 54</div><div class="ml">i7-1185G7 cookie 模式尾部延迟（no cookie 53 不变）</div></div>
+      <div class="metric"><div class="mv g">3160 → 64</div><div class="ml">4th Gen AMD EPYC cookie 模式（no cookie 63 不变）</div></div>
+      <div class="metric"><div class="mv b">ff8007b7c4a1</div><div class="ml">合入 tip/sched/core；消除约 62×/50× 退化</div></div>
+    </div>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/62eceff0-a653-4511-b87a-6df547c78ef5@amd.com/">K Prateek 补丁</a> · <a href="https://lore.kernel.org/all/741c53b8-b0bf-4d5f-9cbf-3a94fd5b6abe@leemhuis.info/">Thorsten 追问</a> · <a href="https://lore.kernel.org/all/axfvE38cSESrMvtc@lima-fedora/">Mihail review nit</a> · <a href="https://lore.kernel.org/all/179673567001.2286038.16037034777480898236.tip-bot2@tip-bot2/">tip-bot2 合入</a> · <a href="https://git.kernel.org/tip/ff8007b7c4a1c44253b9768ad665192e34254a63">tip commit</a></p>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">core scheduling 扩展与优化：beyond SMT siblings 与 <code>try_steal_cookie()</code></h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Ahmed Abdelraoof</b> / <b>Anselm Busse</b>（Amazon）、<b>Kuba Piecuch</b>（Google）</span>
+      <span class="meta-chip">维护者 <b>Peter Zijlstra</b></span>
+      <span class="badge b-merged">merged · b29a53080db7</span>
+      <span class="meta-chip">日报 sched-20261204-009 / 20261205-012 / 20261207-004 / 20261127-003 / 20261207-010</span>
+    </div>
+
+    <h3 class="sub">Core scheduling beyond SMT siblings（RFC，维护者质疑动机）</h3>
+    <p>Ahmed Abdelraoof 与 Anselm Busse 的 4 补丁系列把 core scheduling 的隔离单元从写死的 <code>cpu_smt_mask()</code> 泛化为可配置的 <code>sched_core_isolation_mask()</code>，并新增 <code>cluster</code> 单元（x86 上为共享 L2 的 CPU 集合），以覆盖「两个 core 共享 L2 却无 SMT」处理器上 core scheduling 无事可做的空白。系列包含：抽 <code>sched_core_isolation_mask()</code> 骨架（无功能变化）；超过 8 CPU 单元时把第一个 rq lock 作为 <code>SCHED_CORE_NEST_SUBCLASS</code>、其余用 <code>raw_spin_lock_nest_lock()</code> 解决 lockdep <code>MAX_LOCKDEP_SUBCLASSES</code> 溢出；新增静态键 <code>sched_core_unit_present</code> 门控 <code>prctl(PR_SCHED_CORE)</code>（无 SMT 也能启用）；新增 <code>sched_core_unit={smt|cluster}</code> early_param。作者识别缓存类侧信道，频域信道明确列为未来工作，无 benchmark。</p>
+    <p>但维护者连续两轮质疑威胁模型与代价：</p>
+    <div class="quote">「And next you want L3? :-( Why are we worried about this L2 thing?」…「Please, sell me this thing with numbers, because as you might well know, I don't particularly like core sched very much and would rather see it go than grow.」<span class="who">— Peter Zijlstra，12-05 / 12-07 回复（日报 sched-20261207-004）</span></div>
+    <p>Li kunyu 也追问 SMT disabled 机器上的性能影响与 L2/L3 范围。作者尚未给出硬件侧信道带宽 vs 开销数据，无 v2；另有讨论指出 <code>cluster</code> 模式下整个单元共用一把 rq lock 是「以锁竞争换隔离」。</p>
+
+    <h3 class="sub"><code>try_steal_cookie()</code> 空源 rq 快速返回（已合入）</h3>
+    <p><code>sched_core_balance()</code> 为 forced-idle CPU 遍历 sched domain，经 <code>steal_cookie_task()</code> → <code>try_steal_cookie()</code> 找同 cookie 任务；原实现先关中断并 <code>double_rq_lock(dst, src)</code> 再检查 <code>src-&gt;core_tree</code>，即使为空也付出一次 IRQ-off 双 rq 锁与远程锁竞争。Kuba 的无锁 hint 补丁（<code>kernel/sched/core.c</code> +7 行）在关中断与加锁前先读 <code>RB_EMPTY_ROOT()</code>：</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>try_steal_cookie()：关中断与 double_rq_lock 前的无锁空树检查</span><span>kernel/sched/core.c</span></div>
+<pre><span class="cl ctx"> 	unsigned long cookie;</span><span class="cl ctx"> 	bool success = false;</span><span class="cl ctx"> </span><span class="cl add">+	/*</span><span class="cl add">+	 * Lockless hint: a missed concurrent enqueue is like arriving after</span><span class="cl add">+	 * unlock; a concurrent dequeue is caught under double_rq_lock().</span><span class="cl add">+	 */</span><span class="cl add">+	if (data_race(RB_EMPTY_ROOT(&amp;src-&gt;core_tree)))</span><span class="cl add">+		return false;</span><span class="cl add">+</span><span class="cl ctx"> 	guard(irq)();</span><span class="cl ctx"> 	guard(double_rq_lock)(dst, src);</span></pre></div>
+    <p>作者注明在 AI 编码助手协助下完成并自行 review/验证测试；Peter 先感慨「*sigh*, so we need AI to write effectively single line patches these days :-(」，随后认可「Anyway, the whole thing seems sane enough. Thanks!」，并以 committer 身份将 <code>b29a53080db7a78aecd57ddf31af9aa8ea01a588</code> 合入 <code>tip/sched/core</code>（12-07 11:00:41 +01:00）。无量化数据，仅有定性动机（大机器 forced-idle balance 时大量无谓的 IRQ-off 锁竞争）。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261203221307.86078-1-araoof@amazon.de/">beyond SMT cover</a> · <a href="https://lore.kernel.org/all/20261203221307.86078-2-araoof@amazon.de/">patch 1/4</a> · <a href="https://lore.kernel.org/all/20261126182255.4146389-1-jpiecuch@google.com/">try_steal_cookie 原补丁</a> · <a href="https://lore.kernel.org/all/179663846506.2286038.5975998462416023346.tip-bot2@tip-bot2/">tip-bot2 合入</a></p>
+  </div>
+
+  <div class="card">
+    <h3 class="sub" style="margin-top:0;">其余正确性修复简报</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Kuba Piecuch</b>（Google）、<b>Sebastian Andrzej Siewior</b>、<b>Peter Zijlstra</b>（Intel）</span>
+      <span class="badge b-merged">merged · sched_ext/for-7.5 / tip/sched/urgent</span>
+      <span class="meta-chip">日报 sched-20261124-006 / 20261201-004 / 20261216-007 / 20261204-003 / 20261205-008 / 20261207-014 / 20261217-029</span>
+    </div>
+    <ul class="dash">
+      <li><b><code>sched/core: Preserve WF_RQ_SELECTED across queued wakeups</code></b>（Kuba Piecuch，v3，2 补丁，<code>sched_ext/for-7.5</code>）：设置 <code>SCX_OPS_ALLOW_QUEUED_WAKEUP</code> 的 BPF 调度器在 wakeup 经 ttwu wakelist 投递时，<code>sched_ttwu_pending()</code> 只跨 wakelist 保留 <code>WF_MIGRATED</code>，丢掉 <code>WF_RQ_SELECTED</code>，导致 <code>ops.enqueue()</code> 被错误告知 <code>ops.select_cpu()</code> 未运行、<code>SCX_EV_SELECT_CPU_FALLBACK</code> 少计。patch 1 在 <code>task_struct</code> 新增 <code>unsigned sched_rq_selected:1</code>（+13/−3，<code>Fixes: 3539c6411a7c</code>），<code>__ttwu_queue_wakelist()</code> 保存标志、<code>sched_ttwu_pending()</code> 重建 <code>WF_MIGRATED | WF_RQ_SELECTED</code>；patch 2 为 <code>enq_cpu_selected</code> selftest。12-16 Tejun ping 后 Peter 澄清此前误标完成，给 <code>Acked-by</code> 并同意经 sched_ext 树收取；12-17 Kuba 给出 GCC 12.5–15.2 / Clang 19.1、21.1（x86_64、arm64、riscv64）codegen 对比，提议互换 <code>WF_RQ_SELECTED</code>（0x80）与 <code>WF_CURRENT_CPU</code>（0x40），Peter 同意发 follow-up 重排 flags、否决 <code>FIELD_GET/PREP</code> 方案。</li>
+      <li><b><code>sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug</code></b>（syzbot 报告，Sebastian 解码；最终由 Peter Zijlstra 改写合入）：IRQ 亲和性变更与 CPU hotplug 并发时，<code>affine_move_task()</code> 中 <code>__migrate_task()</code> 因目标 CPU 下线而失败，任务留在当前 rq 但 <code>cpus_mask</code> 指向旧 mask，随后 <code>migrate_enable()</code> 因 <code>migration_pending</code> 为 NULL 触发 <code>WARN_ON_ONCE(!pending)</code>。</li>
+      <li>演化链：Sebastian v3 在 <code>__migrate_task()</code> 失败时用 <code>do_set_cpus_allowed()</code> 重置 mask（Karl Mehltretter 复测发现 <code>WARN_DOUBLE_CLOCK</code>）→ Peter 11-26 改写统一走 <code>select_fallback_rq()</code>（Karl 证明在 <code>migration_cpu_stop()</code> 持 <code>rq-&gt;lock</code> 时二次取锁、触发 <code>possible recursive locking detected</code> 死锁，arm64 KVM 与 PREEMPT_RT 均复现）→ Peter 12-03 给出最终版：新增不加锁的 <code>__select_fallback_rq()</code>、<code>__set_cpus_allowed_force()</code>，删除 <code>__migrate_task()</code>，<code>migration_cpu_stop()</code> 在 <code>!is_cpu_allowed()</code> 时选 fallback CPU 后直接 <code>move_queued_task()</code>，并覆盖 <code>__balance_push_cpu_stop()</code> 与 <code>sched_non_preferred_cpu_push_stop()</code>。</li>
+      <li>合入：12-04 系列进入 <code>tip/sched/urgent</code>（<code>e4ab146fb64a</code>、<code>2ed334c78bec</code>、<code>47578f68a641</code>、<code>6b4390894767</code>），12-05 最终修订版 <code>c1fd8d5070db39f6c222ca2c06235313fc972c55</code> 由 Ingo Molnar 提交（+13/−36，<code>Fixes: af449901b84c</code>，<code>Debugged-by: Sebastian Andrzej Siewior</code>）。原 v3 与 Zhen Wang 的 2 行 RFC（<code>SCA_MIGRATE_ENABLE</code> 失败时恢复 <code>cpus_ptr</code>）均被作者撤回/drop。Karl 另用 TLA+ 锁模型（<code>github.com/kmehltretter82/linux-locking-formal</code>）指出锁后调用 <code>__select_fallback_rq()</code> 仍可能触发 cpuset fallback 对已离 rq 任务的 <code>do_set_cpus_allowed()</code> WARN 与 <code>WARN_DOUBLE_CLOCK</code>，并给出用 <code>rq_clock_start_loop_update()/stop_loop_update()</code> 包住的 stopper diff（11+/12−），该点尚未反映在已合入 commit 中。</li>
+    </ul>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261130130447.2225810-1-jpiecuch@google.com/">WF_RQ_SELECTED v3</a> · <a href="https://lore.kernel.org/all/20261215212049.GC2982931@noisy.programming.kicks-ass.net/">Peter Acked-by</a> · <a href="https://lore.kernel.org/all/9eeaf4acce23248536eb04a0b7e33001@kernel.org/">Tejun Applied</a> · <a href="https://lore.kernel.org/all/20261216090127.GG2160990@noisy.programming.kicks-ass.net/">Peter codegen 建议</a> · <a href="https://lore.kernel.org/all/179646474218.2286038.8827776550214463134.tip-bot2@tip-bot2/">hotplug 修复合入通知</a> · <a href="https://lore.kernel.org/all/6a9919ac.94649fcc.25487e.0005.GAE@google.com/">syzbot 报告</a> · <a href="https://lore.kernel.org/all/20261203130519.GC677025@noisy.programming.kicks-ass.net/">Peter 12-03 改写 diff</a> · <a href="https://lore.kernel.org/all/20261207114335.724522-1-zhen.wang1@unisoc.com/">Zhen Wang drop 补丁</a></p>
+  </div>
+</section>
+<!-- ═══════════ 07 cache-aware / NUMA / topology ═══════════ -->
+<section id="s07">
+  <div class="sec-head"><span class="sec-no">07</span><h2>Cache-aware、NUMA 与 topology：合入后的稳态修复与放置信号</h2></div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="meta-line">
+      <span class="meta-chip">周期 <b>2026-11-18 ~ 2026-12-17</b></span>
+      <span class="badge b-merged">4 批合入 tip</span>
+      <span class="badge b-review">1 个合并修复系列</span>
+      <span class="badge b-rfc">NUMA 放置信号 RFC</span>
+    </div>
+    <p>这一个月的主线不在「新特性」，而在 cache-aware scheduling 合入后暴露的<b>稳态缺陷</b>、NUMA balancing 的<b>陈旧状态与放置盲区</b>，以及 topology 构建期的对象复用问题。月度脉络可以分为三段：</p>
+    <ul class="dash">
+      <li><b>11-18 ~ 11-26：</b>cache-aware 的 <code>task_cache_work()</code> 开销优化合入 tip/sched/core（<code>953f9fc86e54</code>）；memory-heavy 进程的 RSS 门控获 Red Hat 复测；topology 的 <code>sched_domain_shared</code> 重复 claim 泄漏合入 tip/sched/urgent（<code>40fddc398878</code>）。</li>
+      <li><b>11-28 ~ 12-08：</b>Andrea Righi 的「stale NUMA placement state」3 提交合入 tip/sched/core；mmcid 4 个内核修复合入 tip/core/rseq；cache-aware 文档 v2 与 <code>can_migrate_llc()</code> 决策矩阵注释修正发出。</li>
+      <li><b>12-10 ~ 12-17：</b>NUMA VMA 扫描过滤器 v6（promotion 不再被放置过滤器卡死）；Chen Yu 把三方修复打包成 cache-aware 6 补丁系列；<code>llc_to_node()</code>、<code>sd_share_id</code>、单 CPU domain 共享 claim 等 topology 修复推进；EAS 改用每 performance domain 一张 EM 表。</li>
+    </ul>
+    <div class="metrics">
+      <div class="metric"><div class="mv b">6 补丁</div><div class="ml">cache-aware scan + footprint 合并修复系列（+210/−58）</div></div>
+      <div class="metric"><div class="mv g">3 提交</div><div class="ml">NUMA stale placement 合入 tip/sched/core</div></div>
+      <div class="metric"><div class="mv g">4 提交</div><div class="ml">mmcid 合入 tip/core/rseq（3 个 Cc stable）</div></div>
+      <div class="metric"><div class="mv o">8 补丁</div><div class="ml">NUMA 不可迁移内存放置信号 RFC</div></div>
+    </div>
+  </div>
+
+  <!-- 7.1 cache-aware 合并修复系列 -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">7.1 cache-aware 的「合入后修复」总装：scan 自锁、footprint 估计与 RSS 下限</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Hang Zhengyang / Chen Yu / Jemmy Wong / Tim Chen</b>（Intel 等）</span>
+      <span class="meta-chip">系列 <b>6 补丁 v1</b>（12-12，基于 sched/core <code>5be296f11133</code>）</span>
+      <span class="badge b-review">under review · v1</span>
+      <span class="meta-chip">日报 sched-20261118-017/018、20261203-009、20261208-005、20261209-002、20261211-001、20261212-003、20261215-006、20261216-016</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>cache-aware scheduling（<code>CONFIG_SCHED_CACHE</code>）把任务按 LLC 聚合，但 11 月的实测暴露出三类互相叠加的问题：</p>
+    <ul class="dash">
+      <li><b>活跃线程平均值冻结（patch 1）</b>：<code>task_cache_work()</code> 开头用 <code>invalid_llc_nr()</code> 提前返回，而它测试的 <code>grp-&gt;nr_running_avg</code> 只在函数末尾扫描后才更新。线程突发越过 LLC 上限后，下次在开头被拦截，<code>update_avg_scale()</code> 永远不执行；进程回落到少量线程后仍持续失去 cache-aware（<code>grp-&gt;cpu = -1</code>），直到 exec 或调高 <code>llc_aggr_tolerance</code>。根因由 <code>Fixes: 7b34bb1ca324</code> 引入。</li>
+      <li><b>memory-heavy 进程 footprint 估计为 0（patch 5/6）</b>：完整 VMA list sweep 对 NAS MG Class D（112 线程）需要 30–40 秒，而 footprint 只在 sweep 完成后才由 <code>task_numa_placement()</code> 更新；双路 Sierra Forest 上开 CAS 反而慢 <b>65%</b>。即使有 within-sweep 累积，NUMA hint fault 仍要等 scanner 置 PTE 无效后触发，NAS MG 约 4.4s 后才超过 LLC size。</li>
+      <li><b>exec 遗留 footprint 与 PowerPC fail-open</b>：exec 切换 cache group 时没有从旧 group 扣减任务足迹；POWER9 上 <code>get_effective_llc_bytes()</code> 返回 0，容量检查 <code>llc_bytes * scale &lt; footprint * PAGE_SIZE</code> 在 footprint 为 0 时变成 <code>0 &lt; 0</code> 而放行聚合，<code>stress-ng sem</code> 回退 29%。</li>
+    </ul>
+
+    <h3 class="sub">方案与修复</h3>
+    <p>Chen Yu 把原本分散在四个线程的修复打包成一个系列（6 补丁，只改 <code>include/linux/sched.h</code> 与 <code>kernel/sched/fair.c</code>）：</p>
+    <ul class="dash">
+      <li><b>1/6</b>（Hang Zhengyang，<code>Fixes: 7b34bb1ca324</code>）：拆出 <code>exceed_llc_nr()</code>，开头只检查单线程 / 零 scale / <code>exceed_llc_capacity()</code>；扫描后先 <code>update_avg_scale()</code> 再测 <code>exceed_llc_nr()</code>，超限则把 <code>grp-&gt;cpu</code> 置 −1。按 Tim Chen 意见直接用 <code>get_nr_threads()</code> 检查，不再包 <code>llc_single_threaded()</code>。</li>
+      <li><b>2/6、3/6</b>（Chen Yu）：<code>sched_cache_group-&gt;footprint</code> 改为 <code>atomic_long_t</code>；把 <code>task_numa_placement()</code> 循环内每 node/fault type 的原子累加移到函数末尾，新增 <code>sched_cache_footprint_add()</code> 一次累加 <code>p-&gt;total_numa_faults - prev_faults</code>。</li>
+      <li><b>4/6</b>（Jemmy Wong，<code>Fixes: 808915f982c2</code>）：新增 <code>sched_cache_footprint_remove()</code>，<code>sched_cache_replace_grp()</code> 换组时从旧 group 减去任务足迹，覆盖 exit 与 exec 两条路径。</li>
+      <li><b>5/6、6/6</b>（Tim Chen，<code>Fixes: 808915f982c2</code>、<code>Reported-by: Jirka Hladky</code>）：新增 <code>sched_cache_window footprint_window</code>（<code>batch</code>/<code>contrib</code>），<code>task_numa_fault()</code> 以 512 页（一个 THP）为批量把 NUMA hint fault 加到任务局部窗口并同步到 <code>grp-&gt;footprint_pending</code>；第二次 sweep 前（<code>mm-&gt;numa_scan_seq &lt; 2</code>）用 <code>MM_ANONPAGES + MM_SHMEMPAGES</code> 作 footprint 下限。</li>
+    </ul>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>task_cache_work() 的新控制顺序（据 6 补丁 v1 描述）</span><span>kernel/sched/fair.c</span></div>
+<pre><span class="cl ctx">	/* 开头只对“无论如何都不能聚合”的情况提前返回 */</span><span class="cl add">+	if (get_nr_threads(p) &lt;= 1 || !get_sched_cache_scale(1) ||</span><span class="cl add">+	    exceed_llc_capacity(grp, curr_cpu))</span><span class="cl ctx">		return;</span><span class="cl ctx">	... /* 扫描线程分布 */</span><span class="cl add">+	update_avg_scale(&amp;grp-&gt;nr_running_avg, nr_running);</span><span class="cl add">+	if (exceed_llc_nr(grp, curr_cpu)) {</span><span class="cl add">+		grp-&gt;cpu = -1;</span><span class="cl add">+		return;</span><span class="cl add">+	}</span></pre></div>
+
+    <p>12-12 的讨论补上了 PowerPC 语义：Jirka Hladky 用 <code>stress-ng --sem 16</code> 在 IBM ic922（2-socket POWER9、SMT4、160 CPU/20 LLC）复现 −29% 回退，并追问是否应在 <code>exceed_llc_capacity()</code> 显式 <code>if (!llc) return true</code>；Tim Chen 同意加显式零 cache size 检查，并指出 Shrikanth Hegde 推动的 PowerPC cacheinfo 通用化系列落地后该问题会消失。Shrikanth 则按 <code>fits_llc_nr()</code> 公式质疑 Jirka 的 scale/拓扑，12-15 Jirka 给出 <code>sd_llc_size=8</code>（两个 SMT4 core 的 core pair）并澄清「两个门都放行」的机制，还发现即使 <code>aggr_tolerance=0</code> 仍被打包，指向 balancer 侧与 <code>p-&gt;preferred_llc</code> 未清除的问题。</p>
+
+    <h3 class="sub">同期合入与支线</h3>
+    <ul class="dash">
+      <li><b>11-18 合入 tip/sched/core：</b><code>sched/cache: Reduce the overhead of task_cache_work by only scan the visisted cpus</code>（Luo Gengkun，华为，v11，commit <code>953f9fc86e54bf0debeb3f83e3e28ace167175e1</code>）——用 <code>visited_cpus</code> 加 <code>llc_epoch_affinity_timeout</code> 淘汰替代全量扫描，删除 <code>get_scan_cpumasks()</code>。Tim Chen 当日指出 subject/commit message 中 "visisted" 是笔误、应为 "visited"（不影响代码）。</li>
+      <li><b>12-02 ~ 12-08 文档 v2：</b>Tim Chen（co-developed Chen Yu）为 <code>CONFIG_SCHED_CACHE</code> 新增 <code>Documentation/scheduler/sched-cache.rst</code>（565 行）并修正 <code>can_migrate_llc()</code> 上方迁移决策矩阵（+7/−7，<code>Fixes: 23b2b5ccc45ce</code>，<code>Cc: stable # v7.2.y v7.3.y</code>），把示例列从 40% 改为 45% 以体现 <code>imb_pct</code> 迟滞（<code>45% * 1.2 = 54%</code>）。Shrikanth 提出的 debugfs <code>status</code> 项仍被推为 follow-up。</li>
+      <li><b>12-16 路线争论：</b>在 memory-heavy 线程中 Qais Yousef 反对内核启发式，主张由用户空间通过 <code>schedqos</code> 的 cookie/配置文件显式标注数据共享关系（<code>SCHED_QOS_DATA_DEP</code>、<code>thread_qos</code> 等），问 Tim Chen/Chen Yu 是否做内核 plumbing；作者侧未回应，合入评估降为 low。</li>
+    </ul>
+
+    <h3 class="sub">效果</h3>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">CoV 70% → 3%</div><div class="ml">patch 1，hackbench 线程突发（Intel 多 LLC 服务器）</div></div>
+      <div class="metric"><div class="mv g">+58% → +0.3%</div><div class="ml">NAS MG D 1x64（Red Hat 复测，RSS bound + within-sweep 累积）</div></div>
+      <div class="metric"><div class="mv g">+28% → −0.2%</div><div class="ml">NAS MG C 1x4（Red Hat 复测）</div></div>
+      <div class="metric"><div class="mv r">−29%</div><div class="ml">POWER9 ic922 stress-ng sem（34.1→26.8 M ops/s，RSS floor 后实际关闭 CAS）</div></div>
+    </div>
+    <p>patch 1 的方差数据（Chen Yu，Intel 多 LLC 服务器，<code>hackbench -g 1 --threads --pipe -s 100 -f 20</code>，运行时间归一化到 patched 均值）：long run 0.96x–9.35x（CoV 70%）→ 0.98x–1.03x（CoV 3%）；short run 1.00x–1.54x（CoV 16%）→ 0.95x–1.03x（CoV 3%）。前序 v1 的 KVM 验证（12-03）：2×8 cores no-SMT <b>avg 8/cpu、cpu −1 → avg 2-3/LLC set</b>；SMT2 <b>avg 7/cpu → avg 4-5</b>；32-CPU guest 4 个超限 <code>hackbench -T</code> 0.665s → 0.663s，<code>task_cache_work()</code> perf 占比 &lt; 0.01%。</p>
+    <p>VM 用例在 <code>aggr_tolerance=4</code> 下保留打包收益（默认容差 22.47s vs CAS off 21.81s；<code>aggr_tolerance=4</code> 后 17.70s），代价是约 16s 的首次 sweep 启动延迟（非永久）。原子化与单次更新由作者描述为「4 LLC/node 上 hackbench/redis 无显著差异」，暂无公开 benchmark 细节。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/cover.1796981894.git.yu.c.chen@intel.com/">6 补丁系列 cover</a> · <a href="https://lore.kernel.org/all/20261203073737.2470074-1-hang.zhengyang1010@gmail.com/">scan 修复 v1</a> · <a href="https://lore.kernel.org/all/cover.1796676117.git.tim.c.chen@linux.intel.com/">文档 v2</a> · <a href="https://lore.kernel.org/all/CAE4VaGBaBaZeTCfmMvW8Jm+8hAHnsiepJ33eOZ_Z+FQwNys7VQ@mail.gmail.com/">Jirka PowerPC9 报告</a> · <a href="https://git.kernel.org/tip/953f9fc86e54bf0debeb3f83e3e28ace167175e1">tip 合入 953f9fc86e54</a></p>
+  </div>
+
+  <!-- 7.2 NUMA stale placement -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">7.2 NUMA balancing 的陈旧放置状态：3 提交合入 tip/sched/core</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Andrea Righi</b>（NVIDIA）</span>
+      <span class="meta-chip">11-24 v1 → 12-08 合入 <b>tip/sched/core</b></span>
+      <span class="badge b-merged">merged · e1aca2da0b1c / a22db8286eea / af472be82873</span>
+      <span class="meta-chip">日报 sched-20261124-012、20261207-015、20261208-017</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>作者在推进 sched_ext 的 NUMA balancing 支持时被指出：运行时切换 <code>numa_balancing</code> 不会重置既有放置状态。关闭后状态不再更新，但 <code>find_idlest_group()</code>（慢唤醒路径把任务导向 preferred node）与负载均衡基于 <code>rq-&gt;nr_numa_running</code>/<code>nr_preferred_running</code> 的 fbq 分类仍在使用 <code>p-&gt;numa_preferred_nid</code>；从 mode 1/3 切到 0/2 前已 armed 的 hinting fault PTE 仍会在很久以后触发、驱动页迁移。第三个问题更直接：<code>task_numa_compare()</code> 把目标 CPU 上当前运行的任务当 swap partner，若它是 RT、deadline 或 sched_ext partial mode 的 BPF 任务，fair 类不应把其换走，而且 swap 以 <code>task_h_load(cur)</code> 衡量，非 fair 任务的 load avg 并不更新。</p>
+
+    <h3 class="sub">方案与修复</h3>
+    <p>3 补丁共 +50/−7，仅改 <code>kernel/sched/fair.c</code>。patch 1（<code>e1aca2da0b1c5864d1a0cab194e8b6db2d0f83ed</code>，Suggested-by K Prateek Nayak）在 <code>fbq_classify_group()</code>/<code>fbq_classify_rq()</code> 与 <code>sched_balance_find_dst_group()</code> 的 <code>SD_NUMA</code> 分支用 <code>static_branch_likely(&amp;sched_numa_balancing)</code> 做门控，关闭时返回与 stub 相同的值（group 返回 <code>all</code>、rq 返回 <code>regular</code>）；<code>task_numa_fault()</code> 在 <code>!(sysctl_numa_balancing_mode &amp; NUMA_BALANCING_NORMAL) &amp;&amp; !migrated</code> 时直接返回，丢弃切换前 armed 的 top-tier fault、保留 promotion fault。patch 2（<code>a22db8286eea835fc08fdeb26e1b95abfd973082</code>）在 <code>should_numa_migrate_memory()</code> 的 promotion 路径之后加上 <code>if (!(sysctl_numa_balancing_mode &amp; NUMA_BALANCING_NORMAL)) return false;</code>，并让禁用后 <code>task_numa_work()</code> 不再 arm 新 fault。patch 3 直接采用 Peter Zijlstra 的建议检查调度类而非特判 sched_ext：</p>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>patch 3/3：swap partner 仅接受 fair 任务（commit af472be82873）</span><span>kernel/sched/fair.c</span></div>
+<pre><span class="cl ctx"> 	if (cur &amp;&amp; ((cur-&gt;flags &amp; (PF_EXITING | PF_KTHREAD)) ||</span><span class="cl del">-		    !cur-&gt;mm))</span><span class="cl add hi">+		    !cur-&gt;mm || cur-&gt;sched_class != &amp;fair_sched_class))</span><span class="cl ctx"> 		cur = NULL;</span></pre></div>
+
+    <p>patch 3 带 <code>Fixes: fb13c7ee0ed3</code>、<code>Reported-by: Vladimir Vdovin</code>、<code>Suggested-by: Peter Zijlstra</code>、<code>Acked-by: Balbir Singh</code>。12-07 Peter 在 cover 上回了一句「Thanks!」；12-08 Ingo Molnar 以 committer 身份把 3 个提交合入 <code>tip/sched/core</code>（第一轮 hash 3bab953996d3/e05dc0731e76/f8f53e3d2502 被 22:07 的最终轮取代）。</p>
+
+    <h3 class="sub">效果</h3>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">184158 / 114703 → 0 / 0</div><div class="ml">切换 numa_balancing 后 8 秒内迁移页数（2 节点 VM 对照）</div></div>
+      <div class="metric"><div class="mv b">3 个提交</div><div class="ml">合入 tip/sched/core，无 Cc stable</div></div>
+    </div>
+    <p>该系列只是清理 fair 自身对陈旧状态的使用，作者明确声明<b>不依赖 sched_ext</b>，后续 sched_ext NUMA balancing 支持将基于它提交。合入后无新增 review 或 v2，后续关注点是为 static key 切换与残留 fault 丢弃补回归测试，以及是否回移 stable。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261124070011.2498455-1-arighi@nvidia.com/">v1 cover</a> · <a href="https://lore.kernel.org/all/20261124070011.2498455-4-arighi@nvidia.com/">patch 3/3</a> · <a href="https://lore.kernel.org/all/179673884041.2286038.15157831053067454319.tip-bot2@tip-bot2/">tip-bot2 最终轮 patch 1</a></p>
+  </div>
+
+  <!-- 7.3 NUMA placement signal RFC -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">7.3 NUMA 放置信号：为「无法迁移的内存」补上 preferred node</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Qiliang Yuan</b></span>
+      <span class="meta-chip">系列 <b>8 补丁 v1</b>（12-06，7 files +400/−4）</span>
+      <span class="badge b-rfc">RFC · under review</span>
+      <span class="meta-chip">日报 sched-20261206-004、20261207-021、20261208-001</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>NUMA balancing 靠 hinting fault 得知任务的内存位于哪个节点，因此对「从不经过 hinting fault」的内存一无所知：DMA pinned folios（VFIO、RDMA、io_uring registered buffers）、hugetlb pages、DAX mappings。使用这类内存的任务得不到 preferred node，负载均衡器会把任务搬到另一个 package 的闲 CPU 上，而内存无法跟随迁移，每次访问都保持远程。commit <code>03aa8e4f2732</code> 明确要求跳过 dma pinned folio 的 prot_numa，本系列保持该前提：<b>只采样 accessed bits，不安装 hinting PTE、不迁移任何页</b>。</p>
+
+    <h3 class="sub">方案与修复</h3>
+    <ul class="dash">
+      <li><b>1–4/8 采样：</b><code>task_numa_work()</code> 直接采样 pinned memory、hugetlb 与 DAX 映射的 accessed bits；patch 4 在采样时<b>测试</b> secondary MMU 的 accessed bits 而不清除（避免 guest 出现坏轮次），被访问的页按所在节点记为 fault。</li>
+      <li><b>5/8 标记：</b>新增 <code>TNF_UNMOVABLE</code> 标志；<code>task_numa_fault()</code> 把带 <code>TNF_MIGRATE_FAIL</code> 或 <code>TNF_UNMOVABLE</code> 的 fault 累加到 <code>p-&gt;numa_faults_stuck</code>；<code>update_task_scan_period()</code> 每个 scan period 衰减平均，<code>numa_stuck_avg * 2 &gt; numa_total_avg</code> 时置 <code>p-&gt;numa_mem_stuck = true</code>。</li>
+      <li><b>6–7/8 约束放置：</b>新增 <code>numa_node_nearby(pref_nid, nid)</code>；<code>task_numa_migrate()</code> 对 <code>numa_mem_stuck</code> 任务跳过 preferred node 周围最低 NUMA domain 之外的候选，<code>task_numa_compare()</code> 也不把它们 swap 出去；fair 侧新增 <code>migrate_strands_memory(p, env)</code>，置于 <code>can_migrate_task()</code> 的 <code>LBF_ACTIVE_LB</code> 快捷判断之前，阻止把任务拉离不可迁移内存。</li>
+      <li><b>8/8 共享：</b>让一个进程的采样在进程内各线程间共享，使所有线程获得信号与保护，而不只是执行 scan 的线程。</li>
+    </ul>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>patch 5/8：衰减平均与 stuck 判定（据封面描述）</span><span>kernel/sched/fair.c</span></div>
+<pre><span class="cl add">+	numa_stuck_avg = numa_stuck_avg / 2 + numa_faults_stuck;</span><span class="cl add">+	numa_total_avg = numa_total_avg / 2 +</span><span class="cl add">+			 numa_faults_locality[0] + numa_faults_locality[1];</span><span class="cl add">+	if (numa_stuck_avg * 2 &gt; numa_total_avg)</span><span class="cl add">+		p-&gt;numa_mem_stuck = true;</span></pre></div>
+
+    <h3 class="sub">讨论与效果</h3>
+    <p>12-07 Zi Yan 质疑「counting accesses as faults」如何指导 placement；12-08 Gregory Price 认为「由于这些页被忽略，preferred node 成为任务默认放置，如果这些页走 fault，访问高度集中会迁移任务」——读法成立，但提醒 Sashiko 的批评本质上是「这是非常低效的做法」。Zi Yan 进而提出放宽 <code>03aa8e4f2732</code>、让 pinned 内存继续走 hinting fault 但只用于任务放置；作者回应 pinned 匿名内存原理可行，但每周期仍会对永不迁移的页触发 hinting fault，hugetlb 无 prot_numa 路径、DAX 被 <code>vma_migratable()</code> 有意拒绝；并承认采样 walk 每 PTE 开销偏高，patch 4 在 PTL 下调用 <code>mmu_notifier_test_young()</code> 尤其突出。</p>
+    <table class="data">
+      <tr><th>多线程 pointer-chase（每线程在 node 0 pin 1 GiB，起始 node 4）</th><th class="num">before (ms)</th><th class="num">after (ms)</th><th class="num">中位变化</th><th class="num">最慢线程</th><th class="num">on-package</th></tr>
+      <tr><td>pinned 4 线程</td><td class="num">211 (111-229)</td><td class="num pos">122 (117-130)</td><td class="num pos">−42%</td><td class="num">−43%</td><td class="num">31% → 96%</td></tr>
+      <tr><td>pinned 8 线程</td><td class="num">212 (122-231)</td><td class="num pos">142 (131-149)</td><td class="num pos">−33%</td><td class="num">−35%</td><td class="num">41% → 94%</td></tr>
+      <tr><td>hugetlb 4 线程</td><td class="num">126 (115-222)</td><td class="num pos">115 (113-125)</td><td class="num pos">−9%</td><td class="num">−44%</td><td class="num">62% → 96%</td></tr>
+      <tr><td>hugetlb 8 线程</td><td class="num">132 (116-223)</td><td class="num pos">124 (116-130)</td><td class="num pos">−6%</td><td class="num">−42%</td><td class="num">61% → 92%</td></tr>
+    </table>
+    <p>其余实测：单任务在另一节点的 pinned/hugetlb/DAX 内存上 copy 稳定留在该节点，最慢一轮快 43–52%；nested guest 在其 hugetlb 内存所在 package 上 copy <b>快 35%</b>；对这类内存的 copy loop（追求带宽）变化 −14% 至 +0%，hackbench 0.957s 对 0.959s。放弃的方案：把任务 packing 到内存节点使 copy loop 慢 10–19%；清除 secondary MMU accessed bits 在 4K-backed L1 的 L2 guest 中出现 406–841ms 坏轮次。作者明确「I have not measured the fault variant」。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261206-feat-numab-series-v1-0-2af21ad24718@linux.dev/">v1 cover</a> · <a href="https://lore.kernel.org/all/20261206-feat-numab-series-v1-5-2af21ad24718@linux.dev/">patch 5/8</a> · <a href="https://lore.kernel.org/all/20261208023029.3779574-1-qiliang.yuan@linux.dev/">作者回复</a> · <a href="https://lore.kernel.org/all/CE04EB11-F03F-4C45-A5BC-F6950AD2B9C0@nvidia.com/">Zi Yan 再回复</a></p>
+  </div>
+
+  <!-- 7.4 NUMA VMA scan filters -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">7.4 NUMA VMA 扫描过滤器 v6：别让「放置过滤器」卡死内存层升级</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Gregory Price</b>（Meta）</span>
+      <span class="meta-chip">v5 11-10 → <b>v6 8 补丁</b>（12-10，10 files +148/−73）</span>
+      <span class="badge b-high">high</span>
+      <span class="badge b-review">under review · Chris Down R-b/T-b</span>
+      <span class="meta-chip">日报 sched-20261110-002、20261210-004</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>NUMA balancing 用同一套 hinting fault 同时做任务放置与内存层升级（promotion）。一批为避免「无谓 socket 放置 fault」而设计的过滤器也拦掉了升级：作者在测 fairness 控制时发现 numa balancing 在最近的 shmem 修复后彻底失效，热内存长期滞留 CXL 慢层。根本症结是全局 balancing mode 只表达「哪些机制启用」，没有表达某次 VMA/PTE 遍历的<b>意图</b>（placement 还是 promotion）。v6 另外修一个既存 bug（patch 4）：<code>task_numa_work()</code> 的扫描预算恰好在 VMA 最后一块用完时跳过 <code>prev_scan_seq</code> 更新，<code>vma_is_accessed()</code> 的 starvation 检查持续通过，PID filter 失效。</p>
+
+    <h3 class="sub">方案与修复</h3>
+    <ul class="dash">
+      <li><b>1–2/8：</b>新增 promotion-only 的 NUMA protection walk，在 folio eligibility 检查中派生私有 VMA 状态；允许合格 shared folio 升级到 fast tier，谓词更名为 <code>folio_numab_promotable()</code>。</li>
+      <li><b>3/8：</b><code>sched/numa: scan read-only file mappings in tiering mode</code>——按 VMA 决定 walk 类型（<code>placement_scan = balancing</code>，只读 file mapping 且开启 tiering 时降为 promotion-only）；<code>Fixes: c574bbe91703</code>，<code>Acked-by: David Hildenbrand</code>。</li>
+      <li><b>4/8：</b>扫描预算在 VMA 末尾耗尽时改 <code>break</code> 退出并在循环结束后判断 <code>end != vma-&gt;vm_end</code>，否则更新 <code>prev_scan_seq</code>；<code>Fixes: f22cde4371f3</code>、<code>Cc: stable</code>。</li>
+      <li><b>5–6/8：</b>把 <code>vma_is_accessed()</code> 更名为 <code>vma_needs_placement_scan()</code>，在 <code>struct vma_numab_state</code> 新增 <code>bool promo_only</code>；<code>task_numa_work()</code> 区分 <code>placement_due</code>、<code>scan_started</code> 与 <code>pid_scan_allowed = tiering || vma_pids_forced || placement_due</code>；新增 <code>prev_placement_scan_seq</code>，promotion-only 扫描仍更新 <code>prev_scan_seq</code> 但不推进 placement starvation horizon。<code>Fixes: fc137c0ddab2</code>；patch 5/6 必须一起 backport。</li>
+      <li><b>7–8/8：</b>独立清理（<code>change_protection()</code> flags 用 <code>BIT()</code>、NUMA balancing 改用 VMA flag helper）。</li>
+    </ul>
+
+    <h3 class="sub">效果与评审</h3>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">DRAM 150-200 → 250+ GB/s</div><div class="ml">AMD Zen5：768GB DRAM + 256GB CXL，两个约 430GB shmem 数据库</div></div>
+      <div class="metric"><div class="mv g">CXL 40-45 → 5-10 GB/s</div><div class="ml">热内存不再滞留在 CXL 慢层</div></div>
+      <div class="metric"><div class="mv g">&gt;5ms → 800us-2ms</div><div class="ml">请求延迟（numa_balancing=2）</div></div>
+      <div class="metric"><div class="mv b">66/4 → 98/96</div><div class="ml">patch 4：64MB VMA 扫描 / pid_inactive 跳过次数</div></div>
+    </div>
+    <p>patch 3 的二进制驻留数据：一个 185MB 主二进制中曾有 169MB 长期滞留 CXL，改动后 tier residency 跟随 runtime hotness；patch 6 的场景中 2,537 个覆盖 84GB 的 VMA 被当作 inactive 跳过，热 20GB hash table 全困在 CXL 使 CXL 带宽打满。Chris Down 对 patch 3 给出 <code>Reviewed-by</code> + <code>Tested-by</code>（确认受影响页被 promotion）、对 patch 4 给出 <code>Reviewed-by</code>，但在 patch 6 提出 combined mode（<code>numa_balancing=3</code>）仍可能需要 force pass：64 线程、100–200ms scan period 下受影响 VMA 要 <b>16–23 秒</b>才回访，而 mode 1 或原行为只需几秒。作者回复会检查并等 Sashiko 队列报告，认为「I think we're close on this though」。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261210022805.3519876-1-gourry@gourry.net/">v6 cover</a> · <a href="https://lore.kernel.org/all/20261210022805.3519876-4-gourry@gourry.net/">patch 3/8</a> · <a href="https://lore.kernel.org/all/axovhvtE9jShNrCm@chrisdown.name/">Chris Down 对 patch 6 的疑虑</a> · <a href="https://lore.kernel.org/all/20261110150446.2452975-1-gourry@gourry.net/">v5 cover</a></p>
+  </div>
+
+  <!-- 7.5 topology -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">7.5 topology：<code>sched_domain_shared</code> 的 claim 语义与 <code>sd_share_id</code> 修正</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Breno Leitao</b> / Keisuke Nishimura（INRIA）</span>
+      <span class="meta-chip">11-26 合入 → 12-17 v3 获 R-b</span>
+      <span class="badge b-merged">merged · 40fddc398878</span>
+      <span class="meta-chip">日报 sched-20261126-017、20261130-010、20261203-011、20261204-012、20261211-002、20261217-024</span>
+    </div>
+
+    <h4>(1) don't claim sched_domain_shared twice on the same domain（Breno Leitao）</h4>
+    <p><b>背景：</b>非对称容量路径在最低的 <code>SD_ASYM_CPUCAPACITY_FULL</code> 祖先上 claim 一个 <code>sched_domain_shared</code>，随后又无条件为最顶层 <code>SD_SHARE_LLC</code> 域 claim 一个；当两者是同一个 sched_domain（单 LLC 跨不同 capacity 的 arm64 机器）时，<code>init_sched_domain_shared()</code> 在同一域上跑两次，第二次覆盖 <code>sd-&gt;shared</code> 却不释放第一次引用，asym blob 的 refcount 等于 CPU 数且无人指向，<code>claim_allocations()</code> 与 <code>__sds_free()</code> 都不回收——每次 <code>build_sched_domains()</code> 泄漏一个 32 字节对象。</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>Pixel 10 Pro 上复现的 kmemleak 栈（来自 tip 提交信息）</span><span>kmemleak</span></div>
+<pre><span class="cl ctx">unreferenced object 0xffff0000c02432a0 (size 32):</span><span class="cl ctx">  comm "swapper/0", pid 1, jiffies 4294667436</span><span class="cl ctx">  backtrace (crc f4478cb7):</span><span class="cl ctx">    kmemleak_alloc+0x44/0xd8</span><span class="cl ctx">    __kmalloc_cache_node_noprof+0x344/0x5d0</span><span class="cl ctx">    build_sched_domains+0x2f8/0x2110</span></pre></div>
+    <p><b>修复与效果：</b>仅在域尚无 <code>sd-&gt;shared</code> 时才为 LLC 域 claim（<code>sd_init()</code> 已把每个域的 <code>sd-&gt;shared</code> 零初始化）。André Draszik 在 Pixel 10 Pro（Tensor G5，8 个非对称 CPU 共享单 LLC）确认 next-20261123 仍 leak、打补丁后 boot 与 hotplug rebuild 均 0 leak；11-26 tip-bot2 通知合入 <code>tip/sched/urgent</code>（commit <code>40fddc398878c2cf661b7f16d783bfc5b0000642</code>，Peter Zijlstra）。11-30 K Prateek Nayak 补 <code>Tested-by</code>，建议判重改放 <code>init_sched_domain_shared()</code> 的 early return（非阻塞），并建议补 <code>Closes:</code> 链接。</p>
+
+    <h4>(2) preserve shared claims for single-CPU domains（Keisuke Nishimura）</h4>
+    <p><b>背景：</b><code>init_sched_domain_shared()</code> 允许单 CPU 域临时复用已 claim 对象，但原条件把 <code>sd-&gt;span_weight == 1</code> 与「未 claim / flags 相同」放在同一分支并执行 <code>sds-&gt;alloc_flags = flags</code>，改写了原域的 claim，导致后续 CPU 为同一 span 再新建对象；另外以 SD flag 为 claim key 会让嵌套但 span 不同的两个 <code>SD_ASYM_CPUCAPACITY_FULL</code> 域误共享同一个对象。两补丁均带 <code>Fixes: 9e005ed21152</code>。</p>
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>patch 1/2：单 CPU 复用时不覆盖 alloc_flags（+5/−1）</span><span>kernel/sched/topology.c</span></div>
+<pre><span class="cl ctx"> 		if (!sds-&gt;alloc_flags ||</span><span class="cl del">-		    sd-&gt;span_weight == 1 ||</span><span class="cl ctx"> 		    sds-&gt;alloc_flags == flags) {</span><span class="cl ctx"> 			sds-&gt;alloc_flags = flags;</span><span class="cl ctx"> 			sd-&gt;shared = sds;</span><span class="cl ctx"> 			break;</span><span class="cl ctx"> 		}</span><span class="cl add">+</span><span class="cl add">+		if (sd-&gt;span_weight == 1) {</span><span class="cl add">+			sd-&gt;shared = sds;</span><span class="cl add">+			break;</span><span class="cl add">+		}</span></pre></div>
+    <p>patch 2 把 claim key 从 SD flag 换成 span weight（union 中 <code>alloc_flags</code> 更名 <code>alloc_weight</code>），并去掉 <code>init_sched_domain_shared()</code> 的 <code>flags</code> 参数（+11/−15）。12-11 Valentin Schneider 评审：patch 1 实际会修一些真实拓扑（「I think only through hotplug but maybe some cases exist out there」），要求 changelog 给出具体例子，作者确认是 <b>hotplug 后一个 LLC 只剩一个 CPU</b>；patch 2 确认 union 中 <code>nr_idle_scan</code> 的 transient 读只持续一个窗口、首个 tick 自愈，要求保留注释。两补丁将进入 v2，无 NAK。</p>
+
+    <h4>(3) Fix sd_share_id of CPUs without a cluster domain（Keisuke Nishimura）</h4>
+    <p><b>背景：</b><code>sd_share_id</code> 相同时 <code>cpus_share_resources()</code> 返回 true（调用者先检查 <code>sched_cluster_active</code>）。原实现无 cluster domain 时回退到 LLC 首 CPU，导致两类错误：① 同 LLC 内某 CPU 被 isolated/offline 没有 cluster domain 时 id 与某个 cluster 撞车（CPU 7 的 id 由 0 应为 6）；② L2 只被 SMT 共享的混合拓扑（如 Alder Lake）里不共享 L2 的 CPU 被判定为共享资源（CPU 2/3 的 id 由 0 应为 2）。</p>
+    <p><b>方案演进与效果：</b>v1（12-04，<code>Fixes: b95303e0aeaf</code>）按「cluster 首 CPU → SMT（<code>SD_SHARE_CPUCAPACITY</code>）首 CPU → 自身 CPU」三级回退，2 文件 +7/−6；12-07 Valentin 认可方向并建议在 CLUSTER span degeneration 前计算 id；12-11 Tim Chen 指出 <code>sched_cluster_active</code> 此时尚未置位、单 root domain 下 id 可能从未写入，以及无 CLUSTER/复用路径的 stale 默认值问题；12-14 v3 发出，12-17 Valentin 给出 <code>Reviewed-by</code>。v1 时作者明确没有 Alder Lake 机器、未测性能。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20260810-b4-sched_shared_leak-v1-1-3eacd249d0a3@debian.org/">shared 重复 claim v1</a> · <a href="https://lore.kernel.org/all/179570766806.92412.520239026073811401.tip-bot2@tip-bot2/">tip-bot2 40fddc398878</a> · <a href="https://lore.kernel.org/all/20261203125235.180354-1-keisuke.nishimura@inria.fr/">preserve shared claims v1</a> · <a href="https://lore.kernel.org/all/20261204145254.145557-1-keisuke.nishimura@inria.fr/">sd_share_id v1</a> · <a href="https://lore.kernel.org/all/xhsmh7bh8no5u.mognet@vschneid-thinkpadt14sgen2i.remote.csb/">Valentin R-b（v3）</a></p>
+  </div>
+
+  <!-- 7.6 briefs -->
+  <div class="card">
+    <h3 class="sub" style="margin-top:0;">7.6 其余值得记录的线索</h3>
+    <ul class="dash">
+      <li><b>mmcid 4 提交合入 tip/core/rseq（12-08）：</b>Mathieu Desnoyers 的 13 补丁 v2 中 4 个内核修复由 Thomas Gleixner 于 12-07 合入：<code>Move the execve() hooks into exec_mmap()</code>（<code>0d47f7f041cc</code>）、<code>Add the allowed CPUs of each joining task to the mm</code>（<code>3fad671745e3</code>）、<code>Serialize joins and exits with affinity changes by pi_lock</code>（<code>4c08ec641272</code>，均 <code>Cc: stable</code>）与 <code>Give no concurrency ID to user workers</code>（<code>4f38d23edb24</code>，跳过 <code>PF_USER_WORKER</code>）。Karl Mehltretter 在 KASAN/PREEMPT_RT 复测给 <code>Tested-by</code>；测试数据：64-CPU guest 两线程读到 mm_cid 1 与 63、43/80 次尝试有子任务读到 ≥2，2-CPU cpuset 下三线程 mm_cid 最大值从 3 降到 1；failed execve 曾读出 <code>0x80000000</code>，另有 KASAN slab-UAF（Reported-by Weiming Shi）。9 个 rseq 自测的合入通知未获取到。</li>
+      <li><b>EAS 每 performance domain 一张 EM 表（12-16，high）：</b>Lukasz Luba 发两补丁系列，把 EAS <code>feec()</code> 的 energy model 表按 performance domain 组织，使跨 PD 的能耗 delta 比较基于一致的 EM；Christian Loehle 建议在 <code>feec()</code> 期间发现 EM 变化时直接 bail-out（返回 prev_cpu），Lukasz 认为 PD 顺序更新、不必过度复杂化；Vincent Guittot 给 <code>Reviewed-by</code>。暂无效果数据。</li>
+      <li><b>sched/numa: bound cpuset trace masks by nr_node_ids（11-28）：</b>Yury Norov 的 nodemask 运行期 <code>nr_node_ids</code> 迁移系列 patch 10/11（仅 <code>include/trace/events/sched.h</code>，+4/−3）：<code>sched_skip_cpuset_numa</code> 改用 <code>nodes_copy_and_extend()</code> 清零未用位（含最后一个 word 的 padding），<code>TP_printk</code> 宽度由 <code>MAX_NUMNODES</code> 改为 <code>nr_node_ids</code>，保持 trace record 固定大小与 <code>BUILD_BUG_ON</code> 约束。</li>
+      <li><b>sched/topology: Add llc_to_node()（11-29 ~ 12-01）：</b>Jianyong Wu（Hygon）的 23/17 补丁 RFC 为 cache-aware 提供「NUMA 节点 + LLC」两级偏好地基（每行严格唯一的距离矩阵、2X 切换阈值）；v3 的 <code>llc_to_node_map</code> 由 <code>rebuild_llc_node_map()</code> 在 RCU 下发布、<code>kfree_rcu_mightsleep()</code> 回收。Chen Yu 12-01 前给出 5 点评审（预分配 map、<code>NUMA_NO_NODE</code> 比较、去掉冗余 <code>nr_node_ids</code>/<code>node_possible</code> 检查、失败路径、脱离 <code>CONFIG_SCHED_CACHE</code>），作者逐条接受并列为 v4 计划。</li>
+      <li><b>sched/numa: Score alternate nodes with their own distance（12-15）：</b>Liu Zhenlong 修 <code>task_numa_migrate()</code> alternate-node 循环用错 <code>env.dst_nid</code> 计算 <code>dist</code> 的 bug：改为 <code>node_distance(env.src_nid, nid)</code> 并把 <code>env.dist = dist</code> 提前到 improvement 检查之前（2 insertions / 2 deletions，<code>Fixes: 6c6b1193e71f</code>）；仅 aarch64 编译测试，无 NUMA_BACKPLANE 硬件运行时验证。</li>
+      <li><b>sched/numa: restrict NUMA migration targets to common memory（12-11）：</b>Gregory Price 的 private numa nodes v7 系列 10/65，把 <code>should_numa_migrate_memory()</code> 的 <code>!node_state(dst_nid, N_MEMORY)</code> 改为 <code>N_MEMORY_COMMON</code>（<code>kernel/sched/fair.c</code> 1 行 +1/−1），理由是该集合之外的节点可能有 CPU 但 <code>__GFP_THISNODE</code> zonelist 为空；引用 commit <code>3fb43636876d</code>。</li>
+      <li><b>sched/fair: Remove magic hardcoded margin in fits_capacity()（12-13）：</b>Qais Yousef 的 capacity-aware 系列 04/10 被指把 capacity pressure 从 real-util 路径丢掉并非有意，作者确认并计划改为 <code>min(rq-&gt;fits_capacity_threshold, capacity_of(cpu))</code>；该系列与 cache-aware 的 <code>fits_llc_nr()</code> 拆分讨论（<code>x*5 &lt; y*4</code>，溢出已论证）相关。</li>
+    </ul>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/cover.1796169827.git.mathieu.desnoyers@efficios.com/">mmcid v2 cover</a> · <a href="https://lore.kernel.org/all/20261215150529.304774-1-lukasz.luba@arm.com/">EAS EM 表 patch</a> · <a href="https://lore.kernel.org/all/20261127230128.111933-11-ynorov@nvidia.com/">nr_node_ids trace mask</a> · <a href="https://lore.kernel.org/all/20261029022036.4002331-2-wujianyong@hygon.cn/">llc_to_node</a> · <a href="https://lore.kernel.org/all/20261215034400.73866-1-dragonliu2018@gmail.com/">alternate nodes distance</a> · <a href="https://lore.kernel.org/all/20261211-private-numa-nodes-v7-10-1be29f58c80f@gourry.net/">N_MEMORY_COMMON</a></p>
+  </div>
+</section>
+
+<!-- ═══════════ 08 isolation / cpuset / uclamp / PSI / cputime ═══════════ -->
+<section id="s08">
+  <div class="sec-head"><span class="sec-no">08</span><h2>隔离、cpuset、uclamp、PSI、cputime 与基础设施：正确性修补与热路径瘦身</h2></div>
+
+  <div class="card" style="margin-bottom:1rem;">
+    <div class="meta-line">
+      <span class="meta-chip">周期 <b>2026-11-18 ~ 2026-12-17</b></span>
+      <span class="badge b-merged">2 批合入</span>
+      <span class="badge b-review">PSI / cputime 系列</span>
+      <span class="badge b-rfc">isolation 运行时隔离 RFC</span>
+    </div>
+    <p>本月这条大杂烩主线的共同特征：<b>修补合入后暴露的边界条件，并从调度器热路径上继续抠开销</b>。三条支脉最清晰：</p>
+    <ul class="dash">
+      <li><b>isolation / cpuset：</b><code>HK_TYPE_DOMAIN</code> cpumask 发布竞态修复合入 cgroup/for-7.4-fixes（11-28，带 v7.0+ stable 标签）；Kris Pan 发 8 补丁 RFC 把 cpuset isolated 分区的「运行时隔离 CPU」发布给 genirq；同时 <code>isolcpus=</code> 越界读、boot CPU 域隔离、<code>housekeeping_any_cpu()</code> 错误 WARN 等小修陆续收敛。</li>
+      <li><b>PSI 与 uclamp：</b>Chris Down 的 3 补丁 PSI 热路径优化先拿到 Johannes Weiner 对前两枚的 <code>Reviewed-by</code>（第 3 枚因 i-cache 膨胀暂缺真实负载数据）；Qais Yousef 的 uclamp 系列推进到 v11，竞态修复 3/3 新增 DL 任务与强制 idle 路径处理，1/3 wrapper 清理获三人 R-b 与 Hygon 硬件 <code>Tested-by</code>。</li>
+      <li><b>cputime 与基础设施：</b>Keisuke Nishimura 连发三条 cputime 记账修复（tick 整周期归属、vtime switch/fork、iowait vtime），受 Frederic 要求拆分；<code>sched/preempt</code> notrace 计数检查 3 补丁合入 tip/sched/core（12-07）；<code>sched/wait</code> 非独占等待者插队头修永久睡眠等长尾修复合入或获 R-b。</li>
+    </ul>
+    <div class="metrics">
+      <div class="metric"><div class="mv b">3 补丁</div><div class="ml">PSI 热路径优化（1/3、2/3 已获 R-b）</div></div>
+      <div class="metric"><div class="mv g">8.45s → 12.05s</div><div class="ml">cputime 整 tick 修复后 BSD acct 与 cgroup v2 的 12.11s 对齐</div></div>
+      <div class="metric"><div class="mv g">3 提交</div><div class="ml">preempt notrace 检查合入 tip/sched/core</div></div>
+      <div class="metric"><div class="mv o">380 / 2</div><div class="ml">iowait vtime 修复后 CPU1 iowait/idle ticks（修前 4/381）</div></div>
+    </div>
+  </div>
+
+  <!-- 8.1 PSI -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">8.1 PSI 热路径瘦身：去掉一次 clock 读取、重排 cacheline、强制内联</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Chris Down</b></span>
+      <span class="meta-chip">系列 <b>3 补丁 v1</b>（12-14，20 insertions / 17 deletions）</span>
+      <span class="badge b-review">under review · 2/3 已获 R-b</span>
+      <span class="meta-chip">维护者 <b>Johannes Weiner</b></span>
+      <span class="meta-chip">日报 sched-20261214-006、20261215-012</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>PSI 在任务状态变化、tick 与上下文切换等调度器热路径上运行 <code>psi_task_change()</code>/<code>psi_task_switch()</code>/<code>psi_account_irqtime()</code>。作者实测：两个任务分别放在五层深的 cgroup 中，默认开启 PSI 时 <code>perf bench sched pipe</code> 每操作约比 <code>psi=0</code> 慢 <b>19%</b>。可优化点有三：① <code>psi_account_irqtime()</code> 每次有新 IRQ time 都读 <code>cpu_clock()</code> 并对层级每级调用 <code>record_times()</code>，而 IRQ delta 本来就直进 <code>PSI_IRQ_FULL</code>、剩余流逝时间会由 <code>get_recent_times()</code> 补齐；② <code>struct psi_group</code> 首 cacheline 放着 <code>avgs_lock</code>，第二 cacheline 的 <code>avgs_work</code> timer 指针会被 timer wheel 邻居删除弄脏，<code>rtpoll_states</code> 又在第 11 个 cacheline；③ <code>psi_group_change()</code> 对层级每级调用、有 5 个调用点，GCC 默认不内联，失去按调用点常量折叠掩码的机会。</p>
+
+    <h3 class="sub">方案与修复</h3>
+    <ul class="dash">
+      <li><b>1/3 <code>Save IRQ accounting a trip to the clock</code></b>（<code>psi.c</code> −5）：删除 <code>psi_account_irqtime()</code> 中的 <code>u64 now; now = cpu_clock(cpu);</code> 与循环内 <code>record_times(groupc, now);</code>，只保留 <code>groupc-&gt;times[PSI_IRQ_FULL] += delta;</code> 及 rtpoll 触发。Johannes 补充历史：<code>PSI_IRQ_FULL</code> 的 delta 一直来自外部来源，<code>record_times()</code> 很可能是没人注意到的模式复制，并给 <code>Reviewed-by</code>。</li>
+      <li><b>2/3 <code>Mind cachelines when laying out psi_group</code></b>（<code>psi_types.h</code> +17/−9）：把调度器每任务状态变化都读的字段收进首 cacheline，并把 <code>avgs_work</code> 的 <code>work_struct</code>（含 pending 位）与 timer 按 cacheline 拆开；结构体总大小保持 768 字节。Johannes 给 <code>Ack</code> + <code>Reviewed-by</code>，评论「Lol, that's clever if not very robust」。</li>
+      <li><b>3/3 <code>Inline psi_group_change()</code></b>（<code>psi.c</code> +3/−3）：改为 <code>static __always_inline</code>，让 GCC 为 <code>psi_task_switch()</code> 的 <code>TSK_ONCPU</code> 等已知掩码消除位循环。</li>
+    </ul>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>patch 2/3：作者给出的 struct psi_group 首部布局（总大小仍 768 字节）</span><span>include/linux/psi_types.h</span></div>
+<pre><span class="cl ctx">parent             0</span><span class="cl ctx">pcpu               8</span><span class="cl ctx">enabled           16</span><span class="cl ctx">rtpoll_states     20</span><span class="cl ctx">rtpoll_min_period 24</span><span class="cl ctx">avgs_work         32  (88 字节，work_struct 收尾首 cacheline、timer 从第二条开始)</span><span class="cl ctx">avgs_lock        120</span></pre></div>
+
+    <h3 class="sub">效果与评审</h3>
+    <table class="data">
+      <tr><th>作者实测（i9-14900HX，任务 pin 同一 CPU）</th><th class="num">修改前</th><th class="num">修改后</th></tr>
+      <tr><td>1/3：UDP loopback RTT（5 层 cgroup，中位）</td><td class="num">5215 ns</td><td class="num pos">5112 ns</td></tr>
+      <tr><td>2/3：单任务 pipe 依次唤醒 1500 个任务（各 9 层 cgroup，中位 RTT）</td><td class="num">5815 ns</td><td class="num pos">5622 ns</td></tr>
+      <tr><td>3/3：<code>perf bench sched pipe -l 500000 -G cg,cg</code>（中位）</td><td class="num">1864 ns</td><td class="num pos">1815 ns</td></tr>
+    </table>
+    <div class="metrics">
+      <div class="metric"><div class="mv b">+0.83%</div><div class="ml">3/3 文本膨胀：164409→165766 字节（x86_64 GCC 16.2.1）</div></div>
+      <div class="metric"><div class="mv o">Clang 约 +2.0k</div><div class="ml">同三个函数体积增长</div></div>
+      <div class="metric"><div class="mv g">2662 vs 2776 ns</div><div class="ml">12-15 追问：psi_task_* 改用 rq_clock() 对 cpu_clock() 的 pipe RTT</div></div>
+    </div>
+    <div class="quote">「Hrmm. I'd be worried about i$ pressure on workloads with a more realistic text segment.」
+      <span class="who">Johannes Weiner 对 3/3 的唯一保留意见，要求补 web service 类真实负载测试；1/3、2/3 已获 Reviewed-by，系列合入概率 high</span>
+    </div>
+    <p>12-15 Chris Down 还重提了 Johannes 在 2026-01-14 发出的旧系列 <code>[PATCH resend 2/2] sched/psi: use rq_clock() during task state changes</code>，追问「Any plan to revive this one?」并给出 2662 ns（rq_clock）对 2776 ns（cpu_clock）的对比；暂无回应。同日另有一条权限回归修复仍在等 PSI 维护者收取（见 8.4）。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/cover.1797236338.git.chris@chrisdown.name/">v1 cover</a> · <a href="https://lore.kernel.org/all/ayAUXN-mIOVMDEbg@cmpxchg.org/">Johannes 对 1/3 R-b</a> · <a href="https://lore.kernel.org/all/ayAV_AMexfDO0FtM@cmpxchg.org/">Johannes 对 2/3 R-b</a> · <a href="https://lore.kernel.org/all/ayAZ4uNpKZVXLpJE@cmpxchg.org/">Johannes 对 3/3 的质疑</a> · <a href="https://lore.kernel.org/all/20260114154317.1815429-1-hannes@cmpxchg.org/">rq_clock 旧系列</a></p>
+  </div>
+
+  <!-- 8.2 cputime -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">8.2 cputime 三连修：整 tick 归属、vtime 重复/丢失与 iowait 提前结算</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Keisuke Nishimura</b>（INRIA）</span>
+      <span class="meta-chip">12-10 ~ 12-15 三条独立线索</span>
+      <span class="badge b-review">RFC / under review</span>
+      <span class="meta-chip">维护者 <b>Frederic Weisbecker</b></span>
+      <span class="meta-chip">日报 sched-20261210-012、20261211-014、20261214-010、20261215-009</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>三条线索都指向 tick / vtime 记账在<b>边界时刻</b>的归属错误：</p>
+    <ul class="dash">
+      <li><b>整 tick 归属（12-11，RFC 1/2）：</b>自 commit <code>96a494c9cfd8</code> 起，dyntick-idle 之后第一个 tick 会把已由 precise idle accounting 记过的部分从 tick idle 中剔除（对 <code>/proc/stat</code> 正确），但任务记账路径也一并丢掉了这部分时间，造成任务 CPU 时间系统性偏低。多数接口按 <code>sum_exec_runtime</code> 缩放掩盖了偏差，但 ITIMER_PROF、RLIMIT_CPU、taskstats、BSD process accounting 用原始值，偏差直接可见。</li>
+      <li><b>vtime switch/fork（12-10，单补丁）：</b>低于 <code>TICK_NSEC</code> 的 CPU 时间暂存在 <code>task_struct-&gt;vtime</code>；<code>copy_process()</code> 未清零 <code>utime/stime/gtime</code>，子进程继承父进程 pending vtime 导致重复计账；<code>vtime_task_switch_generic()</code> 切出时只调 <code>__vtime_account_kernel()</code>，不把 pending 值计入 CPU kcpustat，留在 prev 中直到 exit 被丢弃。两者部分抵消，但当已记账 system time 为 0 时 <code>cputime_adjust()</code> 会把全部 runtime 归为 user time。</li>
+      <li><b>iowait vtime（12-14，单补丁）：</b>iowait/idle cputime 在 idle 状态结束时才结算，但被唤醒的 iowait 任务已先递减 <code>rq-&gt;nr_iowait</code>，于是 <code>cpu_has_iowait()</code> 为假，绝大多数本应记为 iowait 的时间被错记为 idle（或几乎不记 iowait）。<code>Fixes: 650a59805a9b</code>。</li>
+    </ul>
+
+    <h3 class="sub">方案与修复</h3>
+    <ul class="dash">
+      <li><b>tick 归属：</b><code>kernel/sched/cputime.c</code> +46/−24，把整个 tick 周期记回被 tick 命中的任务，只从 <code>/proc/stat</code> 的 CPU time 中剔除 precise idle overlap；新增 <code>account_task_tick_overlap()</code>（注释「The overlap is left out only from the CPU time, not from the task.」）。patch 2/2 未在本日缓存中。</li>
+      <li><b>vtime：</b>在 <code>vtime_task_switch_generic()</code> 切出时 flush 全部 pending vtime 并清零，<code>copy_process()</code> 清零新任务 <code>p-&gt;vtime</code>；<code>Fixes: 2a42eb9594a1</code>。12-15 Frederic 回复「Those are two different issues, can you split fork/exit fixes in two patches?」，作者尚未发 v2。</li>
+      <li><b>iowait：</b>新增 <code>vtime_flush_iowait()</code>（守卫 <code>!vtime_generic_enabled_this_cpu() || vtime-&gt;state != VTIME_IDLE || !cpu_has_iowait(smp_processor_id())</code>），在 <code>irq_enter_rcu()</code> 检测到 <code>idle_irq</code> 时、以及 <code>do_idle()</code> 处理排队 wakeups 之前调用，覆盖无 IRQ 的轮询 idle 退出；改 4 文件 +32/−2。</li>
+    </ul>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>vtime_task_switch_generic()：切出前 flush pending vtime（+12）</span><span>kernel/sched/cputime.c</span></div>
+<pre><span class="cl add">+	if (vtime-&gt;utime) {</span><span class="cl add">+		account_user_time(prev, vtime-&gt;utime);</span><span class="cl add">+		vtime-&gt;utime = 0;</span><span class="cl add">+	}</span><span class="cl add">+	if (vtime-&gt;stime) {</span><span class="cl add">+		account_system_index_time(prev, vtime-&gt;stime, CPUTIME_SYSTEM);</span><span class="cl add">+		vtime-&gt;stime = 0;</span><span class="cl add">+	}</span><span class="cl add">+	if (vtime-&gt;gtime) {</span><span class="cl add">+		account_guest_time(prev, vtime-&gt;gtime);</span><span class="cl add">+		vtime-&gt;gtime = 0;</span><span class="cl add">+	}</span></pre></div>
+
+    <h3 class="sub">效果</h3>
+    <table class="data">
+      <tr><th>读数（QEMU/KVM，短 burst / 短命子进程负载）</th><th class="num">修复前</th><th class="num">修复后</th><th class="num">对照</th></tr>
+      <tr><td>BSD process accounting 任务时间（整 tick 修复，stress-ng CPU burst）</td><td class="num neg">8.45s</td><td class="num pos">12.05s</td><td class="num">cgroup v2 <code>cpu.stat</code> 12.11s</td></tr>
+      <tr><td><code>/proc/stat</code> U+S（同上）</td><td class="num">8.47s</td><td class="num">8.32s</td><td class="num">吞吐 22115 → 21758 bogo ops</td></tr>
+      <tr><td>UnixBench spawn：GNU <code>time</code> user / sys</td><td class="num neg">21.30s / 8.69s</td><td class="num pos">6.85s / 23.14s</td><td class="num">cgroup <code>cpu.stat</code> 6.84s / 23.16s</td></tr>
+      <tr><td>UnixBench shell1：GNU <code>time</code> user / sys</td><td class="num neg">46.84s / 13.15s</td><td class="num pos">29.93s / 30.06s</td><td class="num">cgroup <code>cpu.stat</code> 29.93s / 30.07s</td></tr>
+      <tr><td>CPU1 iowait / idle ticks（<code>nohz_full=1</code>，dd 直接读盘 800×4k）</td><td class="num neg">4 / 381</td><td class="num pos">380 / 2</td><td class="num"><code>idle=poll</code>：7/378 → 386/1</td></tr>
+    </table>
+    <p>Vtime 修复在 UnixBench spawn 上吞吐 12701 → 12391 lps（−2.4%），shell1 13166 → 13248 lpm（+0.6%）；memcached 进程 CPU 时间 0.29s → 0.53s（cgroup usage 3.3s），作者归因于其很少在 tick 命中时运行。整 tick 系列保留的限制：任务仍不记入 tick 减掉的 IRQ 与 steal time，作者认为每 IRQ exit 追踪不值得。iowait 补丁对未启用 IRQ time accounting 的 dyntick-idle 遗留丢失不覆盖。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/a37a6e6bbffa4b57725296d12c47967d423de5d9.1797003454.git.keisuke.nishimura@inria.fr/">整 tick RFC 1/2</a> · <a href="https://lore.kernel.org/all/20261210144948.361872-1-keisuke.nishimura@inria.fr/">vtime switch/fork v1</a> · <a href="https://lore.kernel.org/all/ayE9zh6vO4_Kd-4l@localhost.localdomain/">Frederic 要求拆分</a> · <a href="https://lore.kernel.org/all/20261214132205.382580-1-keisuke.nishimura@inria.fr/">iowait vtime v1</a></p>
+  </div>
+
+  <!-- 8.3 isolation & cpuset -->
+  <div class="card" style="margin-bottom:1rem;">
+    <h3 class="sub" style="margin-top:0;">8.3 isolation 与 cpuset：HK_TYPE_DOMAIN 发布锁序、运行时 IRQ 隔离与零碎修复</h3>
+    <div class="meta-line">
+      <span class="meta-chip">作者 <b>Ridong Chen</b> / <b>Kris Pan</b>（Intel） / Waiman Long / Chuyi Zhou</span>
+      <span class="meta-chip">11-17 v1 → 11-28 合入 <b>cgroup/for-7.4-fixes</b></span>
+      <span class="badge b-merged">merged · stable v7.0+</span>
+      <span class="meta-chip">日报 sched-20261118-014/015、20261119-009、20261128-006、20261201-007、20261208-012、20261203-013</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p><code>HK_TYPE_DOMAIN</code>（<code>isolcpus=domain</code> 隔离出的 CPU 集）的 cpumask 发布需要与 cpuset 的 sched domain 管理同步。commit <code>a84097e625f2</code> 让 <code>housekeeping_update()</code> 在释放 <code>cpus_read_lock</code> 与 <code>cpuset_mutex</code> 后被调用，但持有任一锁的读者仍可在没有 <code>rcu_read_lock()</code> 时访问旧 cpumask（<code>housekeeping_dereference_check()</code> 允许），<code>synchronize_rcu()</code> 等不到他们，形成 UAF（<code>Fixes: a84097e625f2</code>）。Frederic 追问「为何 <code>cpuset_handle_hotplug</code> 会改隔离分区」，Waiman 解释：hotplug 要同步增删所有受影响 cpuset 的 <code>effective_cpus</code>，无法跳过隔离分区，且隔离分区最后一颗在线 CPU 下线时必须整体 disable 该分区。</p>
+    <p>另一条线来自 cpuset <code>cpuset.cpus.partition=isolated</code>：这会在运行时更新 <code>HK_TYPE_DOMAIN</code>，而 <code>HK_TYPE_DOMAIN_BOOT</code> 仍只反映启动期 <code>isolcpus=domain</code>，两者之差即<b>运行时被隔离</b>的 CPU；但内核此前只有 boot-time mask 的笼统查询，中断亲和性也只按 boot-time 语义处理，运行时加入隔离分区的 CPU 仍可能收到中断。</p>
+
+    <h3 class="sub">方案与修复</h3>
+    <p><b>(1) HK_TYPE_DOMAIN 两阶段发布（已合入）：</b>把 <code>housekeeping_update()</code> 拆成 <code>housekeeping_publish()</code>（在 <code>cpus_read_lock</code> + <code>cpuset_mutex</code> 下分配、<code>static_branch_enable_cpuslocked(&amp;housekeeping_overridden)</code>、<code>rcu_assign_pointer()</code> 并返回旧指针）与 <code>housekeeping_update()</code>（解锁后 <code>synchronize_rcu()</code>、flush 与 <code>kfree(old)</code>）。<code>cpuset_update_sd_hk_unlock()</code> 解锁前发布、解锁后更新与回收，读者要么在切换前完成读取、要么只看到新 cpumask：</p>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>修复后的锁序（摘自 v2 提交信息）</span><span>kernel/sched/isolation.c</span></div>
+<pre><span class="cl ctx">CPU A                                  CPU B</span><span class="cl ctx">                                       cpuset_update_sd_hk_unlock()</span><span class="cl ctx">                                         housekeeping_publish()</span><span class="cl ctx">                                           rcu_assign_pointer()</span><span class="cl ctx">  mutex_lock(&amp;cpuset_mutex) &lt;- wait</span><span class="cl ctx">                                         mutex_unlock(&amp;cpuset_mutex)</span><span class="cl ctx">                                         cpus_read_unlock()</span><span class="cl ctx">  p = housekeeping_cpumask(DOMAIN)       housekeeping_update()</span><span class="cl ctx">      &lt;- new cpumask                       synchronize_rcu()</span><span class="cl ctx">                                           kfree(old)</span></pre></div>
+
+    <p>v2 于 11-28 基于 <code>cgroup/for-7.4-fixes</code> 重发并解决与 <code>884e88175b95</code>（<code>housekeeping_set_cpu()</code>）的上下文冲突，带 Tejun Heo / Waiman Long 的 <code>Acked-by</code> 与 Frederic 的 <code>Reviewed-by</code>；Tejun 当日回复「Applied to cgroup/for-7.4-fixes with a stable tag for v7.0+ added.」。</p>
+    <p><b>(2) 运行时隔离 helpers（RFC v1，8 补丁，12-08）：</b>Kris Pan 把 11-30 的 10 补丁 RFC 精简为 8 补丁。可见的 1/8 新增三个 RCU read lock 下使用的 helper 并补 <code>!CONFIG_CPU_ISOLATION</code> stub，并用 <code>RCU_LOCKDEP_WARN()</code> 在 <code>CONFIG_PROVE_RCU</code> 下抓漏锁：</p>
+
+    <div class="code"><div class="code-title"><span><span class="dots"><i class="d"></i><i class="d"></i><i class="d"></i></span>运行时隔离集合 = BOOT 与 DOMAIN 之差（1/8）</span><span>include/linux/sched/isolation.h</span></div>
+<pre><span class="cl add">+	cpumask_andnot(out, housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT),</span><span class="cl add">+	                    housekeeping_cpumask(HK_TYPE_DOMAIN));</span><span class="cl ctx">	/* housekeeping_runtime_isolated_cpu()：cpu_is_isolated() 仅看 DOMAIN，nohz_full= 会清 KERNEL_NOISE */</span><span class="cl add">+	housekeeping_test_cpu(cpu, HK_TYPE_DOMAIN_BOOT) &amp;&amp; cpu_is_isolated(cpu)</span></pre></div>
+
+    <p>6/8 把 <code>irq_isolation_update()</code> 的调用移到 <code>housekeeping_update()</code> 顶部、紧跟 <code>housekeeping_publish()</code> 提交新 mask 之后（此时只持 <code>cpuset_top_mutex</code>，调用仅取 CPU hotplug read lock 包住 static key 更新），避免首次启用窗口跨越 <code>synchronize_rcu()</code> 与 workqueue flush；同时把文档扩写（<code>cpu-isolation.rst</code> +133 行、<code>cgroup-v2.rst</code> 与 <code>housekeeping.rst</code> 更新）。文档明确这是 <b>best-effort avoidance</b>：不会驱逐分区创建前已放置的中断；只有声明 <code>IRQCHIP_AFFINITY_FILTERABLE</code> 的 delivery chip 参与（当前仅 x86 APIC vector chip，GICv3/ITS 未启用）；显式请求、<code>-ENOSPC</code> 回退与 <code>IRQCHIP_MOVE_DEFERRED</code> 仍可能把中断投到隔离 CPU 直到下一次迁移。</p>
+    <p><b>(3) cpuset v2 跳过 attribute 分配：</b>Chuyi Zhou 的 <code>cgroup/cpuset: Skip the sched domain attribute allocation on v2</code>（+7/−14）删除 <code>dattr = kmalloc_objs(...)</code> 与每项 <code>SD_ATTR_INIT</code> 初始化，直接 <code>*attributes = NULL</code>（调度器把 NULL 视为默认属性）；12-01 Waiman Long 对 v2 的 1/4 给出 <code>Reviewed-by</code>。作者定性收益为每次 &gt;0 partition 的 rebuild 省一次 <code>kmalloc</code> 与 N 次初始化，无量化 benchmark。</p>
+
+    <h3 class="sub">效果</h3>
+    <div class="metrics">
+      <div class="metric"><div class="mv g">UAF 消除</div><div class="ml">HK_TYPE_DOMAIN 发布改由 cpuset_mutex 保护，带 stable v7.0+</div></div>
+      <div class="metric"><div class="mv b">8 补丁 RFC</div><div class="ml">运行时隔离发布给 genirq（仅 x86 APIC vector chip 参与）</div></div>
+      <div class="metric"><div class="mv b">+133 行文档</div><div class="ml">cpu-isolation.rst 说明过滤链、debugfs 与回退边界</div></div>
+      <div class="metric"><div class="mv">无性能数据</div><div class="ml">以上均为正确性 / 语义修复，RFC 暂无实测</div></div>
+    </div>
+    <p>运行时隔离 RFC 跨 <code>sched/isolation</code>、cpuset 与 genirq 三个子系统，本日仅 1/8、6/8 入缓存、无任何 review，合入评估仍为 unknown；kernel 不驱逐预存中断，用户态需在启动延迟敏感负载前用 <code>/proc/irq/N/smp_affinity</code> 迁移，并在 CPU hotplug 后重新施加亲和性。</p>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261128010535.1831141-1-ridong.chen@linux.dev/">HK_TYPE_DOMAIN v2</a> · <a href="https://lore.kernel.org/all/20261117083915.2971979-1-ridong.chen@linux.dev/">v1 线程</a> · <a href="https://lore.kernel.org/all/20261208064413.1613273-1-kris.pan@intel.com/">运行时隔离 RFC cover</a> · <a href="https://lore.kernel.org/all/20261208064413.1613273-2-kris.pan@intel.com/">1/8 helpers</a> · <a href="https://lore.kernel.org/all/60a1d3b0-f45c-436f-922c-ed6dd3e440ac@redhat.com/">Waiman 对 cpuset v2 R-b</a></p>
+  </div>
+
+  <!-- 8.4 briefs -->
+  <div class="card">
+    <h3 class="sub" style="margin-top:0;">8.4 其余值得记录的线索</h3>
+    <h4>uclamp：v6 → v11 竞态系列与 wrapper 清理</h4>
+    <ul class="dash">
+      <li>Qais Yousef 的 uclamp 系列从 v5（11-03，4 补丁）收敛到 v6 的 3 补丁结构，12-13 推进到 <b>v11</b>：1/3 用 <code>uclamp_rq_set_idle()</code>/<code>uclamp_rq_clear_idle()</code> 替换 <code>UCLAMP_FLAG_IDLE</code> 开写（2 文件 +17/−7，带 Kayra Cizmeci、Vincent Guittot、Christian Loehle 三人 <code>Reviewed-by</code>；12-16 Li kunyu 在 Hygon 7447v（384 logical cores）上给 <code>Tested-by</code>）；2/3 把 <code>uclamp_rq_{inc,dec}()</code> 移出 core.c 并与 fair/rt/ext 的 <code>nr_running</code> 配对；3/3 修 static key 竞态导致 <code>uclamp_rq</code> 失衡（<code>Fixes: 46609ce22703</code>、<code>Reported-by: Wei Wang</code>），<code>init_uclamp_rq()</code> 导出并用 <code>memset + uclamp_rq_set()</code>，进入 idle 时校正，<code>uclamp_update_active()</code> 跳过未排队/延迟/节流及 v11 新增的 <code>dl_task(p)</code>。</li>
+      <li>背景数据：Christian Loehle 在 MeteorLake / Xeon / Orion 三平台对比显示 always-on <code>uclamp_is_used()</code> 在 <code>pipe-processes</code> usec_per_op、<code>tcp-stream-64</code>、部分 schbench wakeup_p99 有明确回退，dequeue-only fix 基本中性且 MeteorLake/Xeon 的 wakeup_p99 明显改善；Vincent 给出 dragonboard rb5 数据（−0.7% / −1.85% / −6.53%）。2/3、3/3 仍缺核心维护者 review，与 Christian dequeue-only 系列的合入顺序未定。</li>
+    </ul>
+    <h4>基础设施合入与长尾修复</h4>
+    <ul class="dash">
+      <li><b>sched/preempt notrace 计数检查（12-07 合入 tip/sched/core）：</b>Karl Mehltretter + Hongyan Xia 的 3 补丁由 Peter Zijlstra 合入：arm64 raw preempt count 更新 always-inline（<code>3bfe76d718d5</code>，<code>Fixes: 396244692232</code>）、arm64 preempt count/reschedule 检查 always-inline（<code>e73f22eeede4</code>）、<code>sched/preempt: Check preempt counts in notrace helpers</code>（<code>3100839ff10e</code>，+23/−6 头文件、core.c +40/−4、Kconfig +1/−1）。按 Steven Rostedt 建议让 Branch Profiling 的 choice 依赖 <code>!DEBUG_PREEMPT</code>，避免 <code>DEBUG_LOCKS_WARN_ON()</code> 在 noinstr 文本调用 <code>ftrace_likely_update()</code>；Hongyan 给 <code>Reviewed-by</code>，Catalin Marinas 给两枚 arm64 补丁 <code>Acked-by</code>。</li>
+      <li><b>sched/wait 非独占等待者插队头（11-23 v2）：</b>Mani Tofigh 修 <code>do_wait_intr*()</code> 把非独占等待者放队尾、被 <code>EPOLLEXCLUSIVE</code> 条目挡住后永久睡眠的问题（eventfd/timerfd；<code>Fixes: 22c43c81a51e</code>、<code>Cc: stable</code>）；v2 新增 2/2 把 <code>__wait_event_interruptible_locked()</code> 改为接收 <code>wq_flags</code>。Oleg Nesterov 对两补丁给 <code>Reviewed-by</code>；作者附 C reproducer 约 2 秒命中，gpiolib-cdev 与 cros_ec_chardev 同样受益。</li>
+      <li><b>sched: Add support for long task name（12-06 v9）：</b>André Almeida（Igalia）把 <code>comm</code> 扩到 64 字节（<code>TASK_COMM_EXT_LEN = 64</code>），旧 UAPI 的 <code>PR_SET_NAME</code>/<code>PR_GET_NAME</code> 与 <code>/proc</code> 保持 16 字节，仅新增 <code>PR_{SET,GET}_EXT_NAME</code> 读写长名；v9 扩为 7 补丁，收口仍把 comm 当 <code>TASK_COMM_LEN</code> 的代码，并修正 <code>strncmp()</code> 上限为 <code>TASK_COMM_LEN - 1</code>；v8 曾被 0-day 报 nouveau 的 snprintf 截断告警。v5–v9 跨 42+ 文件仍无任何人类 review。</li>
+      <li><b>sched: restore preferred CPUs when hotplug removes the last one（12-15 v2）：</b>Yury Norov 在 <code>sched_cpu_deactivate()</code> 中 <code>set_cpu_active(cpu, false)</code> 之后检查 <code>cpu_preferred_mask</code> 为空则 <code>reset_preferred_cpumask()</code> 并打 <code>pr_notice</code>，不再依赖可加载的 steal governor（<code>Fixes: 4ee29b029058</code>）。Shrikanth Hegde 曾建议 <code>pr_warn</code>，Yury 坚持 notice 语义（可恢复、正常情形）。</li>
+      <li><b>PSI 权限回归修复（12-04 ping）：</b>Hungyu Lin 把 trigger 权限判定从 <code>cap_raised(file-&gt;f_cred-&gt;cap_effective, CAP_SYS_RESOURCE)</code> 改为 <code>file_ns_capable(file, &amp;init_user_ns, CAP_SYS_RESOURCE)</code>，找回 initial user namespace 检查与 LSM mediation（<code>Fixes: d82caa273565</code>、<code>Cc: stable</code>）；LSM 维护者 Mickaël Salaün 给 R-b+T-b、报告者 Sieun Yang 给 T-b，作者 12-04 ping Johannes/Suren 收取，仍未有回复。</li>
+      <li><b>sched/isolation 小修群：</b>① Steven Rostedt 把 <code>housekeeping_any_cpu()</code> 的 <code>smp_processor_id()</code> 换成 <code>raw_smp_processor_id()</code>（2 行，消除 ftracetest 在可抢占上下文的 <code>BUG: using smp_processor_id() in preemptible</code> WARN，<code>Fixes: 7863406143d8b</code>）；② Aaron Tomlin 的 <code>isolcpus=</code> 解析器越界读 2 行修复（<code>if (!*str) break;</code>，<code>Fixes: 3662daf023500</code>、<code>Cc: stable</code>，已获 Valentin、Frederic、Hannes Reinecke 三位 R-b，Frederic 要求拆出系列单独发 fix，仍未发出）；③ Waiman Long 禁止 boot CPU 被域隔离（<code>housekeeping_setup()</code> 中 <code>pr_warn("Housekeeping: Boot CPU must not be domain isolated, clearing %d from isolcpus range\n", boot_cpu)</code>，v3 +22/−7，Frederic/Ridong R-b、Guopeng Zhang 在 32-vCPU VM 上 Ack/T-b，明确不走 stable），以及 <code>tick_nohz_full_mask</code> 与 <code>HK_TYPE_KERNEL_NOISE</code> 一致性补丁（0-day 报 <code>EXPORT_SYMBOL used for init symbol 'housekeeping_set_cpu'</code> 待修）。</li>
+      <li><b>sched: RT throttling cleanup v5（12-09，7 补丁）：</b>Sebastian Andrzej Siewior 把 SCHED_DEADLINE 准入控制迁到 <code>/sys/kernel/sched/dl_{period,runtime}_us</code>、新增 per-CPU <code>/sys/kernel/sched/cpuX/fair_server_{period,runtime}_ns</code>、把 <code>RT_GROUP_SCHED</code> 标为 BROKEN，并保留旧 proc 旋钮、在 <code>!RT_GROUP_SCHED</code> 写入时 <code>pr_warn_once</code>（v3 删除接口曾致 LTP <code>proc_sched_rt01</code> 失败，Juri Lelli 提出折中）；v5 让 proc 与 sysfs 值双向一致、文档改用 <code>:ref:</code> 并新增 <code>sysfs-kernel-sched</code> ABI 文档。</li>
+    </ul>
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/20261213084820.388080-4-qyousef@layalina.io/">uclamp v11 3/3</a> · <a href="https://lore.kernel.org/all/cover.1795631277.git.kmehltretter@gmail.com/">preempt v2 cover</a> · <a href="https://lore.kernel.org/all/20261122-b4-sched-wait-intr-head-v2-0-4a764b64e8ce@columbia.edu/">wait v2 cover</a> · <a href="https://lore.kernel.org/all/20261205-tonyk-long_name-v9-0-98244983d8b3@igalia.com/">long task name v9</a> · <a href="https://lore.kernel.org/all/20261215022449.1757605-1-ynorov@nvidia.com/">preferred CPU hotplug v2</a> · <a href="https://lore.kernel.org/all/20261120085135.40368-1-dennylin0707@gmail.com/">PSI CAP_SYS_RESOURCE v2</a> · <a href="https://lore.kernel.org/all/20261127171034.60e9de0c@gandalf.local.home/">housekeeping_any_cpu</a> · <a href="https://lore.kernel.org/all/20261129045436.255364-5-atomlin@atomlin.com/">isolcpus= OOB</a> · <a href="https://lore.kernel.org/all/20261124042802.532633-3-longman@redhat.com/">boot CPU 域隔离 v3</a> · <a href="https://lore.kernel.org/all/20261209-sched_dl-v5-0-2a3fa8558f35@linutronix.de/">RT throttling v5</a></p>
+  </div>
+</section>
+<section id="s09">
+  <div class="sec-head"><span class="sec-no">09</span><h2>回归与高危 bug 追踪（简报）</h2></div>
+  <div class="card">
+    <div class="meta-line">
+      <span class="meta-chip">7 条：4 条性能回归 · 3 条崩溃/正确性</span>
+      <span class="badge b-merged">已修复并进主线 1 条 · 029fd68a2633</span>
+      <span class="badge b-review">待修/待评审 5 条</span>
+      <span class="badge b-na">定性为非缺陷 1 条</span>
+    </div>
+
+    <h3 class="sub">背景与问题</h3>
+    <p>11-18 ~ 12-17 期间，Intel 0day 与个人报告者共抛出 7 条高关注度的回归/崩溃线程：两条来自 7.4 窗口的 fair 记账改动（<code>9e3fa63360</code> 的 task_h_load 重写、<code>486c3d06b9</code> 的 delayed 任务记账），两条直指正确性（membarrier 在 lazy mm switch 后的陈旧 rq 状态、NUMA tiering 关闭后的 GPF），另有 <code>select_fallback_rq()</code> 启动 BUG、6.12.117 的 NOHZ idle balance soft lockup、以及 <code>333238da9a19</code> 引起的 1-CPU TCP loopback 退化。除 <code>486c3d06b9</code> 在窗口内完成「定位—修复—进主线」闭环外，其余多数停在「数据/假设齐全、修复或复现未闭环」。</p>
+
+    <div class="bug-grid">
+      <div class="bug">
+        <h4>select_fallback_rq() 启动期 BUG()（isolcpus=domain 命中 boot CPU） <span class="badge b-review">v3 2/3 待收取</span></h4>
+        <p>Waiman Long 报告：<code>isolcpus=domain</code> 指定在 boot CPU 且 <code>CONFIG_CPUSETS=n</code> 时，boot CPU 被剥离出 sched domain，启动早期 <code>select_fallback_rq()</code> 找不到可回退 CPU 直接触发 <code>BUG()</code>。Frederic Weisbecker 定性「nohz_full supports the boot CPU to be isolated but it's a heresy」，最终方向不是给 fallback 打补丁，而是禁止 boot CPU 域隔离：Waiman 的 <code>sched/isolation: Forbid the boot CPU from being domain isolated</code> 在 <code>HK_FLAG_DOMAIN</code> 且 boot CPU 落在 <code>non_housekeeping_mask</code> 时把它清出 isolcpus 范围并 <code>pr_warn</code>，同步更新 kernel-parameters.txt。v3 2/3（11-24）已获 Frederic、Ridong Chen 的 Reviewed-by 与 Guopeng Zhang 的 Acked/Tested-by（32-vCPU VM、<code>CPUSETS=y/n</code>、<code>isolcpus=domain,0</code> 可正常启动）；作者明确拒绝 Fixes 与 stable（配置特殊、属长期问题）。</p>
+      </div>
+
+      <div class="bug">
+        <h4>9e3fa63360：stress-ng.spawn 12.8% 回归 <span class="badge b-review">无回应</span></h4>
+        <p>0day 报告 tip/sched/core 的 <code>9e3fa63360</code>（"sched/fair: Rework/fix task_h_load()"，连同相邻 <code>e0aeaebb8a</code> "Extend for_each_sched_entity() with a back-link" 一起对比基线）在 Sapphire Rapids 224 线程/2 socket 上令 stress-ng.spawn <code>ops_per_sec</code> 从 17811 降到 15528（<b>-12.8%</b>，ops 1067726→930818；60s、performance governor、x86_64-rhel-9.4）。报告当日无作者/维护者回应，窗口内未见后续文章、复测或修复，仍未定位回到 fork/exec 路径的哪一段遍历开销。</p>
+        <span class="nums">spawn -12.8% · SP 224T/2S</span>
+      </div>
+
+      <div class="bug">
+        <h4>6.12.117：KVM 无 NUMA 上的 sched_balance_softirq soft lockup <span class="badge b-review">缺 bisect</span></h4>
+        <p>Topaz Tatiana 报告 Debian 6.12.117 在无 NUMA、200 vCPU（4 sockets、1 thread/core）KVM guest 上出现大面积 soft lockup：CPU 99% idle、419 GiB 空闲内存、load 很低，watchdog 却在 <code>swapper/N</code>、<code>kworker/N</code> 上触发 60–97 秒延迟，栈落在 <code>sched_balance_softirq</code> / <code>sched_balance_update_blocked_averages</code> / <code>_nohz_idle_balance</code>；其中 CPU#6 的 <code>swapper/6</code> 卡 50s，RIP <code>sched_balance_update_blocked_averages+0x62b/0x7b0</code>，调用链自 <code>_nohz_idle_balance.isra.0+0x31a/0x3c0</code> 起。Vincent Guittot 仅追问「上一个正常版本是哪个」，并快速核对 6.12.116 附近 3 个 kernel/sched commit（<code>2bd4d21066ef</code>、<code>521afd30851c</code>、<code>48d34dc062eb</code>）认为都与描述无关；窗口内无根因、无补丁、无 bisect 结果。</p>
+      </div>
+
+      <div class="bug">
+        <h4>486c3d06b9：stress-ng.switch 33.3% 回归 → 漏行修复已进主线 <span class="badge b-merged">fixed · 029fd68a2633</span></h4>
+        <p>0day 在 Sapphire Rapids（224 线程/2 socket）测到 linus:master 的 <code>486c3d06b902</code>（"sched/fair: Avoid transient double accounting for delayed tasks"）相对 <code>75545668ae</code> 令 stress-ng.switch <code>ops_per_sec</code> 54451715 → 36327730（<b>-33.3%</b>），pipe 每次上下文切换纳秒数 4113 → 6165（+49.9%）、非自愿上下文切换 +63.2%。根因是合入时 <code>dequeue_hierarchy()</code> 漏了原作者补丁里的 <code>int h_nr_runnable = 1;</code>（落在 0），使 dequeue 非 delayed 任务时不再递减 <code>cfs_rq-&gt;h_nr_runnable</code>、计数只增不减——Pixel 6 上表现为约 3x 功耗回退、RK3576 小核簇全 idle 仍被钉最高频，Meta 176-CPU 机器跑 1 小时 soak 时 16 台里 15 台 <code>Oops: divide error</code>（<code>update_load_avg+0x267/0x800</code>，v7.4-rc3 基线 0 台）。Lad Prabhakar 11-23 的 1 行修复（<code>Fixes: 486c3d06b902</code>）进入 tip/sched/urgent 为 <code>029fd68a263364583b6f9b34d22761acf0a3940c</code>，并随 11-29 pull（顶部 <code>edf8ee40</code>）在 11-30 合入主线（merge <code>945795c627313ecb805efe6d7cfce35ecfd65787</code>）。</p>
+        <span class="nums">switch -33.3% · +49.9% ns/ctx-switch · 15/16 机器除零崩溃</span>
+      </div>
+
+      <div class="bug">
+        <h4>sched/membarrier：lazy mm switch 后 rq 状态陈旧 <span class="badge b-na">critical · 待 review</span></h4>
+        <p><code>MEMBARRIER_CMD_GLOBAL_EXPEDITED</code> 依赖 per-RQ 副本 <code>rq-&gt;membarrier_state</code> 定位要发 IPI 的 CPU，而 <code>membarrier_switch_mm()</code> 比较 <code>prev-&gt;active_mm</code> 与 <code>next-&gt;mm</code>：只要 prev 只是<b>借用</b> mm（lazy TLB 内核线程）或线程已 <code>exit_mm()</code> 后再切回同一进程的另一线程，就会跳过更新，副本停在 0，注册进程漏收 IPI。v7.4-rc2 上复现：对注册进程执行 1000 次 GLOBAL_EXPEDITED，发出 <b>0 次 IPI</b>；用户态看到内存排序失败，调用方可能 free 掉注册进程仍在使用的内存（UAF）。修复把参数改为 <code>prev-&gt;mm</code>（<code>kernel/sched/core.c</code> + <code>sched.h</code>，+20/−1，内核线程/已退出任务为 NULL 因而强制刷新，同一 mm 内切回仍跳过），v2（11-28，16 补丁系列 01/16）带 <code>Fixes: 227a4aadc75b</code> 与 <code>Cc: stable</code>，当日无维护者回复，窗口内也未检索到后续合入文章。</p>
+        <span class="nums">1000 次 GLOBAL_EXPEDITED → 0 IPI（v7.4-rc2）</span>
+      </div>
+
+      <div class="bug">
+        <h4>333238da9a19：1-CPU TCP loopback ping-pong 慢约 25% <span class="badge b-na">已关闭 · 预期行为</span></h4>
+        <p>Jiri Vozar（Red Hat）报告 <code>333238da9a19</code>（"sched: Update time before requeueing delayed entities"）让共享同一 CPU 的两任务间 TCP loopback ping-pong 慢 20–25%：Fedora ELN 7.2-rc6 → 7.3-rc5 的 tcp 2-proc 4673 → 5838 usecs/op，7.3-rc5 rebuilt 仅回退该 commit 即回到 4527；RHEL 6.12 无 backport 4978 vs 带 backport 6075。机制是该 commit 让 requeue 用当前 V 计算 lag（本身正确），wakee 的 lag 被钳到 0 并获得新 deadline，而 waker 仍在 <code>RUN_TO_PARITY</code> 保护的 slice 内，不再被唤醒抢占，每轮往返从 1 次唤醒变成 2 次。Vincent 回复「Yes, This is the correct behavior and this is something we discussed there as well」，报告者以 <code>#regzbot resolve: intended behavior per maintainer</code> 关闭，判定为预期行为变化、不改代码。</p>
+        <span class="nums">TCP 2-proc +25% · 7.3-rc5 5838 vs 回退后 4527 usecs/op</span>
+      </div>
+
+      <div class="bug">
+        <h4>task_numa_group() GPF：关闭 memory tiering 后 <span class="badge b-high">假设未复现</span></h4>
+        <p>samera liu 报告 x86-64 KVM host（vendor 6.6 内核、含下行 DAMOS migration 实现）把 <code>kernel.numa_balancing</code> 从 3 改为 1、同时保留两个 <code>migrate_hot</code> DAMOS scheme（CXL node 2 与 DRAM 0/1 之间迁移）时，在 KVM 内存 fault 路径触发 <code>task_numa_group+0x50/0x2b0</code> 的 general protection fault，调用链 <code>task_numa_fault</code> → <code>do_numa_page</code> → <code>__handle_mm_fault</code> → <code>hva_to_pfn_slow</code>。作者结合 oops（非规范地址 <code>0xf4a60000f1ae</code>）与主线 <code>db76e4b3b62c</code> 提出假设：<code>folio_migrate_flags()</code> 只在 <code>NUMA_BALANCING_MEMORY_TIERING</code> 置位时才跨层清 cpupid，而 DAMOS 的 <code>migrate_pages()</code> 不经过 <code>should_numa_migrate_memory()</code>，慢层 folio 的旧 cpupid 在 DRAM hint fault 中被 <code>task_numa_fault()</code> 误判有效后传入 <code>task_numa_group()</code>；SJ Park 指出任何绕过该检查的 <code>migrate_pages()</code> 调用者（如 <code>move_pages()</code> 系统调用）理论上都适用，建议据此复现。报告者承认是假设、未在未修改上游复现，计划用 <code>move_pages()</code> 验证后回报；窗口内无补丁，修复点应在 <code>folio_migrate_flags()</code> 还是 <code>task_numa_fault()</code> 校验亦未定。</p>
+        <span class="nums">GPF task_numa_group+0x50/0x2b0 · RAX=0x0000f4a60000e78e</span>
+      </div>
+    </div>
+
+    <h3 class="sub">方案/修复收敛</h3>
+    <ul class="dash">
+      <li><b>唯一完成闭环的：<code>486c3d06b9</code></b>——修复补丁为 Lad Prabhakar 的单行 <code>int h_nr_runnable = 1;</code>（<code>Fixes: 486c3d06b902</code>），K Prateek Nayak Reviewed-by，Chen Yu、Christian Loehle、Alexey Charkov Tested-by；Chen Yu 在 0day 线程内用 AI 复现后也贴出同一修改并主动把 credit 让给更早发出的 Prabhakar。28 日 lkp 报 <code>tip/sched/urgent</code> HEAD <code>029fd68a2633</code> BUILD SUCCESS（402 配置通过、22 跳过、2408 分钟），30 日随 pull 进入主线。</li>
+      <li><b><code>select_fallback_rq()</code> 的 BUG 选择「禁止而非兜底」</b>：Waiman 的 <code>sched/isolation</code> 补丁清理 boot CPU 的 domain 隔离并打印警告，文档同步；代价是放弃 <code>isolcpus=domain,0</code> 这一类配置，作者也因此拒绝 Fixes/stable。另据讨论，域隔离 boot CPU 还会破坏 suspend 并触发 <code>BUG_ON()</code>，进一步支持禁止该用法。</li>
+      <li><b>其余 4 条的处置</b>：<code>333238da9a19</code> 被维护者定性为正确行为并关闭（若要重开需先推翻「delayed requeue 用当前 V 计算 lag」的设计结论，作者提的「lag 钳到 0 时保留旧 deadline」无跟进）；membarrier 在等 membarrier/调度维护者评审 v2 系列；task_numa_group GPF 在等报告者的 <code>move_pages()</code> 上游复现；9e3fa63360 的 12.8% 回退仍无人认领。</li>
+    </ul>
+
+    <div class="quote">"Yes, This is the correct behavior and this is something we discussed there as well."<span class="who">— Vincent Guittot，对 333238da9a19 回归报告的定性（12-04）</span></div>
+
+    <h3 class="sub">效果与状态数据</h3>
+    <div class="metrics">
+      <div class="metric"><div class="mv r">-33.3%</div><div class="ml">stress-ng.switch（486c3d06b9）</div></div>
+      <div class="metric"><div class="mv r">-12.8%</div><div class="ml">stress-ng.spawn（9e3fa63360）</div></div>
+      <div class="metric"><div class="mv r">15/16</div><div class="ml">Meta v7.4-rc4 机器除零崩溃</div></div>
+      <div class="metric"><div class="mv r">0 / 1000</div><div class="ml">membarrier IPI 送达（v7.4-rc2）</div></div>
+    </div>
+
+    <table class="data">
+      <tr><th>条目</th><th>关键数据 / 症状</th><th>窗口末状态（12-17）</th></tr>
+      <tr><td><code>select_fallback_rq</code> 启动 BUG</td><td>isolcpus=domain + CONFIG_CPUSETS=n 启动 panic</td><td>修复 v3 2/3 获 R-b/Ack，未合入，不走 stable</td></tr>
+      <tr><td><code>9e3fa63360</code> spawn</td><td class="num neg">-12.8%（17811→15528）</td><td>无回应、无修复、无复测</td></tr>
+      <tr><td>6.12.117 soft lockup</td><td>60–97s watchdog 延迟，单次卡 50s</td><td>缺 bisect 与根因，无补丁</td></tr>
+      <tr><td><code>486c3d06b9</code> switch</td><td class="num neg">-33.3%，+49.9% ns/ctx-switch</td><td class="pos">已修复并入主线（029fd68a2633 → merge 945795c62731）</td></tr>
+      <tr><td>membarrier stale rq</td><td>1000 次命令 0 IPI；潜在 UAF</td><td>v2（critical）待 review，无回复</td></tr>
+      <tr><td><code>333238da9a19</code> TCP loop</td><td class="num neg">+25%（4673→5838 usecs/op）</td><td>regzbot 关闭：预期行为</td></tr>
+      <tr><td><code>task_numa_group</code> GPF</td><td>GPF +0x50/0x2b0（vendor 6.6）</td><td>根因假设待 <code>move_pages()</code> 上游复现</td></tr>
+    </table>
+
+    <p class="foot-note">lore：<a href="https://lore.kernel.org/all/dd335ee6-c879-4bee-9ea8-6d9e9216fb0e@redhat.com/">select_fallback_rq 报告</a> · <a href="https://lore.kernel.org/all/20261124042802.532633-3-longman@redhat.com/">boot CPU 隔离修复 v3</a> · <a href="https://lore.kernel.org/all/202611191526.fc8f4ad6-lkp@intel.com/">9e3fa63360 回归</a> · <a href="https://lore.kernel.org/all/CAOhmvYXVox0HKyvf4ypMXnojfSbMmiD43meSvVrhTpDqRjzfGg@mail.gmail.com/">6.12.117 lockup</a> · <a href="https://lore.kernel.org/all/202611230853.e2e6401-lkp@intel.com/">486c3d06b9 回归</a> · <a href="https://lore.kernel.org/all/20261123001213.7609-1-prabhakar.mahadev-lad.rj@bp.renesas.com/">h_nr_runnable 修复</a> · <a href="https://lore.kernel.org/all/20261127185822.158216-2-mathieu.desnoyers@efficios.com/">membarrier v2 01/16</a> · <a href="https://lore.kernel.org/all/CAMgFczAf+kRMSxM3BLzFMquuhGhqxRbjWDP9DKiuNQaJrt0T2g@mail.gmail.com/">333238da9a19 报告</a> · <a href="https://lore.kernel.org/all/CAKfTPtB+n6vuozMZYV+fBTgFDvP4z0K0o99GfKvzWoyj+jbZYQ@mail.gmail.com/">Vincent 定性</a> · <a href="https://lore.kernel.org/all/CAPPqa9=kRy7uJhAeMC+3G23nPgEfaf1+Fr4xEip=fh0bQffhUA@mail.gmail.com/">task_numa_group GPF 报告</a></p>
+  </div>
+</section>
+
+<!-- ═══════════ closing ═══════════ -->
+<section id="s10">
+  <div class="sec-head"><span class="sec-no">结</span><h2>收尾观察</h2></div>
+  <div class="card">
+    <ul class="dash">
+      <li><b>节奏</b>：过去 30 天（11-18 ~ 12-17）共 528 篇日报、259 个逻辑系列，其中 53 个系列已 merged（77 篇次进 tip / stable）——合入密度显著高于上月：DL 带宽记账两批、sched_ext rc4/rc5/rc6 修复批、SIS_UTIL 修复、h_nr_runnable 修复、core scheduling / hotplug 竞态等集中收取。</li>
+      <li><b>高概率跟进合入</b>：DL 带宽记账 v16（Peter 给出正面评估）、sched_ext <code>bpf_priv</code>、SIS_UTIL idle-hint bypass（12-17 获 Vera/Grace/Meta 生产数据）、cache-aware 的 footprint/nr_running_avg 修复、EEVDF reset lag v4。</li>
+      <li><b>值得持续跟踪（cpuset/cgroup 视角）</b>：core scheduling 正确性（core_pick 陈旧、DL server starvation）、cpuset v2 的 sched domain 属性分配、isolation runtime helpers 与 isolcpus 越界修复、NUMA placement signal / memory-tiers、Proxy Exec v34。</li>
+      <li><b>普遍短板 / 趋势</b>：回归报告多由 0day/build bot 与各厂商 benchmark 驱动（Grace、Orange Pi、Pixel 6、Hygon、Meta 等），但多数系列仍只有单一平台数据、缺少第三方复现——这是本周期 review 中反复出现的约束。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>数据来源：<code>sched/2026/11/</code>、<code>sched/2026/12/</code> 日报归档（2026-11-18 ~ 2026-12-17，528 篇）· 生成于 2026-12-18 · <a href="../">返回日报首页</a> · <a href="https://github.com/1343503048/lkm">GitHub 仓库</a></p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[e.target.id];
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  Array.prototype.forEach.call(document.querySelectorAll('main section[id]'), function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>
