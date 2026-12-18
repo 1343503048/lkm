@@ -1,7 +1,38 @@
 # tag: eevdf
 
-共 115 篇
+共 146 篇
 
+- [sched-20261217-019](../../2026/12/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-017](../../2026/12/sched-20261217-017-sched-eevdf-add-min-slice-check-when-selecting-cpu.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-010](../../2026/12/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-005](../../2026/12/sched-20261216-005-sched-fair-add-push-task-mechanism-for-fair.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-002](../../2026/12/sched-20261215-002-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-001](../../2026/12/sched-20261214-001-sched-fair-always-clear-se-exec-start-when-migrated.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-011](../../2026/12/sched-20261212-011-sched-fair-always-clear-se-exec-start-when-migrated.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-010](../../2026/12/sched-20261212-010-sched-eevdf-fix-sched-idle-task-group-preemption.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-013](../../2026/12/sched-20261211-013-sched-fair-add-push-task-mechanism-for-fair.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-013](../../2026/12/sched-20261209-013-sched-eevdf-fix-vprot-across-reweighting.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-020](../../2026/12/sched-20261208-020-sched-eevdf-fix-vprot-across-reweighting.md) `fix/medium/stalled` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-010](../../2026/12/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.md) `regression/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-007](../../2026/12/sched-20261207-007-sched-fair-use-task-delayed-everywhere-in-dequeue-task.md) `discussion/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-005](../../2026/12/sched-20261207-005-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-010](../../2026/12/sched-20261205-010-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.md) `fix/medium/under_review` — Chuyi Zhou 的单行补丁修 `requeue_delayed_entity()` 在延迟出队任务唤醒时把 root cfs_rq 传给 `update_load_avg()` 的问题：开启 CFS bandwidth control 时该 root 的 PELT clock 不扣除被 throttle 的时间，会把任务的 `last_update_time` 推到 group cfs_rq
+- [sched-20261205-002](../../2026/12/sched-20261205-002-sched-fair-keep-load-avg-in-sync-after-reweighting.md) `fix/medium/under_review` — Peter Zijlstra 在讨论 Steven Rostedt 的 sched_ext stale weight 补丁时，找回并 rebase 了 Zicheng Qu 今年 6 月的 v4 系列 patch 2/2：新增 `update_load()` helper，把 `update_load_set(&se->load, ...)` 与重算 `se->avg.load_avg` 合并，并
+- [sched-20261204-011](../../2026/12/sched-20261204-011-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.md) `fix/medium/under_review` — Chuyi Zhou（ByteDance）发 1 行修复：`requeue_delayed_entity()` 对 delayed-dequeued 任务唤醒时把 **root cfs_rq** 传给 `update_load_avg()`，在 CFS bandwidth 控制的组曾被节流时，root PELT 时钟可能把任务的 `last_update_time` 推到组时钟之前，使下次组时钟更
+- [sched-20261204-010](../../2026/12/sched-20261204-010-regression-sched-333238da9a19-makes-1-cpu-tcp-loopback-ping.md) `regression/high/stalled` — Jiri Vozar（Red Hat 内核性能 QE）报告 commit 333238da9a19（"sched: Update time before requeueing delayed entities"）使共享同一 CPU 的两个任务间 TCP loopback ping-pong 慢约 20-25%（Fedora ELN 7.2-rc6→7.3-rc5，以及 RHEL 6.12 的同一 
+- [sched-20261202-005](../../2026/12/sched-20261202-005-sched-docs-rewrite-sched-eevdf-rst.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-017](../../2026/12/sched-20261201-017-sched-pelt-add-a-new-function-to-approximate-runtime-to-reac.md) `feature/under_review` — Qais Yousef 的 10 补丁系列 v3（`[PATCH v3 03/10]` 为其中第 3 个补丁）在 `sched/pelt` 中新增一个近似达到给定 util 所需 runtime 的函数。今日缓存仅收到作者对评审者（open-hieco.net，姓名未在缓存中获取到）意见的回复：同意把相关变量改名为 `period`、解释 `delta` 是 `accumulate_sum()` 
+- [sched-20261201-011](../../2026/12/sched-20261201-011-sched-fair-boost-rwsem-holders-with-contended-high-priority.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-004](../../2026/11/sched-20261127-004-sched-fair-use-task-delayed-everywhere-in-dequeue-task.md) `discussion/under_review` — Vincent Guittot 发单行清理补丁，把 `__dequeue_task()` 中直接检查 `flags & DEQUEUE_DELAYED` 改为复用已有 helper `task_delayed`，消除同一语义的两种写法。补丁刚发出即获 Kayra Cizmeci、Li kunyu 的 Reviewed-by（两人都提到 sched 列表清理补丁容易被淹没、愿意主动 review），
+- [sched-20261126-022](../../2026/11/sched-20261126-022-sched-eevdf-decay-positive-lag-of-sleeping-entities.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-014](../../2026/11/sched-20261126-014-sched-fair-extend-util-est-to-improve-rampup-time.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-025](../../2026/11/sched-20261125-025-sched-core-avoid-counting-sleep-time-as-run-delay-after-migr.md) `fix/medium/under_review` — Wenwu Hou 修 `run_delay` 在 DELAY_DEQUEUE 迁移场景下的高估：带 `sched_delayed` 的任务仍在 rq 上但实际处于睡眠，迁移时在目标 CPU 调 `enqueue_task()` 会经 `sched_info_enqueue()` 置 `last_queued`，之后唤醒未清除该时间戳，`sched_info_arrive()` 就把中间整段睡眠算
+- [sched-20261125-022](../../2026/11/sched-20261125-022-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-016](../../2026/11/sched-20261125-016-improving-latency-of-short-slice-tasks.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-020](../../2026/11/sched-20261124-020-sched-eevdf-decay-positive-lag-of-sleeping-entities.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-002](../../2026/11/sched-20261124-002-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.md) `fix/medium/superseded` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-001](../../2026/11/sched-20261124-001-sched-ext-sched-fair-drain-blocked-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-024](../../2026/11/sched-20261123-024-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261122-009](../../2026/11/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.md) `fix/medium/under_review` — Wei Yang 的 v3 修复 `run_delay`（/proc/<tid>/schedstat 第 2 字段）统计高估：被「parked on the runqueue while blocked」的任务（proxy-exec donor 迁到 mutex owner 的 CPU，或 DELAY_DEQUEUE 睡眠者跨 CPU 迁移）在未带 `ENQUEUE_RESTORE` 重挂时，`s
 - [sched-20261122-005](../../2026/11/sched-20261122-005-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.md) `fix/medium/under_review` — Peng Huang 修 sched_ext tickless 下 RT/DL/IRQ/HW 负载平均陈旧的问题：`scx_switched_all()` 时 `scheduler_tick()` 跳过 `sched_balance_trigger()`，`__update_blocked_others()` 不再衰减这些 other-class 负载平均，它们只能依赖 `scx_tick()` 
 - [sched-20261118-023](../../2026/11/sched-20261118-023-sched-fair-avoid-transient-double-accounting-for-delayed-t.md) `fix/medium/merged_tip` — K Prateek Nayak 的 delayed-dequeue 记账修复**今日合入 tip/sched/urgent**（commit `486c3d06b902`）：delayed 任务被 delay 时 `set_delayed()` 已调整 `h_nr_runnable`，但带 `DEQUEUE_DELAYED` 的 dequeue 又在 `dequeue_hierarchy()` 里

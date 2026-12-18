@@ -1,7 +1,72 @@
 # tag: cgroup
 
-共 192 篇
+共 257 篇
 
+- [sched-20261217-016](../../2026/12/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-010](../../2026/12/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-021](../../2026/12/sched-20261216-021-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-016](../../2026/12/sched-20261216-016-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-013](../../2026/12/sched-20261216-013-sched-signal-add-helpers-for-using-signal-struct-to-refer-to.md) `feature/under_review` — Tejun Heo 的 13 补丁系列 patch 01/13 为 cgroup 按 signal_struct 跟踪进程/遍历 cgroup 进程做前置准备：将 `get_signal_struct()`/`put_signal_struct()` 提供到 fork.c 之外，并新增 `signal_get_leader()`（返回带引用的 leader，已回收则 NULL）；v2 按 Oleg
+- [sched-20261216-002](../../2026/12/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-003](../../2026/12/sched-20261215-003-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-001](../../2026/12/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-017](../../2026/12/sched-20261214-017-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-014](../../2026/12/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-009](../../2026/12/sched-20261214-009-sched-signal-add-helpers-for-using-signal-struct-to-refer-to.md) `feature/low/under_review` — Tejun Heo 在其 13 补丁系列中发出 patch 01/13《sched/signal: Add helpers for using signal_struct to refer to a process》：为「cgroup 通过 `signal_struct` 跟踪进程所在 cgroup，并沿 `signal_struct` 遍历 cgroup 内进程」做前置准备——把 `put_si
+- [sched-20261212-010](../../2026/12/sched-20261212-010-sched-eevdf-fix-sched-idle-task-group-preemption.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-009](../../2026/12/sched-20261212-009-sched-deadline-add-dl-init-tg.md) `bug/medium/rfc` — Karl Mehltretter 回复 RFC v7 系列 patch 10/29《sched/deadline: Add dl_init_tg》，报告一个新的配额逃逸问题：**重写一个未改变的 `cpu.rt.max` 就会给该组的 dl server 一份新预算**——`tg_set_rt_bandwidth()` 每次写都调用 `dl_init_tg()`，`__update_parent_
+- [sched-20261212-007](../../2026/12/sched-20261212-007-sched-fair-filelock-advance-group-runtime-on-flock-contentio.md) `feature/rfc` — Tianyi Chen 发出 RFC 2 补丁（sched/fair + filelock）提出一个实验性机制：当 cgroup 限流中的 flock 持有/争用路径发生冲突时，允许被限流的组提前支取下一次 refill 的一部分 runtime（`cpu.max.lock_advance_us`，每层都要 opt-in、最多提前每层配额的一半、只走 slack timer 分配、不在 reade
+- [sched-20261212-004](../../2026/12/sched-20261212-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-002](../../2026/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-009](../../2026/12/sched-20261211-009-sched-fair-fix-vruntime-placement-of-new-group-entities.md) `fix/medium/under_review` — Chuyi Zhou（ByteDance）发出面向 6.1.y 的稳定分支补丁：CFS 为每个 CPU 分配 group entity 时 `vruntime` 与 `exec_start` 均为 0；当该组内第一个任务在该 CPU 上变为 runnable 时，`enqueue_task_fair()` 以 `ENQUEUE_WAKEUP` 入队该 group entity，而 `exec_st
+- [sched-20261211-001](../../2026/12/sched-20261211-001-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-008](../../2026/12/sched-20261209-008-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-018](../../2026/12/sched-20261208-018-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-012](../../2026/12/sched-20261208-012-sched-isolation-add-runtime-isolation-helpers.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-006](../../2026/12/sched-20261208-006-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-013](../../2026/12/sched-20261207-013-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-005](../../2026/12/sched-20261207-005-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-010](../../2026/12/sched-20261205-010-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.md) `fix/medium/under_review` — Chuyi Zhou 的单行补丁修 `requeue_delayed_entity()` 在延迟出队任务唤醒时把 root cfs_rq 传给 `update_load_avg()` 的问题：开启 CFS bandwidth control 时该 root 的 PELT clock 不扣除被 throttle 的时间，会把任务的 `last_update_time` 推到 group cfs_rq
+- [sched-20261205-003](../../2026/12/sched-20261205-003-sched-ext-fix-two-races-between-fork-and-scx-post-fork.md) `fix/medium/merged_tip` — Hang Zhengyang 的 2 补丁系列修新任务 fork 期间（PID 已可见但 `scx_post_fork()` 尚未运行、任务停在 `SCX_TASK_INIT`）被 `sched_setscheduler()` 切类或被 `cgroup.procs` 迁移到另一 sub-scheduler 导致的竞态：`ops.enable()` 被调用两次、或对从未 enable 的任务调用 `
+- [sched-20261204-013](../../2026/12/sched-20261204-013-hierarchical-constant-bandwidth-server.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-011](../../2026/12/sched-20261204-011-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.md) `fix/medium/under_review` — Chuyi Zhou（ByteDance）发 1 行修复：`requeue_delayed_entity()` 对 delayed-dequeued 任务唤醒时把 **root cfs_rq** 传给 `update_load_avg()`，在 CFS bandwidth 控制的组曾被节流时，root PELT 时钟可能把任务的 `last_update_time` 推到组时钟之前，使下次组时钟更
+- [sched-20261204-006](../../2026/12/sched-20261204-006-sched-ext-fix-two-races-between-fork-and-scx-post-fork.md) `fix/medium/under_review` — Hang Zhengyang 发 2 补丁系列（sched_ext/for-7.4-fixes，基于 7.4 的 `b2b011d3d9cd`）：新任务在 `scx_post_fork()` 运行前已按 PID 可见且处于 `SCX_TASK_INIT`，此时若被 `sched_setscheduler()` 切 class（patch 1，自 v6.12 起）或被 `cgroup.procs` 
+- [sched-20261204-005](../../2026/12/sched-20261204-005-sched-ext-don-t-skip-none-tasks-in-sched-ext-dead.md) `fix/high/merged_tip` — Chris Mason 修 sched_ext 的一处 use-after-free：`sched_ext_dead()` 对处于 `SCX_TASK_NONE` 的任务直接跳过，而 `scx_fail_parent()`→`scx_punt_task()` 会留下一个 `p->scx.sched` 仍指向父调度器的 NONE 任务，父 `scx_sched` 被 RCU 释放后仍被解引用。v1 
+- [sched-20261204-001](../../2026/12/sched-20261204-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-012](../../2026/12/sched-20261203-012-sched-psi-add-a-tracepoint-to-psi-avgs-work.md) `feature/under_review` — Roman Gushchin / Ben Gardon 的 bpf-next v4 系列中与 PSI 有关的两枚补丁（06/17、07/17）：① 在 `psi_avgs_work()` 加一个 bare tracepoint（`DECLARE_TRACE(psi_avgs_work_tp, TP_PROTO(struct psi_group *group))`），让 BPF 程序可监控内存压力；
+- [sched-20261203-001](../../2026/12/sched-20261203-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-014](../../2026/12/sched-20261202-014-rfc-sched-clarify-why-cpu-stat-throttled-usec-deltas-can-exc.md) `discussion/low/rfc` — Artur Onysko 发 RFC 文档澄清请求：cgroup v2 `cpu.stat` 导出的 `throttled_usec` 来自 `cfs_b->throttled_time`，CFS unthrottle 路径按 per-CPU CFS runqueue 累加各自流逝的节流时间，重叠的节流区间会叠加到同一 group 计数器；例如两个 rq 在同一 10ms 区间内各累计 10ms，
+- [sched-20261202-010](../../2026/12/sched-20261202-010-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.md) `bug/high/superseded` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-001](../../2026/12/sched-20261202-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-009](../../2026/12/sched-20261201-009-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-007](../../2026/12/sched-20261201-007-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-002](../../2026/12/sched-20261201-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-019](../../2026/11/sched-20261130-019-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-017](../../2026/11/sched-20261130-017-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-009](../../2026/11/sched-20261130-009-sched-debug-drop-the-suffix-from-truncated-group-paths.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-006](../../2026/11/sched-20261130-006-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-005](../../2026/11/sched-20261130-005-sched-isolation-add-runtime-isolation-helpers.md) `feature/rfc` — Kris Pan（Intel）的 10 补丁 RFC 系列（本日缓存仅收到 02/10 与 09/10）把 cpuset `cpuset.cpus.partition=isolated` 分区产生的**运行时隔离 CPU** 与启动期 `isolcpus=domain` 区分开：02/10 在 `isolation.h/isolation.c` 新增 `housekeeping_runtime_i
+- [sched-20261129-008](../../2026/11/sched-20261129-008-sched-debug-mark-a-truncated-group-path-at-the-start.md) `fix/low/under_review` — Chris Down 的 v2 系列 patch 2/3 修正 `sched_debug` 中任务组路径截断标记方向错误：当另一个读者持有 `sched_debug_lock` 时，`SEQ_printf_task_group_path()` 用 128 字节栈缓冲并把 `"..."` 写在缓冲末尾；但自前一提交起 `cgroup_path()` 截断时保留路径**末尾**，于是长路径显示为最后 
+- [sched-20261129-005](../../2026/11/sched-20261129-005-sched-uclamp-fix-dequeue-accounting-across-static-key-update.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-003](../../2026/11/sched-20261129-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-011](../../2026/11/sched-20261128-011-sched-numa-bound-cpuset-trace-masks-by-nr-node-ids.md) `fix/low/under_review` — Yury Norov 的 nodemask 系列 patch 10/11：kernel 正在把 nodemask API 切到运行期 `nr_node_ids`，超出该边界直到 `MAX_NUMNODES` 的位可能处于未定义状态，并会出现在 `sched_skip_cpuset_numa` 等 trace 事件的原始记录中。补丁保留固定大小的 trace record，改用 `nodes_cop
+- [sched-20261128-006](../../2026/11/sched-20261128-006-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-001](../../2026/11/sched-20261128-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-018](../../2026/11/sched-20261127-018-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-008](../../2026/11/sched-20261127-008-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-024](../../2026/11/sched-20261126-024-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-023](../../2026/11/sched-20261126-023-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.md) `bug/high/under_review` — Elkin Cruz 发单补丁修 `__sched_setscheduler()` 在原子上下文里锁 mutex 的问题：Magic SysRq-N 触发 `normalize_rt_tasks()` 时持 `read_lock(&tasklist_lock)`（原子上下文）调用 `__sched_setscheduler(p, &attr, false, false)` 且 `pi == fal
+- [sched-20261126-015](../../2026/11/sched-20261126-015-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-001](../../2026/11/sched-20261126-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-019](../../2026/11/sched-20261125-019-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-007](../../2026/11/sched-20261124-007-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-026](../../2026/11/sched-20261123-026-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-017](../../2026/11/sched-20261123-017-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — Chuyi Zhou（ByteDance）发 cpuset 清理/优化补丁（缓存中见系列 1/3）：cgroup v2 cpuset 每个 partition 都使用默认 sched domain attributes，但 `generate_sched_domains()` 仍为 v2 分配 `sched_domain_attr` 数组并把每项填为 `SD_ATTR_INIT`，即使单 part
+- [sched-20261123-016](../../2026/11/sched-20261123-016-sched-autogroup-fix-task-group-use-after-free-when-fork-race.md) `fix/high/under_review` — Henry Martin 发单补丁修复 autogroup 的 task_group use-after-free：`sched_cgroup_fork()` 在未持 `->siglock`、且新线程尚未链入 `signal->thread_head` 前读取 `signal->autogroup->tg`；并发的 `autogroup_move_group()` 在 `for_each_thre
+- [sched-20261123-005](../../2026/11/sched-20261123-005-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-004](../../2026/11/sched-20261123-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-002](../../2026/11/sched-20261123-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261122-008](../../2026/11/sched-20261122-008-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — Ingo Molnar 向 Linus 发 sched/urgent 修复 pull request（tip 树 `sched-urgent-2026-11-22`，顶部 commit 342fe98c34311969950fa58a840fd0b95a16c9dd），含四枚此前各自补丁系列已过 review 的正确性修复：cfs_rq::idle 处理重构（Peter Zijlstra）、del
 - [sched-20261121-009](../../2026/11/sched-20261121-009-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-008](../../2026/11/sched-20261121-008-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。

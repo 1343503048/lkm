@@ -1,7 +1,33 @@
 # tag: proxy_execution
 
-共 103 篇
+共 129 篇
 
+- [sched-20261217-021](../../2026/12/sched-20261217-021-0aabd2a8cd-warning-at-kernel-sched-core-c-ttwu-do-wakeup.md) `bug/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-013](../../2026/12/sched-20261217-013-sched-ext-fix-proxy-donor-blocking-on-class-switches.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-014](../../2026/12/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-004](../../2026/12/sched-20261216-004-sched-core-don-t-lower-rq-next-class-in-proxy-reset-donor.md) `fix/medium/merged_tip` — Tejun Heo 的 proxy execution urgent 修复：`proxy_reset_donor()` 无条件把 `rq->next_class` 设为 `rq->curr` 的类，会在「pick 掉锁后」窗口里把 RT wakeup 抬高过的 `next_class` 压低回 ext，导致 RT 任务要等下一次 schedule 才运行。修复改为只在 `curr->sched_c
+- [sched-20261215-005](../../2026/12/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-005](../../2026/12/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-001](../../2026/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-005](../../2026/12/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-002](../../2026/12/sched-20261210-002-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-001](../../2026/12/sched-20261210-001-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-010](../../2026/12/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-016](../../2026/12/sched-20261208-016-sched-proxy-wake-blocked-rt-and-deadline-tasks-through-the-f.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261206-006](../../2026/12/sched-20261206-006-kernel-sched-ext-ext-c-5693-27-sparse-sparse-incorrect-type.md) `bug/low/rfc` — kernel test robot（0day/LKP）的 sparse（W=1，riscv-randconfig-r2311-20261205）构建告警报告，主题指向 `kernel/sched/ext/ext.c:5693:27` 的 `rcu_replace_pointer(*ksyncs, NULL, true)`：在 `free_kick_syncs()` 中 `ksyncs` 被标为 `
+- [sched-20261205-005](../../2026/12/sched-20261205-005-sched-deadline-hold-a-reference-on-the-deadline-donor-of-a-b.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-002](../../2026/12/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-008](../../2026/12/sched-20261202-008-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-002](../../2026/12/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-001](../../2026/11/sched-20261129-001-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-005](../../2026/11/sched-20261128-005-sched-ext-make-scx-ops-enq-blocked-a-hierarchy-wide-setting.md) `fix/medium/under_review` — Andrea Righi 的 4 补丁系列「sched/proxy: Handle retained donors on scheduling class transitions」中的 patch 2/4：把 `SCX_OPS_ENQ_BLOCKED` 变成整个 sched_ext 层级（root + sub-sched）的一致性属性——sub-scheduler 必须与 root schedul
+- [sched-20261127-001](../../2026/11/sched-20261127-001-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.md) `fix/medium/under_review` — Andrea Righi 的 proxy execution 系列（[PATCH 1/4]）尝试让 `switching_to()` 决定是否保留「retained proxy donor」，Peter Zijlstra 对该 1/4 补丁给出正面但带一条要求的评审：整体「looks good」，但质疑是否应在 `DEQUEUE_SAVE` 未设置时加 assertion（否则在这些改动生效后会「
+- [sched-20261126-013](../../2026/11/sched-20261126-013-sched-core-activate-blocked-donor-when-no-owner-is-found.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-012](../../2026/11/sched-20261126-012-sched-psi-preserve-sleep-persistent-psi-flags-on-off-cpu-sle.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-011](../../2026/11/sched-20261126-011-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-010](../../2026/11/sched-20261126-010-sched-proxy-handle-retained-donors-on-scheduling-class-trans.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-022](../../2026/11/sched-20261125-022-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-005](../../2026/11/sched-20261125-005-sched-proxy-reschedule-when-a-blocked-task-is-woken-under-a.md) `bug/high/rfc` — Mathieu Desnoyers 的 RFC v1 8 补丁系列之 1/8 修 proxy execution 下的唤醒/重调度缺陷：mutex owner（作为 proxy 运行 donor 的调度上下文）unlock 时唤醒 donor，但 `ttwu_runnable()` 里的 `wakeup_preempt()` 把 donor 与 `rq->donor`（即它自己）比较，不会触发重调
 - [sched-20261122-009](../../2026/11/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.md) `fix/medium/under_review` — Wei Yang 的 v3 修复 `run_delay`（/proc/<tid>/schedstat 第 2 字段）统计高估：被「parked on the runqueue while blocked」的任务（proxy-exec donor 迁到 mutex owner 的 CPU，或 DELAY_DEQUEUE 睡眠者跨 CPU 迁移）在未带 `ENQUEUE_RESTORE` 重挂时，`s
 - [sched-20261122-007](../../2026/11/sched-20261122-007-sched-ext-block-donor-on-rt-mutex-setprio-switch-to-scx.md) `fix/medium/under_review` — Peng Huang 补 sched_ext 代理 donor 清理的一处遗漏：`scx_prepare_setscheduler()` 和 `scx_root_enable_workfn()` 都会在进入 sched_ext 前阻断 retained proxy donor，但 `rt_mutex_setprio()` 在 PI deboost 把受阻 RT/DL donor 交回 `ext_s
 - [sched-20261122-006](../../2026/11/sched-20261122-006-sched-proxy-sched-ext-skip-proxy-exec-on-scx-owner-with-hold.md) `fix/medium/under_review` — Peng Huang 修 proxy-exec 与 sched_ext 远程 DSQ 转移的竞态：当另一个 CPU 认领了 `@p->scx.holding_cpu` 并放下 DSQ 锁、切换到 `@p` 的源 rq 锁时，源 CPU 的 `find_proxy_task()` 仍可能选中这个「被认领中」的 SCX owner，迫使转移方拿到源 rq 锁后中止放置、把任务弹回 `reject_ds

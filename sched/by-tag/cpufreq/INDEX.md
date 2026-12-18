@@ -1,7 +1,21 @@
 # tag: cpufreq
 
-共 120 篇
+共 134 篇
 
+- [sched-20261217-023](../../2026/12/sched-20261217-023-sched-cpufreq-improve-update-hw-load-avg-comments.md) `fix/merged_tip` — Ingo Molnar 提交并被 tip-bot2 合入 `tip/sched/core` 的纯注释改进：修正 `kernel/sched/pelt.c` 中 `update_hw_load_avg()` 上方注释的拼写、语法、大小写、空格与措辞，删除注释与函数定义之间多余空行；同时把描述精确化为「util_avg is not supported and is meaningless」及「del
+- [sched-20261217-022](../../2026/12/sched-20261217-022-sched-cpufreq-fix-typos-grammar-and-a-stale-function-name-in.md) `fix/merged_tip` — Ingo Molnar 提交并被 tip-bot2 合入 `tip/sched/core` 的文档/帮助文本修正：修正 `init/Kconfig` 中 `CONFIG_SCHED_HW_PRESSURE` 帮助文本的语法，并把过时的 `arch_scale_thermal_pressure()` 函数名更新为 `arch_scale_hw_pressure()`（该函数在 `d4dbc99171
+- [sched-20261217-019](../../2026/12/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-018](../../2026/12/sched-20261217-018-sched-fair-use-one-em-table-per-performance-domain-in-eas.md) `feature/under_review` — 本线程为 Energy-Aware Scheduling（EAS）中「每个 performance domain 使用一张能量表（EM table）」的补丁讨论。今日缓存只包含 Lukasz Luba 对 Vincent 的一封简短回复（原补丁/cover 与 patch 2/2 正文均未在今日缓存中获取到）：Lukasz 表示**要等 Rafael 对 patch 2/2 的 ACK**，这样整
+- [sched-20261216-017](../../2026/12/sched-20261216-017-sched-decouple-preferred-cpu-policies-from-steal-time-accoun.md) `feature/under_review` — Yury Norov 的 [PATCH v2 4/5] 与 5/5 把 preferred CPU 机制从 steal-time/paravirt 解耦：`PREFERRED_CPU` 改为仅依赖 `SMP`（不再要求 `HAVE_CPUTIME_STEAL`），sysfs ABI 描述改为通用的 "preferred for fair task placement"；5/5 新增 thermal
+- [sched-20261215-010](../../2026/12/sched-20261215-010-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-007](../../2026/12/sched-20261211-007-cpufreq-schedutil-allow-use-on-up-kernels.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-008](../../2026/12/sched-20261210-008-sched-make-schedutil-available-on-up-kernels.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-003](../../2026/12/sched-20261207-003-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-006](../../2026/12/sched-20261203-006-cpufreq-schedutil-allow-use-on-up-kernels.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-012](../../2026/12/sched-20261202-012-sched-fair-fix-removal-of-load-and-runnable-sums-on-32-bit.md) `bug/medium/under_review` — Tim Douglas 发单补丁修 32 位平台 PELT `load_sum`/`runnable_sum` 扣减错误：commit `089d84203ad4` 把 `update_cfs_rq_load_avg()` 的历史负载累积改为用 `cfs_rq->removed` 扣减后，变量 `r` 为 `unsigned long`，在 32 位上 `-r*divider` 是 32 位无符号
+- [sched-20261202-011](../../2026/12/sched-20261202-011-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-003](../../2026/11/sched-20261130-003-cpufreq-schedutil-allow-use-on-up-kernels.md) `feature/under_review` — Christian Loehle 的单补丁放宽 `CPU_FREQ_GOV_SCHEDUTIL` 与 `CPU_FREQ_DEFAULT_GOV_SCHEDUTIL` 的 `depends on SMP`，使 `CONFIG_SMP=n` 内核也能编译、选择并把 schedutil 作为默认 governor（ARM UP 仍默认 performance，仅 SMP 上自动选 schedutil）
+- [sched-20261126-014](../../2026/11/sched-20261126-014-sched-fair-extend-util-est-to-improve-rampup-time.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261115-003](../../2026/11/sched-20261115-003-sched-pelt-skip-redundant-decay-and-divisions-when-sched-avg.md) `feature/under_review` — Chris Wiseman（Google）发 PELT 微优化：当 sched_avg 各字段已衰减归零时，`accumulate_sum()` 仍跑三次 `decay_load(0, periods)` 并在跨 1024us 边界后返回 periods>0，触发 `___update_load_avg()` 做三次零除法并向 `cpufreq_update_util()` 报告虚假 decay；
 - [sched-20261108-007](../../2026/11/sched-20261108-007-cpufreq-schedutil-skip-busy-cpu-hold-when-nohz-is-inactive.md) `fix/medium/under_review` — Avi Weiss 的 v2 单补丁修复 schedutil governor 在 NOHZ 失效场景下的「假忙」误判：`sugov_hold_freq()` 依赖 NOHZ idle-call 计数判断 CPU 近期是否空闲，NOHZ 被禁用或激活失败时计数不推进，CPU 被当作持续繁忙，频率永不下降。修复在 `tick_nohz_is_active()` 为假时跳过 busy-CPU hold
 - [sched-20261105-022](../../2026/11/sched-20261105-022-cpufreq-sun50i-handle-boards-with-the-allwinner-sun50i-a133.md) `fix/medium/under_review` — Rajan Yadav 修 sun50i cpufreq 对 A133 的支持：Teclast P80 只以 `allwinner,sun50i-a133` 作为 SoC compatible，但 sun50i 驱动与 cpufreq-dt-platdev blocklist 都没列它，导致 cpufreq-dt 自行 probe、只找到 `opp-microvolt-speedN` 属性而失败（

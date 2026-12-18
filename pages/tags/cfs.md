@@ -2,9 +2,137 @@
 layout: default
 tag: "cfs"
 title: "标签: cfs"
-article_count: 361
+article_count: 489
 ---
 
+- [sched-20261217-001](/lkm/2026/12/17/sched-20261217-001-sched-fair-ignore-marginal-capacity-gaps-in-asym-idle-select.html) `fix/medium/under_review` — sched/fair: Ignore marginal capacity gaps in asym idle selection
+- [sched-20261217-002](/lkm/2026/12/17/sched-20261217-002-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/medium/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
+- [sched-20261217-010](/lkm/2026/12/17/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+- [sched-20261217-016](/lkm/2026/12/17/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261217-017](/lkm/2026/12/17/sched-20261217-017-sched-eevdf-add-min-slice-check-when-selecting-cpu.html) `feature/none/under_review` — sched/eevdf: Add min slice check when selecting CPU
+- [sched-20261217-018](/lkm/2026/12/17/sched-20261217-018-sched-fair-use-one-em-table-per-performance-domain-in-eas.html) `feature/none/under_review` — sched/fair: Use one EM table per performance domain in EAS
+- [sched-20261217-019](/lkm/2026/12/17/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.html) `feature/none/under_review` — sched/fair: Rework feec() to use cost instead of spare capacity
+- [sched-20261217-025](/lkm/2026/12/17/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261217-027](/lkm/2026/12/17/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.html) `fix/medium/under_review` — sched/fair: Stop core-scheduled siblings trading rescheduling IPIs
+- [sched-20261216-001](/lkm/2026/12/16/sched-20261216-001-sched-fair-use-one-em-table-per-performance-domain-in-eas.html) `feature/none/under_review` — sched/fair: Use one EM table per performance domain in EAS
+- [sched-20261216-005](/lkm/2026/12/16/sched-20261216-005-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261216-008](/lkm/2026/12/16/sched-20261216-008-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/merged_tip` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261216-019](/lkm/2026/12/16/sched-20261216-019-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261216-020](/lkm/2026/12/16/sched-20261216-020-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/high/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
+- [sched-20261216-023](/lkm/2026/12/16/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261215-002](/lkm/2026/12/15/sched-20261215-002-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+- [sched-20261215-006](/lkm/2026/12/15/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261215-008](/lkm/2026/12/15/sched-20261215-008-sched-cputime-account-the-whole-tick-to-the-task-it-hits.html) `fix/medium/rfc` — sched/cputime: Account the whole tick to the task it hits
+- [sched-20261215-009](/lkm/2026/12/15/sched-20261215-009-sched-cputime-fix-leaked-and-duplicated-vtime-at-switch-and.html) `bug/medium/under_review` — sched/cputime: Fix leaked and duplicated vtime at switch and fork
+- [sched-20261214-001](/lkm/2026/12/14/sched-20261214-001-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261214-002](/lkm/2026/12/14/sched-20261214-002-sched-uclamp-use-wrappers-instead-of-open-coding-uclamp-flag.html) `bug/medium/under_review` — sched/uclamp: Use wrappers instead of open coding UCLAMP_FLAG_IDLE
+- [sched-20261214-015](/lkm/2026/12/14/sched-20261214-015-sched-cputime-account-the-whole-tick-to-the-task-it-hits.html) `fix/medium/rfc` — sched/cputime: Account the whole tick to the task it hits
+- [sched-20261213-001](/lkm/2026/12/13/sched-20261213-001-scheduler-fixes.html) `fix/high/merged_tip` — scheduler fixes
+- [sched-20261213-002](/lkm/2026/12/13/sched-20261213-002-sched-fair-remove-magic-hardcoded-margin-in-fits-capacity.html) `discussion/none/under_review` — sched/fair: Remove magic hardcoded margin in fits_capacity()
+- [sched-20261213-004](/lkm/2026/12/13/sched-20261213-004-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261212-003](/lkm/2026/12/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261212-007](/lkm/2026/12/12/sched-20261212-007-sched-fair-filelock-advance-group-runtime-on-flock-contentio.html) `feature/none/rfc` — sched/fair, filelock: Advance group runtime on flock contention
+- [sched-20261212-008](/lkm/2026/12/12/sched-20261212-008-sched-cputime-account-the-whole-tick-to-the-task-it-hits.html) `fix/medium/rfc` — sched/cputime: Account the whole tick to the task it hits
+- [sched-20261212-010](/lkm/2026/12/12/sched-20261212-010-sched-eevdf-fix-sched-idle-task-group-preemption.html) `fix/medium/under_review` — sched/eevdf: Fix sched idle task group preemption
+- [sched-20261212-011](/lkm/2026/12/12/sched-20261212-011-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261212-013](/lkm/2026/12/12/sched-20261212-013-scheduler-fixes.html) `fix/high/under_review` — scheduler fixes
+- [sched-20261211-004](/lkm/2026/12/11/sched-20261211-004-sched-cputime-adjust-children-s-user-system-cputime-after-ac.html) `fix/low/under_review` — sched/cputime: Adjust children's user/system cputime after accumulation
+- [sched-20261211-007](/lkm/2026/12/11/sched-20261211-007-cpufreq-schedutil-allow-use-on-up-kernels.html) `feature/none/under_review` — cpufreq: schedutil: Allow use on UP kernels
+- [sched-20261211-008](/lkm/2026/12/11/sched-20261211-008-mm-memory-tiers-move-pgdat-free-space-enough-out-of-the-sche.html) `feature/none/rfc` — mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+- [sched-20261211-009](/lkm/2026/12/11/sched-20261211-009-sched-fair-fix-vruntime-placement-of-new-group-entities.html) `fix/medium/under_review` — sched/fair: Fix vruntime placement of new group entities
+- [sched-20261211-013](/lkm/2026/12/11/sched-20261211-013-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261211-014](/lkm/2026/12/11/sched-20261211-014-sched-cputime-account-the-whole-tick-to-the-task-it-hits.html) `fix/medium/rfc` — sched/cputime: Account the whole tick to the task it hits
+- [sched-20261210-006](/lkm/2026/12/10/sched-20261210-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261210-008](/lkm/2026/12/10/sched-20261210-008-sched-make-schedutil-available-on-up-kernels.html) `feature/none/under_review` — sched: Make schedutil available on UP kernels
+- [sched-20261210-010](/lkm/2026/12/10/sched-20261210-010-sched-pelt-avoid-32-bit-overflow-in-accumulate-sum.html) `bug/medium/merged_tip` — sched/pelt: Avoid 32-bit overflow in accumulate_sum()
+- [sched-20261210-012](/lkm/2026/12/10/sched-20261210-012-sched-cputime-fix-leaked-and-duplicated-vtime-at-switch-and.html) `bug/medium/under_review` — sched/cputime: Fix leaked and duplicated vtime at switch and fork
+- [sched-20261210-013](/lkm/2026/12/10/sched-20261210-013-sched-cputime-adjust-children-s-user-system-cputime-after-ac.html) `bug/medium/under_review` — sched/cputime: Adjust children's user/system cputime after accumulation
+- [sched-20261210-014](/lkm/2026/12/10/sched-20261210-014-mm-memory-tiers-move-pgdat-free-space-enough-out-of-the-sche.html) `discussion/none/superseded` — mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+- [sched-20261210-016](/lkm/2026/12/10/sched-20261210-016-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261209-002](/lkm/2026/12/09/sched-20261209-002-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261209-003](/lkm/2026/12/09/sched-20261209-003-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261209-004](/lkm/2026/12/09/sched-20261209-004-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261209-005](/lkm/2026/12/09/sched-20261209-005-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261209-009](/lkm/2026/12/09/sched-20261209-009-sched-pelt-avoid-32-bit-overflow-in-accumulate-sum.html) `bug/medium/under_review` — sched/pelt: avoid 32-bit overflow in accumulate_sum()
+- [sched-20261208-003](/lkm/2026/12/08/sched-20261208-003-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261208-005](/lkm/2026/12/08/sched-20261208-005-sched-cahce-document-cache-aware-scheduling.html) `feature/none/under_review` — sched/cahce: Document cache aware scheduling
+- [sched-20261208-007](/lkm/2026/12/08/sched-20261208-007-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261208-011](/lkm/2026/12/08/sched-20261208-011-sched-ext-sched-fair-drain-blocked-load-on-scx-switched-all.html) `fix/medium/under_review` — sched_ext, sched/fair: Drain blocked load on scx_switched_all
+- [sched-20261208-013](/lkm/2026/12/08/sched-20261208-013-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/merged_tip` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261208-019](/lkm/2026/12/08/sched-20261208-019-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/merged_tip` — sched: Fix load accounting and improve imbalance calculation
+- [sched-20261208-020](/lkm/2026/12/08/sched-20261208-020-sched-eevdf-fix-vprot-across-reweighting.html) `fix/medium/stalled` — sched/eevdf: Fix vprot across reweighting
+- [sched-20261207-002](/lkm/2026/12/07/sched-20261207-002-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261207-005](/lkm/2026/12/07/sched-20261207-005-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/merged_tip` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261207-006](/lkm/2026/12/07/sched-20261207-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261207-007](/lkm/2026/12/07/sched-20261207-007-sched-fair-use-task-delayed-everywhere-in-dequeue-task.html) `discussion/none/merged_tip` — sched/fair: Use task_delayed everywhere in __dequeue_task()
+- [sched-20261207-011](/lkm/2026/12/07/sched-20261207-011-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/merged_tip` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261207-012](/lkm/2026/12/07/sched-20261207-012-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/merged_tip` — sched: Fix load accounting and improve imbalance calculation
+- [sched-20261206-003](/lkm/2026/12/06/sched-20261206-003-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `bug/medium/under_review` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261205-001](/lkm/2026/12/05/sched-20261205-001-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261205-002](/lkm/2026/12/05/sched-20261205-002-sched-fair-keep-load-avg-in-sync-after-reweighting.html) `fix/medium/under_review` — sched/fair: Keep load_avg in sync after reweighting
+- [sched-20261205-010](/lkm/2026/12/05/sched-20261205-010-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/under_review` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261205-013](/lkm/2026/12/05/sched-20261205-013-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.html) `feature/none/under_review` — sched/fair: Cut per-group work from sched domain rebuilds
+- [sched-20261204-008](/lkm/2026/12/04/sched-20261204-008-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `fix/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261204-010](/lkm/2026/12/04/sched-20261204-010-regression-sched-333238da9a19-makes-1-cpu-tcp-loopback-ping.html) `regression/high/stalled` — [REGRESSION] sched: 333238da9a19 makes 1-CPU TCP loopback ping-pong ~25% slower (lost wakeup preemption)
+- [sched-20261204-011](/lkm/2026/12/04/sched-20261204-011-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/under_review` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261204-016](/lkm/2026/12/04/sched-20261204-016-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/stalled` — sched: Fix load accounting and improve imbalance calculation
+- [sched-20261203-006](/lkm/2026/12/03/sched-20261203-006-cpufreq-schedutil-allow-use-on-up-kernels.html) `feature/none/under_review` — cpufreq: schedutil: Allow use on UP kernels
+- [sched-20261203-007](/lkm/2026/12/03/sched-20261203-007-sched-fair-remove-magic-hardcoded-margin-in-fits-capacity.html) `discussion/none/under_review` — sched/fair: Remove magic hardcoded margin in fits_capacity()
+- [sched-20261203-009](/lkm/2026/12/03/sched-20261203-009-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261202-004](/lkm/2026/12/02/sched-20261202-004-documentation-scheduler-add-cache-aware-scheduling-documenta.html) `feature/none/under_review` — Documentation/scheduler: Add cache aware scheduling documentation
+- [sched-20261202-006](/lkm/2026/12/02/sched-20261202-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261202-007](/lkm/2026/12/02/sched-20261202-007-sched-ext-sched-fair-drain-blocked-load-on-scx-switched-all.html) `fix/medium/under_review` — sched_ext, sched/fair: Drain blocked load on scx_switched_all
+- [sched-20261202-012](/lkm/2026/12/02/sched-20261202-012-sched-fair-fix-removal-of-load-and-runnable-sums-on-32-bit.html) `bug/medium/under_review` — sched/fair: Fix removal of load and runnable sums on 32-bit
+- [sched-20261202-014](/lkm/2026/12/02/sched-20261202-014-rfc-sched-clarify-why-cpu-stat-throttled-usec-deltas-can-exc.html) `discussion/low/rfc` — sched: clarify why cpu.stat throttled_usec deltas can exceed elapsed time
+- [sched-20261202-016](/lkm/2026/12/02/sched-20261202-016-sched-introduce-for-each-process-rculock-and-for-each-thread.html) `feature/none/under_review` — sched: introduce for_each_process_rculock and for_each_thread_rculock
+- [sched-20261201-008](/lkm/2026/12/01/sched-20261201-008-sched-fair-use-atomic-long-sub-in-clear-tg-load-avg.html) `fix/low/stalled` — sched/fair: Use atomic_long_sub() in clear_tg_load_avg()
+- [sched-20261201-011](/lkm/2026/12/01/sched-20261201-011-sched-fair-boost-rwsem-holders-with-contended-high-priority.html) `feature/none/rfc` — sched/fair: Boost rwsem holders with contended high-priority waiters
+- [sched-20261201-012](/lkm/2026/12/01/sched-20261201-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261201-016](/lkm/2026/12/01/sched-20261201-016-mm-memory-tiers-move-pgdat-free-space-enough-out-of-the-sche.html) `feature/none/rfc` — mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+- [sched-20261201-017](/lkm/2026/12/01/sched-20261201-017-sched-pelt-add-a-new-function-to-approximate-runtime-to-reac.html) `feature/none/under_review` — sched/pelt: Add a new function to approximate runtime to reach given util
+- [sched-20261130-001](/lkm/2026/11/30/sched-20261130-001-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261130-002](/lkm/2026/11/30/sched-20261130-002-sched-fair-skip-pelt-on-config-smp.html) `feature/none/stalled` — sched/fair: Skip PELT on !CONFIG_SMP
+- [sched-20261130-003](/lkm/2026/11/30/sched-20261130-003-cpufreq-schedutil-allow-use-on-up-kernels.html) `feature/none/under_review` — cpufreq: schedutil: Allow use on UP kernels
+- [sched-20261130-012](/lkm/2026/11/30/sched-20261130-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261130-013](/lkm/2026/11/30/sched-20261130-013-sched-fair-use-atomic-long-sub-in-clear-tg-load-avg.html) `feature/none/stalled` — sched/fair: Use atomic_long_sub() in clear_tg_load_avg()
+- [sched-20261129-006](/lkm/2026/11/29/sched-20261129-006-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261128-003](/lkm/2026/11/28/sched-20261128-003-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/critical/merged_tip` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261127-002](/lkm/2026/11/27/sched-20261127-002-sched-fair-don-t-pick-recent-used-cpu-if-it-has-no-sched-dom.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if it has no sched domain
+- [sched-20261127-004](/lkm/2026/11/27/sched-20261127-004-sched-fair-use-task-delayed-everywhere-in-dequeue-task.html) `discussion/none/under_review` — sched/fair: Use task_delayed everywhere in __dequeue_task()
+- [sched-20261127-007](/lkm/2026/11/27/sched-20261127-007-sched-fair-simplify-pref-llc-queued-handling-in-account-llc.html) `discussion/none/under_review` — sched/fair: Simplify pref_llc_queued handling in account_llc_enqueue()
+- [sched-20261127-010](/lkm/2026/11/27/sched-20261127-010-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261127-011](/lkm/2026/11/27/sched-20261127-011-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261127-012](/lkm/2026/11/27/sched-20261127-012-sched-fair-reorder-variable-reads-in-get-scan-cpumasks.html) `discussion/none/under_review` — sched/fair: Reorder variable reads in get_scan_cpumasks()
+- [sched-20261127-017](/lkm/2026/11/27/sched-20261127-017-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/critical/merged_tip` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261126-002](/lkm/2026/11/26/sched-20261126-002-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261126-006](/lkm/2026/11/26/sched-20261126-006-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.html) `regression/high/under_review` — sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261126-014](/lkm/2026/11/26/sched-20261126-014-sched-fair-extend-util-est-to-improve-rampup-time.html) `feature/none/under_review` — sched/fair: Extend util_est to improve rampup time
+- [sched-20261126-015](/lkm/2026/11/26/sched-20261126-015-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if target has no sched domain
+- [sched-20261126-016](/lkm/2026/11/26/sched-20261126-016-sched-topology-avoid-unsequenced-accesses-to-jiffies-in-sd-i.html) `fix/low/under_review` — sched/topology: Avoid unsequenced accesses to jiffies in sd_init()
+- [sched-20261126-018](/lkm/2026/11/26/sched-20261126-018-sched-topology-count-llcs-per-node-from-the-sched-groups.html) `fix/medium/under_review` — sched/topology: Count LLCs per node from the sched groups
+- [sched-20261126-022](/lkm/2026/11/26/sched-20261126-022-sched-eevdf-decay-positive-lag-of-sleeping-entities.html) `feature/medium/under_review` — sched/eevdf: Decay positive lag of sleeping entities
+- [sched-20261126-025](/lkm/2026/11/26/sched-20261126-025-sched-add-task-enqueue-dequeue-trace-points.html) `feature/none/under_review` — sched: Add task enqueue/dequeue trace points
+- [sched-20261126-026](/lkm/2026/11/26/sched-20261126-026-sched-cache-introduce-per-task-affinity-group-via-bpf-detect.html) `feature/none/rfc` — sched/cache: Introduce per-task affinity group via BPF detector
+- [sched-20261125-006](/lkm/2026/11/25/sched-20261125-006-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if target has no sched domain
+- [sched-20261125-008](/lkm/2026/11/25/sched-20261125-008-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.html) `regression/high/under_review` — sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261125-016](/lkm/2026/11/25/sched-20261125-016-improving-latency-of-short-slice-tasks.html) `feature/none/under_review` — Improving latency of short slice tasks
+- [sched-20261125-020](/lkm/2026/11/25/sched-20261125-020-git-pull-sched-ext-fixes-for-v7-4-rc4.html) `fix/high/merged_tip` — [GIT PULL] sched_ext: Fixes for v7.4-rc4
+- [sched-20261125-023](/lkm/2026/11/25/sched-20261125-023-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261125-025](/lkm/2026/11/25/sched-20261125-025-sched-core-avoid-counting-sleep-time-as-run-delay-after-migr.html) `fix/medium/under_review` — sched/core: Avoid counting sleep time as run delay after migration
+- [sched-20261125-027](/lkm/2026/11/25/sched-20261125-027-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/critical/under_review` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261124-001](/lkm/2026/11/24/sched-20261124-001-sched-ext-sched-fair-drain-blocked-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Drain blocked fair load on scx_switched_all
+- [sched-20261124-003](/lkm/2026/11/24/sched-20261124-003-sched-clarify-ptrace-s-effect-on-task-struct-parent.html) `fix/none/under_review` — sched: clarify ptrace's effect on task_struct->parent
+- [sched-20261124-018](/lkm/2026/11/24/sched-20261124-018-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity()   leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261124-020](/lkm/2026/11/24/sched-20261124-020-sched-eevdf-decay-positive-lag-of-sleeping-entities.html) `feature/medium/under_review` — sched/eevdf: Decay positive lag of sleeping entities
+- [sched-20261124-021](/lkm/2026/11/24/sched-20261124-021-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-llc-d.html) `fix/low/under_review` — sched/fair: Don't pick recent_used_cpu if target has no LLC domain
+- [sched-20261123-006](/lkm/2026/11/23/sched-20261123-006-revert-sched-fair-add-sis-util-support-to-select-idle-capaci.html) `regression/high/under_review` — Revert "sched/fair: Add SIS_UTIL support to select_idle_capacity()"
+- [sched-20261123-010](/lkm/2026/11/23/sched-20261123-010-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/high/under_review` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261123-011](/lkm/2026/11/23/sched-20261123-011-linus-master-sched-fair-486c3d06b9-stress-ng-switch-ops-per.html) `regression/high/under_review` — [linus:master] [sched/fair]  486c3d06b9: stress-ng.switch.ops_per_sec 33.3% regression
+- [sched-20261123-015](/lkm/2026/11/23/sched-20261123-015-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.html) `feature/none/under_review` — sched/fair: Cut per-group work from sched domain rebuilds
+- [sched-20261123-018](/lkm/2026/11/23/sched-20261123-018-sched-fair-skip-sched-domain-traversal-when-wake-affine-is-d.html) `fix/none/under_review` — sched/fair: Skip sched-domain traversal when wake affine is disabled
+- [sched-20261123-022](/lkm/2026/11/23/sched-20261123-022-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_cache() IPI dyntick CPUs
+- [sched-20261123-023](/lkm/2026/11/23/sched-20261123-023-sched-pelt-skip-dormant-cfs-util-sum-under-scx-switched-all.html) `fix/medium/under_review` — sched/pelt: Skip dormant cfs util_sum under scx_switched_all
+- [sched-20261123-026](/lkm/2026/11/23/sched-20261123-026-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261122-004](/lkm/2026/11/22/sched-20261122-004-sched-pelt-skip-dormant-cfs-util-sum-under-scx-switched-all.html) `fix/medium/under_review` — sched/pelt: Skip dormant cfs util_sum under scx_switched_all
 - [sched-20261122-008](/lkm/2026/11/22/sched-20261122-008-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261121-003](/lkm/2026/11/21/sched-20261121-003-sched-fair-add-to-comment.html) `fix/none/under_review` — sched/fair: add ')' to comment

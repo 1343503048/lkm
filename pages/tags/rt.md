@@ -2,9 +2,54 @@
 layout: default
 tag: "rt"
 title: "标签: rt"
-article_count: 68
+article_count: 113
 ---
 
+- [sched-20261217-003](/lkm/2026/12/17/sched-20261217-003-docs-sched-update-deadline-and-rt-group-with-new-default-ban.html) `fix/none/superseded` — docs: sched: Update deadline and rt-group with new default bandwidth
+- [sched-20261217-020](/lkm/2026/12/17/sched-20261217-020-sched-move-dl-s-admission-control-to-sysfs.html) `feature/medium/under_review` — sched: Move DL's admission control to sysfs
+- [sched-20261217-021](/lkm/2026/12/17/sched-20261217-021-0aabd2a8cd-warning-at-kernel-sched-core-c-ttwu-do-wakeup.html) `bug/medium/rfc` — 0aabd2a8cd: WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup
+- [sched-20261217-026](/lkm/2026/12/17/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.html) `fix/medium/under_review` — sched/deadline: Use rd->online for DL affinity checks
+- [sched-20261217-028](/lkm/2026/12/17/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl
+- [sched-20261216-014](/lkm/2026/12/16/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261216-021](/lkm/2026/12/16/sched-20261216-021-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261215-003](/lkm/2026/12/15/sched-20261215-003-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261215-005](/lkm/2026/12/15/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261214-002](/lkm/2026/12/14/sched-20261214-002-sched-uclamp-use-wrappers-instead-of-open-coding-uclamp-flag.html) `bug/medium/under_review` — sched/uclamp: Use wrappers instead of open coding UCLAMP_FLAG_IDLE
+- [sched-20261214-004](/lkm/2026/12/14/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.html) `bug/high/under_review` — sched/rt: Do not account migrate-disabled tasks as pushable
+- [sched-20261214-005](/lkm/2026/12/14/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261214-017](/lkm/2026/12/14/sched-20261214-017-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261213-004](/lkm/2026/12/13/sched-20261213-004-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261212-001](/lkm/2026/12/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261212-004](/lkm/2026/12/12/sched-20261212-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261211-005](/lkm/2026/12/11/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261211-012](/lkm/2026/12/11/sched-20261211-012-sched-rt-fix-lost-rt-group-entity-on-enqueue-restore.html) `fix/high/under_review` — sched/rt: Fix lost RT group entity on ENQUEUE_RESTORE
+- [sched-20261210-001](/lkm/2026/12/10/sched-20261210-001-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261210-011](/lkm/2026/12/10/sched-20261210-011-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.html) `fix/medium/under_review` — sched: Fix the sysrq-n resets and the rt/dl wait statistics
+- [sched-20261209-008](/lkm/2026/12/09/sched-20261209-008-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261209-010](/lkm/2026/12/09/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261208-016](/lkm/2026/12/08/sched-20261208-016-sched-proxy-wake-blocked-rt-and-deadline-tasks-through-the-f.html) `fix/medium/under_review` — sched/proxy: Wake blocked RT and deadline tasks through the full path
+- [sched-20261207-019](/lkm/2026/12/07/sched-20261207-019-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl
+- [sched-20261205-005](/lkm/2026/12/05/sched-20261205-005-sched-deadline-hold-a-reference-on-the-deadline-donor-of-a-b.html) `fix/critical/under_review` — sched/deadline: Hold a reference on the deadline donor of a boosted task
+- [sched-20261204-013](/lkm/2026/12/04/sched-20261204-013-hierarchical-constant-bandwidth-server.html) `feature/none/rfc` — Hierarchical Constant Bandwidth Server
+- [sched-20261203-002](/lkm/2026/12/03/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261202-002](/lkm/2026/12/02/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261202-013](/lkm/2026/12/02/sched-20261202-013-sched-cputime-account-for-softirq-preemption-on-preempt-rt.html) `fix/medium/under_review` — sched/cputime: Account for softirq preemption on PREEMPT_RT
+- [sched-20261130-001](/lkm/2026/11/30/sched-20261130-001-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261130-018](/lkm/2026/11/30/sched-20261130-018-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted
+- [sched-20261129-005](/lkm/2026/11/29/sched-20261129-005-sched-uclamp-fix-dequeue-accounting-across-static-key-update.html) `fix/medium/under_review` — sched/uclamp: Fix dequeue accounting across static-key updates
+- [sched-20261129-006](/lkm/2026/11/29/sched-20261129-006-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261128-008](/lkm/2026/11/28/sched-20261128-008-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted
+- [sched-20261127-006](/lkm/2026/11/27/sched-20261127-006-sched-uclamp-move-uclamp-rq-inc-dec-from-core-c.html) `fix/medium/under_review` — sched/uclamp: Move uclamp_rq_{inc, dec}() from core.c
+- [sched-20261126-002](/lkm/2026/11/26/sched-20261126-002-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261125-005](/lkm/2026/11/25/sched-20261125-005-sched-proxy-reschedule-when-a-blocked-task-is-woken-under-a.html) `bug/high/rfc` — sched/proxy: Reschedule when a blocked task is woken under a proxy
+- [sched-20261125-018](/lkm/2026/11/25/sched-20261125-018-sched-ext-start-ext-server-on-every-enqueue.html) `fix/high/superseded` — sched_ext: Start ext_server on every enqueue
+- [sched-20261125-019](/lkm/2026/11/25/sched-20261125-019-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261124-007](/lkm/2026/11/24/sched-20261124-007-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261124-008](/lkm/2026/11/24/sched-20261124-008-sched-rt-restore-the-push-ipi-fallback-for-migration-disable.html) `fix/medium/under_review` — sched/rt: Restore the PUSH_IPI fallback for migration disabled next_task
+- [sched-20261124-019](/lkm/2026/11/24/sched-20261124-019-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted
+- [sched-20261123-004](/lkm/2026/11/23/sched-20261123-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261123-005](/lkm/2026/11/23/sched-20261123-005-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261123-009](/lkm/2026/11/23/sched-20261123-009-sched-ext-fix-two-gaps-in-dl-server-protection-against-rt-st.html) `fix/high/under_review` — sched_ext: Fix two gaps in dl_server protection against RT starvation
 - [sched-20261121-004](/lkm/2026/11/21/sched-20261121-004-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted
 - [sched-20261121-009](/lkm/2026/11/21/sched-20261121-009-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
 - [sched-20261120-016](/lkm/2026/11/20/sched-20261120-016-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.html) `fix/medium/under_review` — sched/rt: Do not account migrate-disabled tasks as pushable

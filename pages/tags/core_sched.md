@@ -2,9 +2,55 @@
 layout: default
 tag: "core_sched"
 title: "标签: core_sched"
-article_count: 53
+article_count: 99
 ---
 
+- [sched-20261217-027](/lkm/2026/12/17/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.html) `fix/medium/under_review` — sched/fair: Stop core-scheduled siblings trading rescheduling IPIs
+- [sched-20261216-014](/lkm/2026/12/16/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261215-005](/lkm/2026/12/15/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261215-019](/lkm/2026/12/15/sched-20261215-019-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html) `fix/low/under_review` — sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+- [sched-20261214-005](/lkm/2026/12/14/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261214-012](/lkm/2026/12/14/sched-20261214-012-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html) `bug/low/under_review` — sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+- [sched-20261213-001](/lkm/2026/12/13/sched-20261213-001-scheduler-fixes.html) `fix/high/merged_tip` — scheduler fixes
+- [sched-20261212-001](/lkm/2026/12/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261212-013](/lkm/2026/12/12/sched-20261212-013-scheduler-fixes.html) `fix/high/under_review` — scheduler fixes
+- [sched-20261211-005](/lkm/2026/12/11/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261210-001](/lkm/2026/12/10/sched-20261210-001-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261210-002](/lkm/2026/12/10/sched-20261210-002-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261210-003](/lkm/2026/12/10/sched-20261210-003-sched-core-don-t-count-voluntary-idle-picks-as-forced-idle.html) `fix/medium/under_review` — sched/core: Don't count voluntary idle picks as forced idle
+- [sched-20261209-010](/lkm/2026/12/09/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261209-014](/lkm/2026/12/09/sched-20261209-014-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/merged_stable` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261208-010](/lkm/2026/12/08/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.html) `regression/high/merged_tip` — sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide pick
+- [sched-20261208-015](/lkm/2026/12/08/sched-20261208-015-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/under_review` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261207-004](/lkm/2026/12/07/sched-20261207-004-sched-core-core-scheduling-beyond-smt-siblings.html) `feature/low/under_review` — sched/core: Core scheduling beyond SMT siblings
+- [sched-20261207-009](/lkm/2026/12/07/sched-20261207-009-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261207-010](/lkm/2026/12/07/sched-20261207-010-sched-core-skip-empty-source-rqs-in-try-steal-cookie.html) `feature/none/merged_tip` — sched/core: Skip empty source rqs in try_steal_cookie()
+- [sched-20261207-016](/lkm/2026/12/07/sched-20261207-016-core-scheduling-latency-with-idle-load.html) `regression/medium/stalled` — core scheduling latency with idle load
+- [sched-20261206-005](/lkm/2026/12/06/sched-20261206-005-selftests-sched-skip-cs-prctl-test-without-core-scheduling-s.html) `fix/low/under_review` — selftests/sched: skip cs_prctl_test without core scheduling support
+- [sched-20261205-006](/lkm/2026/12/05/sched-20261205-006-git-pull-sched-ext-fixes-for-v7-4-rc5.html) `fix/high/merged_tip` — [GIT PULL] sched_ext: Fixes for v7.4-rc5
+- [sched-20261205-012](/lkm/2026/12/05/sched-20261205-012-sched-core-core-scheduling-beyond-smt-siblings.html) `feature/none/rfc` — sched/core: Core scheduling beyond SMT siblings
+- [sched-20261204-009](/lkm/2026/12/04/sched-20261204-009-sched-core-core-scheduling-beyond-smt-siblings.html) `feature/none/under_review` — sched/core: Core scheduling beyond SMT siblings
+- [sched-20261203-002](/lkm/2026/12/03/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261203-008](/lkm/2026/12/03/sched-20261203-008-sched-core-keep-offline-cpus-out-of-core-wide-selections.html) `fix/high/under_review` — sched/core: keep offline cpus out of core-wide selections
+- [sched-20261202-002](/lkm/2026/12/02/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261202-017](/lkm/2026/12/02/sched-20261202-017-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/stalled` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261201-003](/lkm/2026/12/01/sched-20261201-003-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261201-014](/lkm/2026/12/01/sched-20261201-014-sched-core-don-t-count-voluntary-idle-picks-as-forced-idle.html) `fix/medium/under_review` — sched/core: Don't count voluntary idle picks as forced idle
+- [sched-20261130-007](/lkm/2026/11/30/sched-20261130-007-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261130-014](/lkm/2026/11/30/sched-20261130-014-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261130-020](/lkm/2026/11/30/sched-20261130-020-selftests-sched-add-a-core-sched-forced-idle-dl-server-test.html) `fix/medium/merged_tip` — selftests/sched: Add a core-sched forced-idle DL server test
+- [sched-20261129-010](/lkm/2026/11/29/sched-20261129-010-sched-fix-dl-server-starvation-under-core-scheduling.html) `fix/high/merged_tip` — sched: Fix DL server starvation under core scheduling
+- [sched-20261129-011](/lkm/2026/11/29/sched-20261129-011-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261129-012](/lkm/2026/11/29/sched-20261129-012-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261128-004](/lkm/2026/11/28/sched-20261128-004-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.html) `fix/medium/merged_tip` — sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
+- [sched-20261127-003](/lkm/2026/11/27/sched-20261127-003-sched-core-skip-empty-source-rqs-in-try-steal-cookie.html) `feature/none/under_review` — sched/core: Skip empty source rqs in try_steal_cookie()
+- [sched-20261127-005](/lkm/2026/11/27/sched-20261127-005-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.html) `fix/medium/under_review` — sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
+- [sched-20261127-014](/lkm/2026/11/27/sched-20261127-014-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261125-024](/lkm/2026/11/25/sched-20261125-024-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261124-016](/lkm/2026/11/24/sched-20261124-016-sched-deadline-fix-forced-idle-charged-when-a-sibling-ends-i.html) `fix/high/under_review` — sched/deadline: Fix forced idle charged when a sibling ends it
+- [sched-20261123-019](/lkm/2026/11/23/sched-20261123-019-sched-core-fix-a-toctou-bug-in-sched-non-preferred-cpu-push.html) `fix/medium/merged_tip` — sched/core: Fix a TOCTOU bug in sched_non_preferred_cpu_push_stop()
+- [sched-20261123-020](/lkm/2026/11/23/sched-20261123-020-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261123-021](/lkm/2026/11/23/sched-20261123-021-sched-fix-dl-server-starvation-under-core-scheduling.html) `fix/high/merged_tip` — sched: Fix DL server starvation under core scheduling
 - [sched-20261120-003](/lkm/2026/11/20/sched-20261120-003-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/under_review` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
 - [sched-20261120-009](/lkm/2026/11/20/sched-20261120-009-sched-core-fix-a-toctou-bug-in-sched-non-preferred-cpu-push.html) `fix/medium/under_review` — sched/core: Fix a TOCTOU bug in sched_non_preferred_cpu_push_stop()
 - [sched-20261118-002](/lkm/2026/11/18/sched-20261118-002-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-i.html) `fix/medium/under_review` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path

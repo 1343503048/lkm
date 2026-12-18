@@ -12,7 +12,7 @@ VOCAB = {
 }
 TAGS_OK = set("""sched_ext cfs eevdf rt deadline load_balance numa_balancing cgroup psi cpufreq idle
 core_sched preempt topology uclamp dl_server nohz affinity thermal autogroup rt_bandwidth sched_debug
-sched_clock proxy_execution regression hang crash syzbot perf arm64 x86 riscv hyperthreading""".split())
+sched_clock wait proxy_execution regression hang crash syzbot perf arm64 x86 riscv hyperthreading""".split())
 
 # article_template.md specifies thread_root_msgid / patch_series msgid as "<xxxxx@xxxxx>"
 MSGID_SHAPE = re.compile(r'^<[^<>@\s]+@[^<>@\s]+>$')
@@ -70,7 +70,7 @@ for f in files_cache:
         for m in re.finditer(r'<([A-Za-z0-9._%+\-=]+@[A-Za-z0-9.\-]+)>', blob):
             known_msgid.add(m.group(1))
 
-files = sorted(glob.glob('sched/2026/09/sched-%s-*.md' % TARGET))
+files = sorted(glob.glob('sched/%s/%s/sched-%s-*.md' % (TARGET[:4], TARGET[4:6], TARGET)))
 fails = []
 
 

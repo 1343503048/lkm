@@ -2,9 +2,61 @@
 layout: default
 tag: "affinity"
 title: "标签: affinity"
-article_count: 85
+article_count: 137
 ---
 
+- [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261217-026](/lkm/2026/12/17/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.html) `fix/medium/under_review` — sched/deadline: Use rd->online for DL affinity checks
+- [sched-20261217-028](/lkm/2026/12/17/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl
+- [sched-20261216-002](/lkm/2026/12/16/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261216-017](/lkm/2026/12/16/sched-20261216-017-sched-decouple-preferred-cpu-policies-from-steal-time-accoun.html) `feature/none/under_review` — sched: decouple preferred CPU policies from steal-time accounting
+- [sched-20261216-018](/lkm/2026/12/16/sched-20261216-018-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.html) `fix/low/under_review` — sched: restore preferred CPUs when hotplug removes the last one
+- [sched-20261215-001](/lkm/2026/12/15/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261215-015](/lkm/2026/12/15/sched-20261215-015-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.html) `fix/low/under_review` — sched: restore preferred CPUs when hotplug removes the last one
+- [sched-20261214-011](/lkm/2026/12/14/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261214-014](/lkm/2026/12/14/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261212-002](/lkm/2026/12/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261208-002](/lkm/2026/12/08/sched-20261208-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261208-006](/lkm/2026/12/08/sched-20261208-006-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261208-012](/lkm/2026/12/08/sched-20261208-012-sched-isolation-add-runtime-isolation-helpers.html) `feature/none/rfc` — sched/isolation: Add runtime isolation helpers
+- [sched-20261208-018](/lkm/2026/12/08/sched-20261208-018-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.html) `fix/critical/merged_tip` — sched/deadline: first bandwidth accounting fixes and selftests
+- [sched-20261207-001](/lkm/2026/12/07/sched-20261207-001-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261207-013](/lkm/2026/12/07/sched-20261207-013-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.html) `fix/critical/merged_tip` — sched/deadline: first bandwidth accounting fixes and selftests
+- [sched-20261207-014](/lkm/2026/12/07/sched-20261207-014-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/superseded` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261207-018](/lkm/2026/12/07/sched-20261207-018-sched-deadline-use-rd-online-for-dl-affinity-checks.html) `fix/medium/under_review` — sched/deadline: Use rd->online for DL affinity checks
+- [sched-20261207-019](/lkm/2026/12/07/sched-20261207-019-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl
+- [sched-20261205-007](/lkm/2026/12/05/sched-20261205-007-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261205-008](/lkm/2026/12/05/sched-20261205-008-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.html) `fix/high/merged_tip` — sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
+- [sched-20261204-001](/lkm/2026/12/04/sched-20261204-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261204-002](/lkm/2026/12/04/sched-20261204-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/merged_tip` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261204-003](/lkm/2026/12/04/sched-20261204-003-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.html) `fix/high/merged_tip` — sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
+- [sched-20261203-001](/lkm/2026/12/03/sched-20261203-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261203-003](/lkm/2026/12/03/sched-20261203-003-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261203-010](/lkm/2026/12/03/sched-20261203-010-docs-sched-ext-document-the-isolcpus-domain-isolation-restri.html) `feature/none/under_review` — docs: sched_ext: Document the isolcpus= domain isolation restriction
+- [sched-20261203-013](/lkm/2026/12/03/sched-20261203-013-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261202-001](/lkm/2026/12/02/sched-20261202-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261202-003](/lkm/2026/12/02/sched-20261202-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261202-009](/lkm/2026/12/02/sched-20261202-009-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261201-002](/lkm/2026/12/01/sched-20261201-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261130-004](/lkm/2026/11/30/sched-20261130-004-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261130-005](/lkm/2026/11/30/sched-20261130-005-sched-isolation-add-runtime-isolation-helpers.html) `feature/none/rfc` — sched/isolation: Add runtime isolation helpers
+- [sched-20261130-006](/lkm/2026/11/30/sched-20261130-006-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261129-002](/lkm/2026/11/29/sched-20261129-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261129-003](/lkm/2026/11/29/sched-20261129-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261129-007](/lkm/2026/11/29/sched-20261129-007-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261127-002](/lkm/2026/11/27/sched-20261127-002-sched-fair-don-t-pick-recent-used-cpu-if-it-has-no-sched-dom.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if it has no sched domain
+- [sched-20261126-001](/lkm/2026/11/26/sched-20261126-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261126-015](/lkm/2026/11/26/sched-20261126-015-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if target has no sched domain
+- [sched-20261126-019](/lkm/2026/11/26/sched-20261126-019-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261126-026](/lkm/2026/11/26/sched-20261126-026-sched-cache-introduce-per-task-affinity-group-via-bpf-detect.html) `feature/none/rfc` — sched/cache: Introduce per-task affinity group via BPF detector
+- [sched-20261125-006](/lkm/2026/11/25/sched-20261125-006-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if target has no sched domain
+- [sched-20261125-007](/lkm/2026/11/25/sched-20261125-007-sched-mmcid-synchronize-mm-teardown-with-affinity-updates.html) `fix/critical/stalled` — sched/mmcid: Synchronize MM teardown with affinity updates
+- [sched-20261124-009](/lkm/2026/11/24/sched-20261124-009-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.html) `fix/medium/under_review` — tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
+- [sched-20261124-021](/lkm/2026/11/24/sched-20261124-021-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-llc-d.html) `fix/low/under_review` — sched/fair: Don't pick recent_used_cpu if target has no LLC domain
+- [sched-20261123-012](/lkm/2026/11/23/sched-20261123-012-linus-master-virt-steal-governor-1fb28c664a-warning-at-kerne.html) `bug/medium/merged_tip` — [linus:master] [virt/steal_governor]  1fb28c664a: WARNING:at_kernel/sched/core.c:#set_task_cpu
+- [sched-20261123-013](/lkm/2026/11/23/sched-20261123-013-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.html) `fix/medium/under_review` — tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
+- [sched-20261123-014](/lkm/2026/11/23/sched-20261123-014-sched-isolation-forbid-the-boot-cpu-from-being-isolated.html) `fix/high/under_review` — sched/isolation: Forbid the boot CPU from being domain isolated
+- [sched-20261123-018](/lkm/2026/11/23/sched-20261123-018-sched-fair-skip-sched-domain-traversal-when-wake-affine-is-d.html) `fix/none/under_review` — sched/fair: Skip sched-domain traversal when wake affine is disabled
 - [sched-20261121-002](/lkm/2026/11/21/sched-20261121-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
 - [sched-20261121-006](/lkm/2026/11/21/sched-20261121-006-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.html) `fix/medium/under_review` — tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
 - [sched-20261120-015](/lkm/2026/11/20/sched-20261120-015-sched-mmcid-fix-per-cpu-cid-ownership-leak-in-sched-mm-cid-e.html) `fix/low/under_review` — sched/mmcid: fix per-CPU CID ownership leak in sched_mm_cid_exit()

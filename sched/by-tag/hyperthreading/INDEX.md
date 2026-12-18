@@ -1,7 +1,31 @@
 # tag: hyperthreading
 
-共 40 篇
+共 64 篇
 
+- [sched-20261217-027](../../2026/12/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-024](../../2026/12/sched-20261217-024-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-004](../../2026/12/sched-20261215-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-016](../../2026/12/sched-20261214-016-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-012](../../2026/12/sched-20261214-012-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.md) `bug/low/under_review` — Kuba Piecuch 向 6.18.y stable 发出单补丁，修 core scheduling 下 `put_prev_task_scx()` 误触 `WARN_ON_ONCE` 的问题：stable 提交 `2907e9d0f05b ("sched_ext: Don't warn on core-sched forced idle in put_prev_task_scx()")`（上
+- [sched-20261211-003](../../2026/12/sched-20261211-003-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-005](../../2026/12/sched-20261210-005-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-014](../../2026/12/sched-20261209-014-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.md) `fix/high/merged_stable` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-001](../../2026/12/sched-20261209-001-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-015](../../2026/12/sched-20261208-015-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-004](../../2026/12/sched-20261208-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-020](../../2026/12/sched-20261207-020-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-009](../../2026/12/sched-20261207-009-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-004](../../2026/12/sched-20261207-004-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261206-005](../../2026/12/sched-20261206-005-selftests-sched-skip-cs-prctl-test-without-core-scheduling-s.md) `fix/low/under_review` — Qiliang Yuan 发单补丁修 `tools/testing/selftests/sched/cs_prctl_test` 在无 SMT 或未启用 `CONFIG_SCHED_CORE` 的机器上误报失败的问题：`PR_SCHED_CORE` 在 SMT 未激活时返回 `ENODEV`、在未编译 core scheduling 时返回 `EINVAL`，测试原先不检查直接运行并在任何此类机器
+- [sched-20261202-017](../../2026/12/sched-20261202-017-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.md) `fix/high/stalled` — Kuba Piecuch 向 6.18.y 与 6.12.y 两个 stable 分支分别提交同一 backport（原 patch 作者 Tejun Heo，上游 commit `3dd52416e44a70bc993adb96d2e0d71b9ea21359`）：core scheduling 下 `ops.dispatch()` 可能为 SMT sibling rq 执行、运行 CPU 与实
+- [sched-20261130-020](../../2026/11/sched-20261130-020-selftests-sched-add-a-core-sched-forced-idle-dl-server-test.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-007](../../2026/11/sched-20261130-007-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-012](../../2026/11/sched-20261129-012-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-011](../../2026/11/sched-20261129-011-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-010](../../2026/11/sched-20261129-010-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-004](../../2026/11/sched-20261128-004-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.md) `fix/medium/merged_tip` — Kuba Piecuch 的 sched_ext for-7.4-fixes 两补丁修复合入前的隔离漏洞：在 `CONFIG_EXT_SUB_SCHED` + `CONFIG_SCHED_CORE` 下，sub-scheduler 任务可能在未持有 `SCX_CAP_BASE` 的 SMT sibling CPU 上被 core-scheduling 的 `sched_core_find()` 选
+- [sched-20261123-021](../../2026/11/sched-20261123-021-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-020](../../2026/11/sched-20261123-020-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-003](../../2026/11/sched-20261120-003-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261118-003](../../2026/11/sched-20261118-003-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261118-002](../../2026/11/sched-20261118-002-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-i.md) `fix/medium/under_review` — Ibrahim Elshahed（Amazon）发两补丁系列修复 core scheduling 的 SM_IDLE fast path 问题：当 idle 任务经 fast path 重新入队/被选中后，`rq->core_pick` 与 forced-idle 状态可能残留过期值，导致 core-wide 选择误判。Peter Zijlstra 评审时质疑 patch 2 的 `rq->cor

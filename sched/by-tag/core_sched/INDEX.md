@@ -1,7 +1,53 @@
 # tag: core_sched
 
-共 53 篇
+共 99 篇
 
+- [sched-20261217-027](../../2026/12/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-014](../../2026/12/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-019](../../2026/12/sched-20261215-019-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.md) `fix/low/under_review` — 这是一个面向 **6.18.y stable** 的 sched_ext 回补补丁（`[PATCH 6.18.y]`）：在 core scheduling 下跳过 `put_prev_task_scx()` 的 `ENQ_LAST` 警告（6.18.y-only，提交说明称 mainline v7.2+ 已通过 `d954004205c1` 应用该改动、其余 hunk 依赖 `4c95380701
+- [sched-20261215-005](../../2026/12/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-012](../../2026/12/sched-20261214-012-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.md) `bug/low/under_review` — Kuba Piecuch 向 6.18.y stable 发出单补丁，修 core scheduling 下 `put_prev_task_scx()` 误触 `WARN_ON_ONCE` 的问题：stable 提交 `2907e9d0f05b ("sched_ext: Don't warn on core-sched forced idle in put_prev_task_scx()")`（上
+- [sched-20261214-005](../../2026/12/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261213-001](../../2026/12/sched-20261213-001-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-013](../../2026/12/sched-20261212-013-scheduler-fixes.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-001](../../2026/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-005](../../2026/12/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-003](../../2026/12/sched-20261210-003-sched-core-don-t-count-voluntary-idle-picks-as-forced-idle.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-002](../../2026/12/sched-20261210-002-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-001](../../2026/12/sched-20261210-001-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-014](../../2026/12/sched-20261209-014-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.md) `fix/high/merged_stable` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-010](../../2026/12/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-015](../../2026/12/sched-20261208-015-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-010](../../2026/12/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.md) `regression/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-016](../../2026/12/sched-20261207-016-core-scheduling-latency-with-idle-load.md) `regression/medium/stalled` — Thorsten Leemhuis（regressions 跟踪）向 Prateek、Mihail 追问「core scheduling latency with idle load」这个回归是否曾被合入或以其他方式修复，注意到一些针对 culprit 中 bug 的改动看起来并不相同；Peter Zijlstra 随后明确回答「It has not; Prateek, can you write
+- [sched-20261207-010](../../2026/12/sched-20261207-010-sched-core-skip-empty-source-rqs-in-try-steal-cookie.md) `feature/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-009](../../2026/12/sched-20261207-009-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-004](../../2026/12/sched-20261207-004-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261206-005](../../2026/12/sched-20261206-005-selftests-sched-skip-cs-prctl-test-without-core-scheduling-s.md) `fix/low/under_review` — Qiliang Yuan 发单补丁修 `tools/testing/selftests/sched/cs_prctl_test` 在无 SMT 或未启用 `CONFIG_SCHED_CORE` 的机器上误报失败的问题：`PR_SCHED_CORE` 在 SMT 未激活时返回 `ENODEV`、在未编译 core scheduling 时返回 `EINVAL`，测试原先不检查直接运行并在任何此类机器
+- [sched-20261205-012](../../2026/12/sched-20261205-012-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/rfc` — Ahmed Abdelraoof 发 4 补丁 RFC（base `74ce3843347b`），把 core scheduling 的隔离单位从硬编码的 SMT sibling 集合泛化为可配置隔离单元，并新增 x86 上的 cluster 单元（共享同一 L2 的 CPU 集合），以缓解无 SMT 但多核共享 L2 处理器上的跨核缓存侧信道。**Peter Zijlstra 回复质疑动机**：
+- [sched-20261205-006](../../2026/12/sched-20261205-006-git-pull-sched-ext-fixes-for-v7-4-rc5.md) `fix/high/merged_tip` — Tejun Heo 向 Linus 发出 sched_ext 的 v7.4-rc5 修复 pull（tag `sched_ext-for-7.4-rc5-fixes`，顶部 commit `82cd5232be43ff25236c47d7c9126b3f0777359d`），含 12 个提交、+1407/−159：Andrea Righi 的 bstr kfunc 无界格式串读取、Changwoo
+- [sched-20261204-009](../../2026/12/sched-20261204-009-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/under_review` — Ahmed Abdelraoof（补丁作者含 Anselm Busse，Amazon）发 4 补丁系列，把 core scheduling 的隔离单元从写死的 `cpu_smt_mask()` 泛化为可配置的 `sched_core_isolation_mask()`，并新增 `cluster` 单元（x86 上是共享 L2 的那组 CPU），以覆盖「两个 core 共享 L2 但无 SMT」处理
+- [sched-20261203-008](../../2026/12/sched-20261203-008-sched-core-keep-offline-cpus-out-of-core-wide-selections.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-002](../../2026/12/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-017](../../2026/12/sched-20261202-017-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.md) `fix/high/stalled` — Kuba Piecuch 向 6.18.y 与 6.12.y 两个 stable 分支分别提交同一 backport（原 patch 作者 Tejun Heo，上游 commit `3dd52416e44a70bc993adb96d2e0d71b9ea21359`）：core scheduling 下 `ops.dispatch()` 可能为 SMT sibling rq 执行、运行 CPU 与实
+- [sched-20261202-002](../../2026/12/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-014](../../2026/12/sched-20261201-014-sched-core-don-t-count-voluntary-idle-picks-as-forced-idle.md) `fix/medium/under_review` — Kuba Piecuch 的 2 补丁系列修 core scheduling 强制空闲（forced idle）记账把「自愿 pick idle」误算为「cookie mismatch 强制空闲」的问题：`pick_next_task()` 只要 sibling `pick_task()` 返回 idle 且 `rq_i->nr_running > 0` 就递增 `core_forceidle_c
+- [sched-20261201-003](../../2026/12/sched-20261201-003-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-020](../../2026/11/sched-20261130-020-selftests-sched-add-a-core-sched-forced-idle-dl-server-test.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-014](../../2026/11/sched-20261130-014-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-007](../../2026/11/sched-20261130-007-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-012](../../2026/11/sched-20261129-012-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-011](../../2026/11/sched-20261129-011-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-010](../../2026/11/sched-20261129-010-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-004](../../2026/11/sched-20261128-004-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.md) `fix/medium/merged_tip` — Kuba Piecuch 的 sched_ext for-7.4-fixes 两补丁修复合入前的隔离漏洞：在 `CONFIG_EXT_SUB_SCHED` + `CONFIG_SCHED_CORE` 下，sub-scheduler 任务可能在未持有 `SCX_CAP_BASE` 的 SMT sibling CPU 上被 core-scheduling 的 `sched_core_find()` 选
+- [sched-20261127-014](../../2026/11/sched-20261127-014-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-005](../../2026/11/sched-20261127-005-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.md) `fix/medium/under_review` — Kuba Piecuch 的 2 补丁系列（sched_ext/for-7.4-fixes）修 `CONFIG_SCHED_CORE` 下子调度器任务的权限绕过：`ext_sched_class` 未设置 `.task_is_throttled`，导致 `sched_core_find()` 与 `try_steal_cookie()` 直接从 `rq->core_tree` 选任务时绕过 `pi
+- [sched-20261127-003](../../2026/11/sched-20261127-003-sched-core-skip-empty-source-rqs-in-try-steal-cookie.md) `feature/under_review` — Kuba Piecuch 发单补丁优化 core scheduling 的 forced-idle 负载均衡：`try_steal_cookie()` 在 `src->core_tree` 为空时仍会关中断并 `double_rq_lock()`，大机器上一轮 forced-idle balance 会有大量无意义的 IRQ-off 锁竞争；补丁在关中断与加锁前用 `data_race(RB_EM
+- [sched-20261125-024](../../2026/11/sched-20261125-024-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.md) `fix/medium/rfc` — Kuba Piecuch 的 RFC（2 补丁，sched_ext/for-7.4-fixes）修 `SCX_ENQ_IMMED` 任务在「更高调度类赢得 pick」时滞留在本地 DSQ 的问题：IMMED 任务依赖 `rq->next_class` 与 `wakeup_preempt_scx()` 检测高优先级类即将运行，但多条路径（调度策略提升到 RT/DL、DL replenish、CFS/
+- [sched-20261124-016](../../2026/11/sched-20261124-016-sched-deadline-fix-forced-idle-charged-when-a-sibling-ends-i.md) `fix/high/under_review` — Fernand Sieber 发 2 补丁修复已合入 sched/urgent 的 `f4626e1c3c14`（"sched/deadline: Don't charge core-sched forced idle to the DL servers"）残留缺陷：当 SMT sibling 上带 cookie 的任务 block、由 core-wide pick 结束 forced idle 
+- [sched-20261123-021](../../2026/11/sched-20261123-021-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-020](../../2026/11/sched-20261123-020-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-019](../../2026/11/sched-20261123-019-sched-core-fix-a-toctou-bug-in-sched-non-preferred-cpu-push.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-009](../../2026/11/sched-20261120-009-sched-core-fix-a-toctou-bug-in-sched-non-preferred-cpu-push.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-003](../../2026/11/sched-20261120-003-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261118-003](../../2026/11/sched-20261118-003-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。

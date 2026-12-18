@@ -2,9 +2,40 @@
 layout: default
 tag: "eevdf"
 title: "标签: eevdf"
-article_count: 115
+article_count: 146
 ---
 
+- [sched-20261217-010](/lkm/2026/12/17/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+- [sched-20261217-017](/lkm/2026/12/17/sched-20261217-017-sched-eevdf-add-min-slice-check-when-selecting-cpu.html) `feature/none/under_review` — sched/eevdf: Add min slice check when selecting CPU
+- [sched-20261217-019](/lkm/2026/12/17/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.html) `feature/none/under_review` — sched/fair: Rework feec() to use cost instead of spare capacity
+- [sched-20261216-005](/lkm/2026/12/16/sched-20261216-005-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261215-002](/lkm/2026/12/15/sched-20261215-002-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+- [sched-20261214-001](/lkm/2026/12/14/sched-20261214-001-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261212-010](/lkm/2026/12/12/sched-20261212-010-sched-eevdf-fix-sched-idle-task-group-preemption.html) `fix/medium/under_review` — sched/eevdf: Fix sched idle task group preemption
+- [sched-20261212-011](/lkm/2026/12/12/sched-20261212-011-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261211-013](/lkm/2026/12/11/sched-20261211-013-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261209-013](/lkm/2026/12/09/sched-20261209-013-sched-eevdf-fix-vprot-across-reweighting.html) `fix/medium/under_review` — sched/eevdf: Fix vprot across reweighting
+- [sched-20261208-010](/lkm/2026/12/08/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.html) `regression/high/merged_tip` — sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide pick
+- [sched-20261208-020](/lkm/2026/12/08/sched-20261208-020-sched-eevdf-fix-vprot-across-reweighting.html) `fix/medium/stalled` — sched/eevdf: Fix vprot across reweighting
+- [sched-20261207-005](/lkm/2026/12/07/sched-20261207-005-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/merged_tip` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261207-007](/lkm/2026/12/07/sched-20261207-007-sched-fair-use-task-delayed-everywhere-in-dequeue-task.html) `discussion/none/merged_tip` — sched/fair: Use task_delayed everywhere in __dequeue_task()
+- [sched-20261205-002](/lkm/2026/12/05/sched-20261205-002-sched-fair-keep-load-avg-in-sync-after-reweighting.html) `fix/medium/under_review` — sched/fair: Keep load_avg in sync after reweighting
+- [sched-20261205-010](/lkm/2026/12/05/sched-20261205-010-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/under_review` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261204-010](/lkm/2026/12/04/sched-20261204-010-regression-sched-333238da9a19-makes-1-cpu-tcp-loopback-ping.html) `regression/high/stalled` — [REGRESSION] sched: 333238da9a19 makes 1-CPU TCP loopback ping-pong ~25% slower (lost wakeup preemption)
+- [sched-20261204-011](/lkm/2026/12/04/sched-20261204-011-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/under_review` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261202-005](/lkm/2026/12/02/sched-20261202-005-sched-docs-rewrite-sched-eevdf-rst.html) `feature/none/under_review` — sched/docs: Rewrite sched-eevdf.rst
+- [sched-20261201-011](/lkm/2026/12/01/sched-20261201-011-sched-fair-boost-rwsem-holders-with-contended-high-priority.html) `feature/none/rfc` — sched/fair: Boost rwsem holders with contended high-priority waiters
+- [sched-20261201-017](/lkm/2026/12/01/sched-20261201-017-sched-pelt-add-a-new-function-to-approximate-runtime-to-reac.html) `feature/none/under_review` — sched/pelt: Add a new function to approximate runtime to reach given util
+- [sched-20261127-004](/lkm/2026/11/27/sched-20261127-004-sched-fair-use-task-delayed-everywhere-in-dequeue-task.html) `discussion/none/under_review` — sched/fair: Use task_delayed everywhere in __dequeue_task()
+- [sched-20261126-014](/lkm/2026/11/26/sched-20261126-014-sched-fair-extend-util-est-to-improve-rampup-time.html) `feature/none/under_review` — sched/fair: Extend util_est to improve rampup time
+- [sched-20261126-022](/lkm/2026/11/26/sched-20261126-022-sched-eevdf-decay-positive-lag-of-sleeping-entities.html) `feature/medium/under_review` — sched/eevdf: Decay positive lag of sleeping entities
+- [sched-20261125-016](/lkm/2026/11/25/sched-20261125-016-improving-latency-of-short-slice-tasks.html) `feature/none/under_review` — Improving latency of short slice tasks
+- [sched-20261125-022](/lkm/2026/11/25/sched-20261125-022-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.html) `fix/medium/under_review` — sched/stats: Fix run_delay over-count for tasks parked on the runqueue while blocked
+- [sched-20261125-025](/lkm/2026/11/25/sched-20261125-025-sched-core-avoid-counting-sleep-time-as-run-delay-after-migr.html) `fix/medium/under_review` — sched/core: Avoid counting sleep time as run delay after migration
+- [sched-20261124-001](/lkm/2026/11/24/sched-20261124-001-sched-ext-sched-fair-drain-blocked-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Drain blocked fair load on scx_switched_all
+- [sched-20261124-002](/lkm/2026/11/24/sched-20261124-002-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/superseded` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry
+- [sched-20261124-020](/lkm/2026/11/24/sched-20261124-020-sched-eevdf-decay-positive-lag-of-sleeping-entities.html) `feature/medium/under_review` — sched/eevdf: Decay positive lag of sleeping entities
+- [sched-20261123-024](/lkm/2026/11/23/sched-20261123-024-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/under_review` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry
 - [sched-20261122-005](/lkm/2026/11/22/sched-20261122-005-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/under_review` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry
 - [sched-20261122-009](/lkm/2026/11/22/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.html) `fix/medium/under_review` — sched/stats: Fix run_delay over-count for tasks parked on the runqueue while blocked
 - [sched-20261118-005](/lkm/2026/11/18/sched-20261118-005-improving-latency-of-short-slice-tasks.html) `feature/none/under_review` — Improving latency of short slice tasks

@@ -1,7 +1,43 @@
 # tag: dl_server
 
-共 32 篇
+共 68 篇
 
+- [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-021](../../2026/12/sched-20261216-021-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-003](../../2026/12/sched-20261216-003-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `fix/medium/under_review` — Michal Blaszczyk 发单补丁修复 dl_server 排入/移出 runqueue 时不更新 tick dependency 的回归：commit 52d15521eb75 为修 CPU hotplug stall 让 dl_server 不再计入 `rq->nr_running`（`inc_dl_tasks()`/`dec_dl_tasks()` 对 server 跳过 `add_
+- [sched-20261216-002](../../2026/12/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-011](../../2026/12/sched-20261215-011-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-003](../../2026/12/sched-20261215-003-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-001](../../2026/12/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-017](../../2026/12/sched-20261214-017-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-014](../../2026/12/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-007](../../2026/12/sched-20261214-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-009](../../2026/12/sched-20261212-009-sched-deadline-add-dl-init-tg.md) `bug/medium/rfc` — Karl Mehltretter 回复 RFC v7 系列 patch 10/29《sched/deadline: Add dl_init_tg》，报告一个新的配额逃逸问题：**重写一个未改变的 `cpu.rt.max` 就会给该组的 dl server 一份新预算**——`tg_set_rt_bandwidth()` 每次写都调用 `dl_init_tg()`，`__update_parent_
+- [sched-20261212-004](../../2026/12/sched-20261212-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-002](../../2026/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-008](../../2026/12/sched-20261209-008-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-007](../../2026/12/sched-20261209-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `fix/medium/under_review` — Michal Blaszczyk 发单补丁修复 dl_server 排入/移出 runqueue 时不更新 tick dependency 的回归：commit 52d15521eb75 为修 CPU hotplug stall 让 dl_server 不再计入 `rq->nr_running`（`inc_dl_tasks()`/`dec_dl_tasks()` 对 server 跳过 `add_
+- [sched-20261208-018](../../2026/12/sched-20261208-018-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-006](../../2026/12/sched-20261208-006-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-013](../../2026/12/sched-20261207-013-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-013](../../2026/12/sched-20261204-013-hierarchical-constant-bandwidth-server.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-001](../../2026/12/sched-20261204-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-001](../../2026/12/sched-20261203-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-001](../../2026/12/sched-20261202-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-009](../../2026/12/sched-20261201-009-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-020](../../2026/11/sched-20261130-020-selftests-sched-add-a-core-sched-forced-idle-dl-server-test.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-017](../../2026/11/sched-20261130-017-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-007](../../2026/11/sched-20261130-007-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-012](../../2026/11/sched-20261129-012-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-010](../../2026/11/sched-20261129-010-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-001](../../2026/11/sched-20261128-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-018](../../2026/11/sched-20261127-018-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-028](../../2026/11/sched-20261126-028-sched-move-cpuhp-ap-sched-starting-to-post-stop-machine.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-016](../../2026/11/sched-20261124-016-sched-deadline-fix-forced-idle-charged-when-a-sibling-ends-i.md) `fix/high/under_review` — Fernand Sieber 发 2 补丁修复已合入 sched/urgent 的 `f4626e1c3c14`（"sched/deadline: Don't charge core-sched forced idle to the DL servers"）残留缺陷：当 SMT sibling 上带 cookie 的任务 block、由 core-wide pick 结束 forced idle 
+- [sched-20261123-021](../../2026/11/sched-20261123-021-sched-fix-dl-server-starvation-under-core-scheduling.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-009](../../2026/11/sched-20261123-009-sched-ext-fix-two-gaps-in-dl-server-protection-against-rt-st.md) `fix/high/under_review` — Hang Zhengyang 发 2 补丁修复 sched_ext 下 dl_server 保护 RT 饥饿的两个缺口：patch 1 在 full mode 关闭调度器时提前 attach fair_server（此前要等最后 `dl_server_swap_bw()` 循环，但任务早已回落到 fair；等待 RCU grace period 的 disable 会被被 RT 饿死的任务卡住直到
+- [sched-20261123-004](../../2026/11/sched-20261123-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-002](../../2026/11/sched-20261123-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-001](../../2026/11/sched-20261121-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-002](../../2026/11/sched-20261120-002-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-001](../../2026/11/sched-20261120-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。

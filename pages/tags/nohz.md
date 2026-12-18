@@ -2,9 +2,39 @@
 layout: default
 tag: "nohz"
 title: "标签: nohz"
-article_count: 75
+article_count: 105
 ---
 
+- [sched-20261217-017](/lkm/2026/12/17/sched-20261217-017-sched-eevdf-add-min-slice-check-when-selecting-cpu.html) `feature/none/under_review` — sched/eevdf: Add min slice check when selecting CPU
+- [sched-20261216-003](/lkm/2026/12/16/sched-20261216-003-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `fix/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261216-006](/lkm/2026/12/16/sched-20261216-006-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261215-011](/lkm/2026/12/15/sched-20261215-011-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `fix/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261214-007](/lkm/2026/12/14/sched-20261214-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `bug/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261214-010](/lkm/2026/12/14/sched-20261214-010-sched-cputime-account-iowait-vtime-before-iowait-tasks-are-w.html) `bug/medium/under_review` — sched/cputime: Account iowait vtime before iowait tasks are woken up
+- [sched-20261209-007](/lkm/2026/12/09/sched-20261209-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `fix/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261208-013](/lkm/2026/12/08/sched-20261208-013-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/merged_tip` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261207-011](/lkm/2026/12/07/sched-20261207-011-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/merged_tip` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261205-009](/lkm/2026/12/05/sched-20261205-009-sched-idle-don-t-handle-polling-idle-as-dynticks-idle.html) `fix/medium/merged_tip` — sched/idle: Don't handle polling idle as dynticks idle
+- [sched-20261203-013](/lkm/2026/12/03/sched-20261203-013-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261202-018](/lkm/2026/12/02/sched-20261202-018-sched-ext-enable-tick-for-finite-slices-on-nohz-full.html) `fix/medium/merged_stable` — sched_ext: Enable tick for finite slices on nohz_full
+- [sched-20261201-015](/lkm/2026/12/01/sched-20261201-015-sched-ext-enable-tick-for-finite-slices-on-nohz-full.html) `fix/medium/under_review` — sched_ext: Enable tick for finite slices on nohz_full
+- [sched-20261130-004](/lkm/2026/11/30/sched-20261130-004-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261129-004](/lkm/2026/11/29/sched-20261129-004-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261129-007](/lkm/2026/11/29/sched-20261129-007-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261128-006](/lkm/2026/11/28/sched-20261128-006-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.html) `fix/medium/merged_tip` — sched/isolation: Publish new HK_TYPE_DOMAIN cpumask under cpuset_mutex
+- [sched-20261128-007](/lkm/2026/11/28/sched-20261128-007-sched-isolation-have-housekeeping-any-cpu-use-raw-smp-proces.html) `fix/low/under_review` — sched/isolation: Have housekeeping_any_cpu() use raw_smp_processor_id()
+- [sched-20261127-008](/lkm/2026/11/27/sched-20261127-008-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.html) `fix/medium/under_review` — sched/isolation: Publish new HK_TYPE_DOMAIN cpumask under cpuset_mutex
+- [sched-20261127-016](/lkm/2026/11/27/sched-20261127-016-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261126-008](/lkm/2026/11/26/sched-20261126-008-sched-ext-start-ext-server-from-the-tick.html) `fix/medium/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261126-028](/lkm/2026/11/26/sched-20261126-028-sched-move-cpuhp-ap-sched-starting-to-post-stop-machine.html) `feature/none/under_review` — sched: Move CPUHP_AP_SCHED_STARTING to post stop_machine()
+- [sched-20261125-021](/lkm/2026/11/25/sched-20261125-021-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261125-023](/lkm/2026/11/25/sched-20261125-023-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261124-009](/lkm/2026/11/24/sched-20261124-009-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.html) `fix/medium/under_review` — tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
+- [sched-20261124-010](/lkm/2026/11/24/sched-20261124-010-sched-isolation-forbid-the-boot-cpu-from-being-domain-isolat.html) `fix/high/under_review` — sched/isolation: Forbid the boot CPU from being domain isolated
+- [sched-20261123-001](/lkm/2026/11/23/sched-20261123-001-regression-6-12-117-soft-lockup-in-sched-balance-softirq-noh.html) `bug/high/under_review` — [REGRESSION] 6.12.117: soft lockup in sched_balance_softirq / _nohz_idle_balance on KVM guest without NUMA
+- [sched-20261123-013](/lkm/2026/11/23/sched-20261123-013-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.html) `fix/medium/under_review` — tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
+- [sched-20261123-014](/lkm/2026/11/23/sched-20261123-014-sched-isolation-forbid-the-boot-cpu-from-being-isolated.html) `fix/high/under_review` — sched/isolation: Forbid the boot CPU from being domain isolated
+- [sched-20261123-022](/lkm/2026/11/23/sched-20261123-022-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_cache() IPI dyntick CPUs
 - [sched-20261121-006](/lkm/2026/11/21/sched-20261121-006-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.html) `fix/medium/under_review` — tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
 - [sched-20261121-007](/lkm/2026/11/21/sched-20261121-007-sched-isolation-forbid-the-boot-cpu-from-being-isolated.html) `fix/high/under_review` — sched/isolation: Forbid the boot CPU from being isolated
 - [sched-20261120-005](/lkm/2026/11/20/sched-20261120-005-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_cache() IPI dyntick CPUs

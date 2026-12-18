@@ -2,9 +2,20 @@
 layout: default
 tag: "idle"
 title: "标签: idle"
-article_count: 103
+article_count: 114
 ---
 
+- [sched-20261214-010](/lkm/2026/12/14/sched-20261214-010-sched-cputime-account-iowait-vtime-before-iowait-tasks-are-w.html) `bug/medium/under_review` — sched/cputime: Account iowait vtime before iowait tasks are woken up
+- [sched-20261213-003](/lkm/2026/12/13/sched-20261213-003-sched-idle-avoid-32-bit-overflow-in-cpuidle-idle-call.html) `bug/medium/under_review` — sched/idle: avoid 32-bit overflow in cpuidle_idle_call()
+- [sched-20261208-013](/lkm/2026/12/08/sched-20261208-013-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/merged_tip` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261207-011](/lkm/2026/12/07/sched-20261207-011-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/merged_tip` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261205-009](/lkm/2026/12/05/sched-20261205-009-sched-idle-don-t-handle-polling-idle-as-dynticks-idle.html) `fix/medium/merged_tip` — sched/idle: Don't handle polling idle as dynticks idle
+- [sched-20261205-011](/lkm/2026/12/05/sched-20261205-011-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.html) `fix/medium/stalled` — sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+- [sched-20261204-004](/lkm/2026/12/04/sched-20261204-004-sched-idle-document-stop-tick-parameter.html) `fix/low/under_review` — sched/idle: Document stop_tick parameter
+- [sched-20261204-007](/lkm/2026/12/04/sched-20261204-007-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.html) `fix/medium/stalled` — sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+- [sched-20261127-002](/lkm/2026/11/27/sched-20261127-002-sched-fair-don-t-pick-recent-used-cpu-if-it-has-no-sched-dom.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if it has no sched domain
+- [sched-20261125-023](/lkm/2026/11/25/sched-20261125-023-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_fair() IPI isolated CPUs
+- [sched-20261123-022](/lkm/2026/11/23/sched-20261123-022-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_cache() IPI dyntick CPUs
 - [sched-20261120-005](/lkm/2026/11/20/sched-20261120-005-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.html) `fix/low/under_review` — sched/fair: Don't let task_tick_cache() IPI dyntick CPUs
 - [sched-20261120-006](/lkm/2026/11/20/sched-20261120-006-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.html) `fix/medium/under_review` — sched_ext: idle: Don't stack a sync wakee behind a higher-class task
 - [sched-20261118-021](/lkm/2026/11/18/sched-20261118-021-softirq-treat-an-interrupted-idle-task-as-idle-in-tick.html) `fix/low/merged_tip` — softirq: Treat an interrupted idle task as idle in tick_irq_exit()

@@ -1,7 +1,52 @@
 # tag: rt
 
-共 68 篇
+共 113 篇
 
+- [sched-20261217-028](../../2026/12/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-026](../../2026/12/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-021](../../2026/12/sched-20261217-021-0aabd2a8cd-warning-at-kernel-sched-core-c-ttwu-do-wakeup.md) `bug/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-020](../../2026/12/sched-20261217-020-sched-move-dl-s-admission-control-to-sysfs.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-003](../../2026/12/sched-20261217-003-docs-sched-update-deadline-and-rt-group-with-new-default-ban.md) `fix/superseded` — Matteo Martelli 的文档补丁把 `Documentation/scheduler/sched-deadline.rst` 与 `sched-rt-group.rst` 更新到 commit `c2e390197ad1`（"sched/rt: Update default bandwidth for real-time tasks to ONE"）之后的新默认带宽语义，并补充 fair
+- [sched-20261216-021](../../2026/12/sched-20261216-021-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-014](../../2026/12/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-005](../../2026/12/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-003](../../2026/12/sched-20261215-003-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-017](../../2026/12/sched-20261214-017-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-005](../../2026/12/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-004](../../2026/12/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-002](../../2026/12/sched-20261214-002-sched-uclamp-use-wrappers-instead-of-open-coding-uclamp-flag.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261213-004](../../2026/12/sched-20261213-004-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-004](../../2026/12/sched-20261212-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-001](../../2026/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-012](../../2026/12/sched-20261211-012-sched-rt-fix-lost-rt-group-entity-on-enqueue-restore.md) `fix/high/under_review` — Karl Mehltretter 发单补丁修复 `CONFIG_RT_GROUP_SCHED` 下一个导致 `pick_next_rt_entity()` 命中 `BUG_ON` 的缺陷：当 PI-boosted 任务在 throttled 的 RT group 中被 requeue 且没有 `DEQUEUE_MOVE` 时，dequeue 会把 `rt_nr_boosted` 降为 0 并把 t
+- [sched-20261211-005](../../2026/12/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-011](../../2026/12/sched-20261210-011-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.md) `fix/medium/under_review` — Mathieu Desnoyers 发 v1 七补丁系列，修 sysrq-n（`normalize_rt_tasks()`）与 RT/DL schedstats 的两类统计错误：① sysrq-n 仍把用户任务的 `exec_start` 与 schedstats 起始时间清零，而自 `3e51f33fcc7f` 起 runqueue clock 不再清零，导致运行中任务被按「开机以来时间」计费、
+- [sched-20261210-001](../../2026/12/sched-20261210-001-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-010](../../2026/12/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-008](../../2026/12/sched-20261209-008-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-016](../../2026/12/sched-20261208-016-sched-proxy-wake-blocked-rt-and-deadline-tasks-through-the-f.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-019](../../2026/12/sched-20261207-019-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — Keisuke Nishimura 发单补丁修 SCHED_DEADLINE 在 CPU 离线 rq 上错误更新 cpupri/cpudl 的问题：CPU 下线时 `set_rq_offline()` 把其 cpupri 设为 `CPUPRI_INVALID`，但之后 DL 任务（如 fair server）仍可能在该 rq 上 enqueue/dequeue，`inc_dl_deadline()
+- [sched-20261205-005](../../2026/12/sched-20261205-005-sched-deadline-hold-a-reference-on-the-deadline-donor-of-a-b.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-013](../../2026/12/sched-20261204-013-hierarchical-constant-bandwidth-server.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-002](../../2026/12/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-013](../../2026/12/sched-20261202-013-sched-cputime-account-for-softirq-preemption-on-preempt-rt.md) `fix/medium/under_review` — Yiyang Chen 发单补丁修 PREEMPT_RT 上 CPU 时间记账错误：IRQ time accounting 用 per-CPU 时间戳并假设正在服务 softirq 的任务不会被调度出去，但 PREEMPT_RT 上 softirq 执行可被抢占，另一个任务可能在无 irqtime 更新时运行，导致时间被错误记到 `CPUTIME_SOFTIRQ` 或丢失。补丁在 `__sched
+- [sched-20261202-002](../../2026/12/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-018](../../2026/11/sched-20261130-018-sched-rt-push-a-queued-task-when-its-priority-is-boosted.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-001](../../2026/11/sched-20261130-001-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-006](../../2026/11/sched-20261129-006-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-005](../../2026/11/sched-20261129-005-sched-uclamp-fix-dequeue-accounting-across-static-key-update.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-008](../../2026/11/sched-20261128-008-sched-rt-push-a-queued-task-when-its-priority-is-boosted.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-006](../../2026/11/sched-20261127-006-sched-uclamp-move-uclamp-rq-inc-dec-from-core-c.md) `fix/medium/under_review` — Qais Yousef 的 v7 系列（3/3）尝试把 `uclamp_rq_{inc, dec}()` 从 core.c 移出并与各类的 `nr_running` 记账配对（RT/Fair 节流时也能正确更新 rq uclamp 状态、去掉 `sched_delayed` 守卫）。当日 Christian Loehle 回复称 sashiko 的两条发现与 patch 1 无关且在他看来是真实问
+- [sched-20261126-002](../../2026/11/sched-20261126-002-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-019](../../2026/11/sched-20261125-019-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-018](../../2026/11/sched-20261125-018-sched-ext-start-ext-server-on-every-enqueue.md) `fix/high/superseded` — Hang Zhengyang 的 sched_ext/for-7.4-fixes 系列 2/2 尝试在每次 enqueue 时启动 `ext_server`，以解决 sched_ext 任务在 CPU 上无 enqueue 再次触发时无人调度、被高优先级任务长期饿住的问题。Tejun Heo 当日明确表示这是已知问题、但「每次 enqueue 都启动 ext_server 不够」：任务入队所在 r
+- [sched-20261125-005](../../2026/11/sched-20261125-005-sched-proxy-reschedule-when-a-blocked-task-is-woken-under-a.md) `bug/high/rfc` — Mathieu Desnoyers 的 RFC v1 8 补丁系列之 1/8 修 proxy execution 下的唤醒/重调度缺陷：mutex owner（作为 proxy 运行 donor 的调度上下文）unlock 时唤醒 donor，但 `ttwu_runnable()` 里的 `wakeup_preempt()` 把 donor 与 `rq->donor`（即它自己）比较，不会触发重调
+- [sched-20261124-019](../../2026/11/sched-20261124-019-sched-rt-push-a-queued-task-when-its-priority-is-boosted.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-008](../../2026/11/sched-20261124-008-sched-rt-restore-the-push-ipi-fallback-for-migration-disable.md) `fix/medium/under_review` — Josh Lafleur (Zipline) 发 2 补丁修复 migrate-disabled RT 任务长期滞留在 pushable 列表、push 失败导致 RT 延迟与 IPI 风暴的问题：当前 PUSH_IPI 路径因 `dae5c0292080` 在选候选时跳过 pinned（migrate-disabled）任务，且 `690e47d1403e` 在重新获取源 rq 锁后的 push
+- [sched-20261124-007](../../2026/11/sched-20261124-007-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-009](../../2026/11/sched-20261123-009-sched-ext-fix-two-gaps-in-dl-server-protection-against-rt-st.md) `fix/high/under_review` — Hang Zhengyang 发 2 补丁修复 sched_ext 下 dl_server 保护 RT 饥饿的两个缺口：patch 1 在 full mode 关闭调度器时提前 attach fair_server（此前要等最后 `dl_server_swap_bw()` 循环，但任务早已回落到 fair；等待 RCU grace period 的 disable 会被被 RT 饿死的任务卡住直到
+- [sched-20261123-005](../../2026/11/sched-20261123-005-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-004](../../2026/11/sched-20261123-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-009](../../2026/11/sched-20261121-009-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-004](../../2026/11/sched-20261121-004-sched-rt-push-a-queued-task-when-its-priority-is-boosted.md) `fix/medium/under_review` — Chaosheng Qu 修 sched/rt 的一个迁移延迟问题：PI boost 把排队 RT 任务提到高于其它 CPU 上所有任务，但它仍不能在自己的 rq 上跑（当前任务优先级相同或更高），`prio_changed_rt()` 只 `resched_curr()`，任务要等当前任务自己让出；pull 侧 `pull_rt_task()` 只挑亲和包含本 CPU 的任务，mask 不含刚 
 - [sched-20261120-016](../../2026/11/sched-20261120-016-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。

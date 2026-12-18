@@ -2,9 +2,11 @@
 layout: default
 tag: "sched_clock"
 title: "标签: sched_clock"
-article_count: 16
+article_count: 18
 ---
 
+- [sched-20261209-006](/lkm/2026/12/09/sched-20261209-006-x86-kvmclock-preserve-the-scheduler-clock-across-hibernation.html) `fix/medium/under_review` — x86/kvmclock: Preserve the scheduler clock across hibernation
+- [sched-20261208-014](/lkm/2026/12/08/sched-20261208-014-sched-clock-potential-timestamp-inconsistency-during-sched-c.html) `bug/medium/under_review` — sched_clock: Potential timestamp inconsistency during sched_clock_poll() after resume
 - [sched-20261118-021](/lkm/2026/11/18/sched-20261118-021-softirq-treat-an-interrupted-idle-task-as-idle-in-tick.html) `fix/low/merged_tip` — softirq: Treat an interrupted idle task as idle in tick_irq_exit()
 - [sched-20261109-007](/lkm/2026/11/09/sched-20261109-007-sched-core-sched-fixes-and-balancing.html) `fix/medium/under_review` — sched: core-sched fixes and balancing
 - [sched-20261026-005](/lkm/2026/10/26/sched-20261026-005-question-sched-clock-potential-timestamp-jump-due-to-inter-c.html) `discussion/none/rfc` — [QUESTION] sched/clock: Potential timestamp jump due to inter-CPU counter skew?

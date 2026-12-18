@@ -2,9 +2,71 @@
 layout: default
 tag: "load_balance"
 title: "标签: load_balance"
-article_count: 226
+article_count: 288
 ---
 
+- [sched-20261217-025](/lkm/2026/12/17/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261216-001](/lkm/2026/12/16/sched-20261216-001-sched-fair-use-one-em-table-per-performance-domain-in-eas.html) `feature/none/under_review` — sched/fair: Use one EM table per performance domain in EAS
+- [sched-20261216-005](/lkm/2026/12/16/sched-20261216-005-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261216-016](/lkm/2026/12/16/sched-20261216-016-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
+- [sched-20261216-019](/lkm/2026/12/16/sched-20261216-019-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261216-020](/lkm/2026/12/16/sched-20261216-020-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/high/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
+- [sched-20261216-023](/lkm/2026/12/16/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261215-002](/lkm/2026/12/15/sched-20261215-002-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+- [sched-20261215-006](/lkm/2026/12/15/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261215-017](/lkm/2026/12/15/sched-20261215-017-sched-fair-keep-eas-estimates-consistent-across-em-updates.html) `fix/medium/under_review` — sched/fair: Keep EAS estimates consistent across EM updates
+- [sched-20261214-001](/lkm/2026/12/14/sched-20261214-001-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261213-001](/lkm/2026/12/13/sched-20261213-001-scheduler-fixes.html) `fix/high/merged_tip` — scheduler fixes
+- [sched-20261213-002](/lkm/2026/12/13/sched-20261213-002-sched-fair-remove-magic-hardcoded-margin-in-fits-capacity.html) `discussion/none/under_review` — sched/fair: Remove magic hardcoded margin in fits_capacity()
+- [sched-20261212-003](/lkm/2026/12/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261212-011](/lkm/2026/12/12/sched-20261212-011-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261212-013](/lkm/2026/12/12/sched-20261212-013-scheduler-fixes.html) `fix/high/under_review` — scheduler fixes
+- [sched-20261211-001](/lkm/2026/12/11/sched-20261211-001-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
+- [sched-20261211-002](/lkm/2026/12/11/sched-20261211-002-sched-topology-preserve-shared-claims-for-single-cpu-domains.html) `fix/medium/under_review` — sched/topology: Preserve shared claims for single-CPU domains
+- [sched-20261211-013](/lkm/2026/12/11/sched-20261211-013-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261210-006](/lkm/2026/12/10/sched-20261210-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261210-016](/lkm/2026/12/10/sched-20261210-016-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261209-002](/lkm/2026/12/09/sched-20261209-002-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261209-005](/lkm/2026/12/09/sched-20261209-005-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261208-001](/lkm/2026/12/08/sched-20261208-001-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/under_review` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261208-005](/lkm/2026/12/08/sched-20261208-005-sched-cahce-document-cache-aware-scheduling.html) `feature/none/under_review` — sched/cahce: Document cache aware scheduling
+- [sched-20261208-007](/lkm/2026/12/08/sched-20261208-007-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261208-017](/lkm/2026/12/08/sched-20261208-017-sched-numa-don-t-act-on-stale-numa-placement-state.html) `fix/medium/merged_tip` — sched/numa: Don't act on stale NUMA placement state
+- [sched-20261208-019](/lkm/2026/12/08/sched-20261208-019-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/merged_tip` — sched: Fix load accounting and improve imbalance calculation
+- [sched-20261207-006](/lkm/2026/12/07/sched-20261207-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261207-012](/lkm/2026/12/07/sched-20261207-012-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/merged_tip` — sched: Fix load accounting and improve imbalance calculation
+- [sched-20261207-015](/lkm/2026/12/07/sched-20261207-015-sched-numa-don-t-act-on-stale-numa-placement-state.html) `fix/medium/under_review` — sched/numa: Don't act on stale NUMA placement state
+- [sched-20261207-021](/lkm/2026/12/07/sched-20261207-021-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/under_review` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261206-004](/lkm/2026/12/06/sched-20261206-004-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/rfc` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261204-016](/lkm/2026/12/04/sched-20261204-016-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/stalled` — sched: Fix load accounting and improve imbalance calculation
+- [sched-20261203-007](/lkm/2026/12/03/sched-20261203-007-sched-fair-remove-magic-hardcoded-margin-in-fits-capacity.html) `discussion/none/under_review` — sched/fair: Remove magic hardcoded margin in fits_capacity()
+- [sched-20261203-009](/lkm/2026/12/03/sched-20261203-009-sched-cache-update-nr-running-avg-before-testing-it-in-task.html) `bug/medium/under_review` — sched/cache: Update nr_running_avg before testing it in task_cache_work()
+- [sched-20261203-011](/lkm/2026/12/03/sched-20261203-011-sched-topology-preserve-shared-claims-for-single-cpu-domains.html) `fix/medium/under_review` — sched/topology: Preserve shared claims for single-CPU domains
+- [sched-20261202-004](/lkm/2026/12/02/sched-20261202-004-documentation-scheduler-add-cache-aware-scheduling-documenta.html) `feature/none/under_review` — Documentation/scheduler: Add cache aware scheduling documentation
+- [sched-20261202-006](/lkm/2026/12/02/sched-20261202-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261201-012](/lkm/2026/12/01/sched-20261201-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261201-013](/lkm/2026/12/01/sched-20261201-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.html) `feature/none/rfc` — sched/topology: Add llc_to_node() to translate LLC ID to NUMA node
+- [sched-20261130-007](/lkm/2026/11/30/sched-20261130-007-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261130-012](/lkm/2026/11/30/sched-20261130-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261129-012](/lkm/2026/11/29/sched-20261129-012-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261129-013](/lkm/2026/11/29/sched-20261129-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.html) `feature/none/rfc` — sched/topology: Add llc_to_node() to translate LLC ID to NUMA node
+- [sched-20261127-010](/lkm/2026/11/27/sched-20261127-010-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261127-011](/lkm/2026/11/27/sched-20261127-011-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261126-006](/lkm/2026/11/26/sched-20261126-006-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.html) `regression/high/under_review` — sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261126-015](/lkm/2026/11/26/sched-20261126-015-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if target has no sched domain
+- [sched-20261126-026](/lkm/2026/11/26/sched-20261126-026-sched-cache-introduce-per-task-affinity-group-via-bpf-detect.html) `feature/none/rfc` — sched/cache: Introduce per-task affinity group via BPF detector
+- [sched-20261125-008](/lkm/2026/11/25/sched-20261125-008-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.html) `regression/high/under_review` — sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261125-014](/lkm/2026/11/25/sched-20261125-014-sched-cache-enable-llc-aggregation-above-the-first-numa-leve.html) `feature/none/under_review` — sched/cache: Enable LLC aggregation above the first NUMA level
+- [sched-20261125-016](/lkm/2026/11/25/sched-20261125-016-improving-latency-of-short-slice-tasks.html) `feature/none/under_review` — Improving latency of short slice tasks
+- [sched-20261125-026](/lkm/2026/11/25/sched-20261125-026-sched-topology-count-llcs-per-node-from-the-sched-groups.html) `fix/medium/under_review` — sched/topology: Count LLCs per node from the sched groups
+- [sched-20261124-012](/lkm/2026/11/24/sched-20261124-012-sched-numa-don-t-act-on-stale-numa-placement-state.html) `fix/medium/under_review` — sched/numa: Don't act on stale NUMA placement state
+- [sched-20261124-018](/lkm/2026/11/24/sched-20261124-018-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity()   leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261123-001](/lkm/2026/11/23/sched-20261123-001-regression-6-12-117-soft-lockup-in-sched-balance-softirq-noh.html) `bug/high/under_review` — [REGRESSION] 6.12.117: soft lockup in sched_balance_softirq / _nohz_idle_balance on KVM guest without NUMA
+- [sched-20261123-006](/lkm/2026/11/23/sched-20261123-006-revert-sched-fair-add-sis-util-support-to-select-idle-capaci.html) `regression/high/under_review` — Revert "sched/fair: Add SIS_UTIL support to select_idle_capacity()"
+- [sched-20261123-010](/lkm/2026/11/23/sched-20261123-010-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/high/under_review` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261123-011](/lkm/2026/11/23/sched-20261123-011-linus-master-sched-fair-486c3d06b9-stress-ng-switch-ops-per.html) `regression/high/under_review` — [linus:master] [sched/fair]  486c3d06b9: stress-ng.switch.ops_per_sec 33.3% regression
+- [sched-20261123-018](/lkm/2026/11/23/sched-20261123-018-sched-fair-skip-sched-domain-traversal-when-wake-affine-is-d.html) `fix/none/under_review` — sched/fair: Skip sched-domain traversal when wake affine is disabled
+- [sched-20261123-026](/lkm/2026/11/23/sched-20261123-026-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261122-008](/lkm/2026/11/22/sched-20261122-008-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261120-004](/lkm/2026/11/20/sched-20261120-004-sched-fix-load-accounting-and-improve-imbalance-calculation.html) `fix/low/under_review` — sched: Fix load accounting and improve imbalance calculation
 - [sched-20261120-022](/lkm/2026/11/20/sched-20261120-022-sched-fair-distribute-burst-woken-tasks-when-rq-depth-reache.html) `feature/none/stalled` — sched/fair: Distribute burst-woken tasks when rq depth reaches 3x average

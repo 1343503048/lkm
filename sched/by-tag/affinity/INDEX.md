@@ -1,7 +1,59 @@
 # tag: affinity
 
-共 85 篇
+共 137 篇
 
+- [sched-20261217-028](../../2026/12/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-026](../../2026/12/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-018](../../2026/12/sched-20261216-018-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-017](../../2026/12/sched-20261216-017-sched-decouple-preferred-cpu-policies-from-steal-time-accoun.md) `feature/under_review` — Yury Norov 的 [PATCH v2 4/5] 与 5/5 把 preferred CPU 机制从 steal-time/paravirt 解耦：`PREFERRED_CPU` 改为仅依赖 `SMP`（不再要求 `HAVE_CPUTIME_STEAL`），sysfs ABI 描述改为通用的 "preferred for fair task placement"；5/5 新增 thermal
+- [sched-20261216-002](../../2026/12/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-015](../../2026/12/sched-20261215-015-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-001](../../2026/12/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-014](../../2026/12/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-011](../../2026/12/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-002](../../2026/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-018](../../2026/12/sched-20261208-018-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-012](../../2026/12/sched-20261208-012-sched-isolation-add-runtime-isolation-helpers.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-006](../../2026/12/sched-20261208-006-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-002](../../2026/12/sched-20261208-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-019](../../2026/12/sched-20261207-019-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — Keisuke Nishimura 发单补丁修 SCHED_DEADLINE 在 CPU 离线 rq 上错误更新 cpupri/cpudl 的问题：CPU 下线时 `set_rq_offline()` 把其 cpupri 设为 `CPUPRI_INVALID`，但之后 DL 任务（如 fair server）仍可能在该 rq 上 enqueue/dequeue，`inc_dl_deadline()
+- [sched-20261207-018](../../2026/12/sched-20261207-018-sched-deadline-use-rd-online-for-dl-affinity-checks.md) `fix/medium/under_review` — Keisuke Nishimura 发单补丁修 SCHED_DEADLINE 的 affinity 检查：创建新 DL 任务时要求其 affinity 覆盖 root domain 的全部 CPU；当某 CPU 下线并被移入 `def_root_domain`（如 isolated cpuset partition 场景），`def_root_domain` 的 `span` 仍包含已下线的 CP
+- [sched-20261207-014](../../2026/12/sched-20261207-014-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/superseded` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-013](../../2026/12/sched-20261207-013-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-001](../../2026/12/sched-20261207-001-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-008](../../2026/12/sched-20261205-008-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-007](../../2026/12/sched-20261205-007-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-003](../../2026/12/sched-20261204-003-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.md) `fix/high/merged_tip` — Peter Zijlstra 的 5 个 `sched/core` 提交在 2026-12-04 由 tip-bot2 合入 `tip/sched/urgent`，修复 Sebastian Andrzej Siewior 解出的 syzbot 报告：IRQ 线程 `set_cpus_allowed_ptr()` 与 CPU hot-unplug 并发时，`migration_cpu_stop()`
+- [sched-20261204-002](../../2026/12/sched-20261204-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-001](../../2026/12/sched-20261204-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-013](../../2026/12/sched-20261203-013-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-010](../../2026/12/sched-20261203-010-docs-sched-ext-document-the-isolcpus-domain-isolation-restri.md) `feature/under_review` — Shaojie Sun 发一个两文件的文档补丁，记录 `sched_ext` 在启动参数使用 `isolcpus=` domain isolation（不给 flag 时的默认隔离模式）时拒绝加载 BPF 调度器的限制：自 commit `9f391f94a173 ("sched_ext: Disallow loading BPF scheduler if isolcpus= domain iso
+- [sched-20261203-003](../../2026/12/sched-20261203-003-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-001](../../2026/12/sched-20261203-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-009](../../2026/12/sched-20261202-009-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-003](../../2026/12/sched-20261202-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-001](../../2026/12/sched-20261202-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-002](../../2026/12/sched-20261201-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-006](../../2026/11/sched-20261130-006-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-005](../../2026/11/sched-20261130-005-sched-isolation-add-runtime-isolation-helpers.md) `feature/rfc` — Kris Pan（Intel）的 10 补丁 RFC 系列（本日缓存仅收到 02/10 与 09/10）把 cpuset `cpuset.cpus.partition=isolated` 分区产生的**运行时隔离 CPU** 与启动期 `isolcpus=domain` 区分开：02/10 在 `isolation.h/isolation.c` 新增 `housekeeping_runtime_i
+- [sched-20261130-004](../../2026/11/sched-20261130-004-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-007](../../2026/11/sched-20261129-007-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-003](../../2026/11/sched-20261129-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-002](../../2026/11/sched-20261129-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-002](../../2026/11/sched-20261127-002-sched-fair-don-t-pick-recent-used-cpu-if-it-has-no-sched-dom.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-026](../../2026/11/sched-20261126-026-sched-cache-introduce-per-task-affinity-group-via-bpf-detect.md) `feature/rfc` — Luo Gengkun 发 RFC 系列（7 补丁），提出把 cache-aware scheduling 的分组单位从「mm（地址空间）」扩展为独立对象——**per-task affinity group**，由 BPF 程序根据 IPC（pipe/socket/共享内存等）提交「某两个任务在通信」的 hint，从而让不共享 mm 的通信双方也能落在同一 LLC。设计要点：patches 1-
+- [sched-20261126-019](../../2026/11/sched-20261126-019-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-015](../../2026/11/sched-20261126-015-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-001](../../2026/11/sched-20261126-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-007](../../2026/11/sched-20261125-007-sched-mmcid-synchronize-mm-teardown-with-affinity-updates.md) `fix/critical/stalled` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-006](../../2026/11/sched-20261125-006-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.md) `bug/medium/under_review` — Keisuke Nishimura 修 `select_idle_sibling()` 在目标 CPU 被隔离（`isolcpus`/cgroup 隔离、无 sched domain）时仍可能把任务迁到 `recent_used_cpu` 的问题：`isolcpus=1,2`、`recent_used_cpu=1`、`target=prev=2` 时，若 CPU1 idle、CPU2 busy，`
+- [sched-20261124-021](../../2026/11/sched-20261124-021-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-llc-d.md) `fix/low/under_review` — Keisuke Nishimura 发单补丁修一个隔离 CPU 间的错误迁移：`select_idle_sibling()` 在 prev/recent_used_cpu 空闲且与 target 共享 LLC（`cpus_share_cache()`）时可直接返回它们；但对孤立（isolated）CPU，`sd_llc_id` 从未设置、保持初始值，`cpus_share_cache()` 对任意
+- [sched-20261124-009](../../2026/11/sched-20261124-009-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-018](../../2026/11/sched-20261123-018-sched-fair-skip-sched-domain-traversal-when-wake-affine-is-d.md) `fix/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-014](../../2026/11/sched-20261123-014-sched-isolation-forbid-the-boot-cpu-from-being-isolated.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-013](../../2026/11/sched-20261123-013-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-012](../../2026/11/sched-20261123-012-linus-master-virt-steal-governor-1fb28c664a-warning-at-kerne.md) `bug/medium/merged_tip` — Intel 0day（kernel test robot）在 linus:master 上报告 `WARN_ON_ONCE` 风格告警 `is_migration_disabled(p)`：`WARNING: kernel/sched/core.c:3422 at set_task_cpu+0xb7/0x180, CPU#3: migration/3/33`，触发 commit 标为 `1fb28
 - [sched-20261121-006](../../2026/11/sched-20261121-006-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.md) `fix/medium/under_review` — Waiman Long 的 3 补丁系列（PATCH-next）之一：修 `tick_nohz_full_mask` 与 `HK_TYPE_KERNEL_NOISE` 两个 cpumask 长期不一致的问题，属于其修复「boot CPU 被域隔离导致启动 BUG()」的前置一致化。当日 kernel test robot 报出构建警告：`EXPORT_SYMBOL used for init sy
 - [sched-20261121-002](../../2026/11/sched-20261121-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/medium/under_review` — Sebastian Andrzej Siewior 发 v3 修 syzbot 报的竞态：IRQ 亲和性变更与 CPU hotplug 并发时，`affine_move_task()` 里 `__migrate_task()` 因目标 CPU 下线而失败，任务停在当前 rq 但 `cpus_mask` 仍指向旧 mask，后续 `migrate_enable()` 因 `migration_pen
 - [sched-20261120-019](../../2026/11/sched-20261120-019-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。

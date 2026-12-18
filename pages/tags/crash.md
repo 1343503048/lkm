@@ -2,9 +2,32 @@
 layout: default
 tag: "crash"
 title: "标签: crash"
-article_count: 52
+article_count: 75
 ---
 
+- [sched-20261217-011](/lkm/2026/12/17/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.html) `bug/high/under_review` — [BUG] sched/numa: GPF in task_numa_group after disabling memory tiering
+- [sched-20261214-011](/lkm/2026/12/14/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261211-012](/lkm/2026/12/11/sched-20261211-012-sched-rt-fix-lost-rt-group-entity-on-enqueue-restore.html) `fix/high/under_review` — sched/rt: Fix lost RT group entity on ENQUEUE_RESTORE
+- [sched-20261208-002](/lkm/2026/12/08/sched-20261208-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261207-009](/lkm/2026/12/07/sched-20261207-009-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261204-005](/lkm/2026/12/04/sched-20261204-005-sched-ext-don-t-skip-none-tasks-in-sched-ext-dead.html) `fix/high/merged_tip` — sched_ext: Don't skip NONE tasks in sched_ext_dead()
+- [sched-20261202-003](/lkm/2026/12/02/sched-20261202-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261202-010](/lkm/2026/12/02/sched-20261202-010-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.html) `bug/high/superseded` — sched/core: Avoid atomic cpuset_lock() in __sched_setscheduler()
+- [sched-20261201-002](/lkm/2026/12/01/sched-20261201-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261130-006](/lkm/2026/11/30/sched-20261130-006-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261130-011](/lkm/2026/11/30/sched-20261130-011-sched-ext-fix-kernel-oob-memory-read-in-scx-bpf-x-bstr-kfunc.html) `fix/high/under_review` — sched_ext: Fix kernel OOB memory read in scx_bpf_x_bstr kfuncs
+- [sched-20261129-003](/lkm/2026/11/29/sched-20261129-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261129-009](/lkm/2026/11/29/sched-20261129-009-sched-ext-fix-kernel-oob-memory-read-in-scx-bpf-x-bstr-kfunc.html) `fix/medium/under_review` — sched_ext: Fix kernel OOB memory read in scx_bpf_x_bstr kfuncs
+- [sched-20261129-011](/lkm/2026/11/29/sched-20261129-011-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261128-003](/lkm/2026/11/28/sched-20261128-003-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/critical/merged_tip` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261128-009](/lkm/2026/11/28/sched-20261128-009-sched-membarrier-fix-stale-runqueue-state-after-a-lazy-mm-sw.html) `bug/critical/under_review` — sched/membarrier: Fix stale runqueue state after a lazy mm switch
+- [sched-20261127-017](/lkm/2026/11/27/sched-20261127-017-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/critical/merged_tip` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261126-001](/lkm/2026/11/26/sched-20261126-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261126-007](/lkm/2026/11/26/sched-20261126-007-sched-ext-fix-ops-state-and-ops-dequeue-locking-in-dispatch.html) `fix/high/merged_tip` — sched_ext: Fix ops_state and ops.dequeue() locking in dispatch
+- [sched-20261126-023](/lkm/2026/11/26/sched-20261126-023-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.html) `bug/high/under_review` — sched/core: Avoid atomic cpuset_lock() in __sched_setscheduler()
+- [sched-20261125-027](/lkm/2026/11/25/sched-20261125-027-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/critical/under_review` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261123-016](/lkm/2026/11/23/sched-20261123-016-sched-autogroup-fix-task-group-use-after-free-when-fork-race.html) `fix/high/under_review` — sched/autogroup: Fix task_group use-after-free when fork races autogroup_move_group()
+- [sched-20261123-020](/lkm/2026/11/23/sched-20261123-020-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
 - [sched-20261121-008](/lkm/2026/11/21/sched-20261121-008-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.html) `bug/high/under_review` — [BUG] sched: BUG() in select_fallback_rq() at boot with isolcpus=domain on the boot CPU and CONFIG_CPUSETS=n
 - [sched-20261120-003](/lkm/2026/11/20/sched-20261120-003-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/under_review` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
 - [sched-20261120-020](/lkm/2026/11/20/sched-20261120-020-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.html) `bug/high/under_review` — [BUG] sched: BUG() in select_fallback_rq() at boot with isolcpus=domain on the boot CPU and CONFIG_CPUSETS=n

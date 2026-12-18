@@ -2,9 +2,40 @@
 layout: default
 tag: "preempt"
 title: "标签: preempt"
-article_count: 90
+article_count: 121
 ---
 
+- [sched-20261217-012](/lkm/2026/12/17/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
+- [sched-20261214-004](/lkm/2026/12/14/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.html) `bug/high/under_review` — sched/rt: Do not account migrate-disabled tasks as pushable
+- [sched-20261214-011](/lkm/2026/12/14/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261208-002](/lkm/2026/12/08/sched-20261208-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261207-001](/lkm/2026/12/07/sched-20261207-001-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261207-008](/lkm/2026/12/07/sched-20261207-008-sched-preempt-check-preempt-counts-in-notrace-helpers.html) `fix/low/merged_tip` — sched/preempt: Check preempt counts in notrace helpers
+- [sched-20261207-014](/lkm/2026/12/07/sched-20261207-014-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/superseded` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261205-007](/lkm/2026/12/05/sched-20261205-007-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261205-008](/lkm/2026/12/05/sched-20261205-008-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.html) `fix/high/merged_tip` — sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
+- [sched-20261204-002](/lkm/2026/12/04/sched-20261204-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/merged_tip` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261204-003](/lkm/2026/12/04/sched-20261204-003-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.html) `fix/high/merged_tip` — sched/core: Fix race between set_cpus_allowed_ptr() and CPU hot-plug
+- [sched-20261203-003](/lkm/2026/12/03/sched-20261203-003-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261203-005](/lkm/2026/12/03/sched-20261203-005-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
+- [sched-20261202-003](/lkm/2026/12/02/sched-20261202-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261202-009](/lkm/2026/12/02/sched-20261202-009-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261202-013](/lkm/2026/12/02/sched-20261202-013-sched-cputime-account-for-softirq-preemption-on-preempt-rt.html) `fix/medium/under_review` — sched/cputime: Account for softirq preemption on PREEMPT_RT
+- [sched-20261129-002](/lkm/2026/11/29/sched-20261129-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261128-007](/lkm/2026/11/28/sched-20261128-007-sched-isolation-have-housekeeping-any-cpu-use-raw-smp-proces.html) `fix/low/under_review` — sched/isolation: Have housekeeping_any_cpu() use raw_smp_processor_id()
+- [sched-20261128-008](/lkm/2026/11/28/sched-20261128-008-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted
+- [sched-20261128-009](/lkm/2026/11/28/sched-20261128-009-sched-membarrier-fix-stale-runqueue-state-after-a-lazy-mm-sw.html) `bug/critical/under_review` — sched/membarrier: Fix stale runqueue state after a lazy mm switch
+- [sched-20261128-010](/lkm/2026/11/28/sched-20261128-010-sched-membarrier-report-only-completed-registrations.html) `bug/medium/under_review` — sched/membarrier: Report only completed registrations
+- [sched-20261127-013](/lkm/2026/11/27/sched-20261127-013-sched-preempt-check-notrace-preempt-count-updates.html) `fix/low/under_review` — sched/preempt: Check notrace preempt-count updates
+- [sched-20261126-020](/lkm/2026/11/26/sched-20261126-020-sched-preempt-check-preempt-counts-in-notrace-helpers.html) `fix/low/under_review` — sched/preempt: Check preempt counts in notrace helpers
+- [sched-20261126-021](/lkm/2026/11/26/sched-20261126-021-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
+- [sched-20261125-002](/lkm/2026/11/25/sched-20261125-002-sched-split-preempt-count-bookkeeping-from-raw-updates.html) `feature/none/rfc` — sched: Split preempt-count bookkeeping from raw updates
+- [sched-20261125-003](/lkm/2026/11/25/sched-20261125-003-sched-preempt-check-preempt-counts-in-notrace-helpers.html) `fix/low/under_review` — sched/preempt: Check preempt counts in notrace helpers
+- [sched-20261125-013](/lkm/2026/11/25/sched-20261125-013-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
+- [sched-20261124-008](/lkm/2026/11/24/sched-20261124-008-sched-rt-restore-the-push-ipi-fallback-for-migration-disable.html) `fix/medium/under_review` — sched/rt: Restore the PUSH_IPI fallback for migration disabled next_task
+- [sched-20261124-019](/lkm/2026/11/24/sched-20261124-019-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted
+- [sched-20261123-012](/lkm/2026/11/23/sched-20261123-012-linus-master-virt-steal-governor-1fb28c664a-warning-at-kerne.html) `bug/medium/merged_tip` — [linus:master] [virt/steal_governor]  1fb28c664a: WARNING:at_kernel/sched/core.c:#set_task_cpu
+- [sched-20261123-019](/lkm/2026/11/23/sched-20261123-019-sched-core-fix-a-toctou-bug-in-sched-non-preferred-cpu-push.html) `fix/medium/merged_tip` — sched/core: Fix a TOCTOU bug in sched_non_preferred_cpu_push_stop()
 - [sched-20261122-003](/lkm/2026/11/22/sched-20261122-003-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
 - [sched-20261121-002](/lkm/2026/11/21/sched-20261121-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
 - [sched-20261121-004](/lkm/2026/11/21/sched-20261121-004-sched-rt-push-a-queued-task-when-its-priority-is-boosted.html) `fix/medium/under_review` — sched/rt: push a queued task when its priority is boosted

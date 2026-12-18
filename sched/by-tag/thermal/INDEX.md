@@ -1,6 +1,10 @@
 # tag: thermal
 
-共 2 篇
+共 6 篇
 
+- [sched-20261217-023](../../2026/12/sched-20261217-023-sched-cpufreq-improve-update-hw-load-avg-comments.md) `fix/merged_tip` — Ingo Molnar 提交并被 tip-bot2 合入 `tip/sched/core` 的纯注释改进：修正 `kernel/sched/pelt.c` 中 `update_hw_load_avg()` 上方注释的拼写、语法、大小写、空格与措辞，删除注释与函数定义之间多余空行；同时把描述精确化为「util_avg is not supported and is meaningless」及「del
+- [sched-20261217-022](../../2026/12/sched-20261217-022-sched-cpufreq-fix-typos-grammar-and-a-stale-function-name-in.md) `fix/merged_tip` — Ingo Molnar 提交并被 tip-bot2 合入 `tip/sched/core` 的文档/帮助文本修正：修正 `init/Kconfig` 中 `CONFIG_SCHED_HW_PRESSURE` 帮助文本的语法，并把过时的 `arch_scale_thermal_pressure()` 函数名更新为 `arch_scale_hw_pressure()`（该函数在 `d4dbc99171
+- [sched-20261216-017](../../2026/12/sched-20261216-017-sched-decouple-preferred-cpu-policies-from-steal-time-accoun.md) `feature/under_review` — Yury Norov 的 [PATCH v2 4/5] 与 5/5 把 preferred CPU 机制从 steal-time/paravirt 解耦：`PREFERRED_CPU` 改为仅依赖 `SMP`（不再要求 `HAVE_CPUTIME_STEAL`），sysfs ABI 描述改为通用的 "preferred for fair task placement"；5/5 新增 thermal
+- [sched-20261216-001](../../2026/12/sched-20261216-001-sched-fair-use-one-em-table-per-performance-domain-in-eas.md) `feature/under_review` — Lukasz Luba 发出两补丁系列 [PATCH 1/2] `sched/fair: Use one EM table per performance domain in EAS`，目标是在 EAS 的 feec() 路径中按 performance domain（PD）使用一张 EM 表。今日讨论集中在 feec() 执行期间 EM 表被更新的正确性：Christian Loehle 建议当
 - [sched-20260926-011](../../2026/09/sched-20260926-011-thermal-cpufreq-cooling-simplify-cpufreq-set-cur-state.md) `fix/merged_tip` — Thorsten Blum 提交的 cpufreq_cooling 清理补丁——`cpufreq_set_cur_state()` 直接返回 `freq_qos_update_request()` 的错误，去掉 `ret >= 0` 分支的冗余包裹。获 Rafael Wysocki 应用为 7.4 material。
 - [sched-20260831-013](../../2026/08/sched-20260831-013-cpufreq-amd-pstate-add-epp-tunings-for-zen6-client-platforms.md) `feature/under_review` — Mario Limonciello（AMD）8/31 13:46 发 2 补丁：1/2 给 amd-pstate 建立 **per-SoC / per-core-type 的 EPP 表**（`x86_cpu_id` 匹配，缺 SoC 则回落 legacy 常量），2/2 用它给 Zen6 客户端写入第一组调优值。核心手法是把 `power` 档从"所有核一个 0xFF"改成"大核 64、小核/低

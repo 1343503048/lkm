@@ -2,9 +2,23 @@
 layout: default
 tag: "cpufreq"
 title: "标签: cpufreq"
-article_count: 120
+article_count: 134
 ---
 
+- [sched-20261217-018](/lkm/2026/12/17/sched-20261217-018-sched-fair-use-one-em-table-per-performance-domain-in-eas.html) `feature/none/under_review` — sched/fair: Use one EM table per performance domain in EAS
+- [sched-20261217-019](/lkm/2026/12/17/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.html) `feature/none/under_review` — sched/fair: Rework feec() to use cost instead of spare capacity
+- [sched-20261217-022](/lkm/2026/12/17/sched-20261217-022-sched-cpufreq-fix-typos-grammar-and-a-stale-function-name-in.html) `fix/none/merged_tip` — sched/cpufreq: Fix typos, grammar and a stale function name in the CONFIG_SCHED_HW_PRESSURE help text
+- [sched-20261217-023](/lkm/2026/12/17/sched-20261217-023-sched-cpufreq-improve-update-hw-load-avg-comments.html) `fix/none/merged_tip` — sched/cpufreq: Improve update_hw_load_avg() comments
+- [sched-20261216-017](/lkm/2026/12/16/sched-20261216-017-sched-decouple-preferred-cpu-policies-from-steal-time-accoun.html) `feature/none/under_review` — sched: decouple preferred CPU policies from steal-time accounting
+- [sched-20261215-010](/lkm/2026/12/15/sched-20261215-010-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.html) `fix/medium/under_review` — sched/cpufreq: fix schedutil's boost frequency handling
+- [sched-20261211-007](/lkm/2026/12/11/sched-20261211-007-cpufreq-schedutil-allow-use-on-up-kernels.html) `feature/none/under_review` — cpufreq: schedutil: Allow use on UP kernels
+- [sched-20261210-008](/lkm/2026/12/10/sched-20261210-008-sched-make-schedutil-available-on-up-kernels.html) `feature/none/under_review` — sched: Make schedutil available on UP kernels
+- [sched-20261207-003](/lkm/2026/12/07/sched-20261207-003-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.html) `fix/medium/under_review` — sched/cpufreq: fix schedutil's boost frequency handling
+- [sched-20261203-006](/lkm/2026/12/03/sched-20261203-006-cpufreq-schedutil-allow-use-on-up-kernels.html) `feature/none/under_review` — cpufreq: schedutil: Allow use on UP kernels
+- [sched-20261202-011](/lkm/2026/12/02/sched-20261202-011-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.html) `fix/medium/under_review` — sched/cpufreq: fix schedutil's boost frequency handling
+- [sched-20261202-012](/lkm/2026/12/02/sched-20261202-012-sched-fair-fix-removal-of-load-and-runnable-sums-on-32-bit.html) `bug/medium/under_review` — sched/fair: Fix removal of load and runnable sums on 32-bit
+- [sched-20261130-003](/lkm/2026/11/30/sched-20261130-003-cpufreq-schedutil-allow-use-on-up-kernels.html) `feature/none/under_review` — cpufreq: schedutil: Allow use on UP kernels
+- [sched-20261126-014](/lkm/2026/11/26/sched-20261126-014-sched-fair-extend-util-est-to-improve-rampup-time.html) `feature/none/under_review` — sched/fair: Extend util_est to improve rampup time
 - [sched-20261115-003](/lkm/2026/11/15/sched-20261115-003-sched-pelt-skip-redundant-decay-and-divisions-when-sched-avg.html) `feature/none/under_review` — sched/pelt: Skip redundant decay and divisions when sched_avg is zero
 - [sched-20261108-007](/lkm/2026/11/08/sched-20261108-007-cpufreq-schedutil-skip-busy-cpu-hold-when-nohz-is-inactive.html) `fix/medium/under_review` — cpufreq: schedutil: Skip busy-CPU hold when NOHZ is inactive
 - [sched-20261105-017](/lkm/2026/11/05/sched-20261105-017-cpufreq-fix-global-boost-state-updates.html) `fix/low/under_review` — cpufreq: Fix global boost state updates

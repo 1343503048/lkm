@@ -1,7 +1,8 @@
 # tag: riscv
 
-共 8 篇
+共 9 篇
 
+- [sched-20261126-009](../../2026/11/sched-20261126-009-git-pull-sched-ext-fixes-for-v7-4-rc4.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
 - [sched-20261112-008](../../2026/11/sched-20261112-008-sched-move-stack-canary-to-the-start-of-the-randomizable-reg.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261109-014](../../2026/11/sched-20261109-014-sched-move-stack-canary-to-the-start-of-the-randomizable-reg.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261107-010](../../2026/11/sched-20261107-010-sched-move-stack-canary-to-the-start-of-the-randomizable-reg.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。

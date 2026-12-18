@@ -2,9 +2,33 @@
 layout: default
 tag: "hyperthreading"
 title: "标签: hyperthreading"
-article_count: 40
+article_count: 64
 ---
 
+- [sched-20261217-024](/lkm/2026/12/17/sched-20261217-024-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261217-027](/lkm/2026/12/17/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.html) `fix/medium/under_review` — sched/fair: Stop core-scheduled siblings trading rescheduling IPIs
+- [sched-20261215-004](/lkm/2026/12/15/sched-20261215-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261214-012](/lkm/2026/12/14/sched-20261214-012-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html) `bug/low/under_review` — sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+- [sched-20261214-016](/lkm/2026/12/14/sched-20261214-016-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261211-003](/lkm/2026/12/11/sched-20261211-003-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261210-005](/lkm/2026/12/10/sched-20261210-005-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261209-001](/lkm/2026/12/09/sched-20261209-001-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261209-014](/lkm/2026/12/09/sched-20261209-014-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/merged_stable` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261208-004](/lkm/2026/12/08/sched-20261208-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261208-015](/lkm/2026/12/08/sched-20261208-015-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/under_review` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261207-004](/lkm/2026/12/07/sched-20261207-004-sched-core-core-scheduling-beyond-smt-siblings.html) `feature/low/under_review` — sched/core: Core scheduling beyond SMT siblings
+- [sched-20261207-009](/lkm/2026/12/07/sched-20261207-009-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261207-020](/lkm/2026/12/07/sched-20261207-020-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261206-005](/lkm/2026/12/06/sched-20261206-005-selftests-sched-skip-cs-prctl-test-without-core-scheduling-s.html) `fix/low/under_review` — selftests/sched: skip cs_prctl_test without core scheduling support
+- [sched-20261202-017](/lkm/2026/12/02/sched-20261202-017-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/stalled` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261130-007](/lkm/2026/11/30/sched-20261130-007-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261130-020](/lkm/2026/11/30/sched-20261130-020-selftests-sched-add-a-core-sched-forced-idle-dl-server-test.html) `fix/medium/merged_tip` — selftests/sched: Add a core-sched forced-idle DL server test
+- [sched-20261129-010](/lkm/2026/11/29/sched-20261129-010-sched-fix-dl-server-starvation-under-core-scheduling.html) `fix/high/merged_tip` — sched: Fix DL server starvation under core scheduling
+- [sched-20261129-011](/lkm/2026/11/29/sched-20261129-011-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261129-012](/lkm/2026/11/29/sched-20261129-012-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261128-004](/lkm/2026/11/28/sched-20261128-004-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.html) `fix/medium/merged_tip` — sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
+- [sched-20261123-020](/lkm/2026/11/23/sched-20261123-020-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/merged_tip` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
+- [sched-20261123-021](/lkm/2026/11/23/sched-20261123-021-sched-fix-dl-server-starvation-under-core-scheduling.html) `fix/high/merged_tip` — sched: Fix DL server starvation under core scheduling
 - [sched-20261120-003](/lkm/2026/11/20/sched-20261120-003-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.html) `bug/high/under_review` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
 - [sched-20261118-002](/lkm/2026/11/18/sched-20261118-002-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-i.html) `fix/medium/under_review` — sched/core: Fix stale core_pick and forced idle after SM_IDLE fast path
 - [sched-20261118-003](/lkm/2026/11/18/sched-20261118-003-sched-fix-dl-server-starvation-under-core-scheduling.html) `fix/high/under_review` — sched: Fix DL server starvation under core scheduling

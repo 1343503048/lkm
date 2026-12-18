@@ -1,7 +1,69 @@
 # tag: load_balance
 
-共 226 篇
+共 288 篇
 
+- [sched-20261217-025](../../2026/12/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-023](../../2026/12/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-020](../../2026/12/sched-20261216-020-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.md) `fix/high/under_review` — Usama Arif 发单补丁修复 `61ea17a63719` 引入的回归：`select_idle_capacity()` 在 SIS_UTIL 将 `nr_idle_scan` 置 0 后直接返回，导致 72-CPU NVIDIA Grace（!SMT、非对称容量）上的生产负载只有 7% wakeup 落到 idle CPU（6.16 为 69%）、p50 延迟接近翻倍。方案是在 !SMT 
+- [sched-20261216-019](../../2026/12/sched-20261216-019-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-016](../../2026/12/sched-20261216-016-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-005](../../2026/12/sched-20261216-005-sched-fair-add-push-task-mechanism-for-fair.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-001](../../2026/12/sched-20261216-001-sched-fair-use-one-em-table-per-performance-domain-in-eas.md) `feature/under_review` — Lukasz Luba 发出两补丁系列 [PATCH 1/2] `sched/fair: Use one EM table per performance domain in EAS`，目标是在 EAS 的 feec() 路径中按 performance domain（PD）使用一张 EM 表。今日讨论集中在 feec() 执行期间 EM 表被更新的正确性：Christian Loehle 建议当
+- [sched-20261215-017](../../2026/12/sched-20261215-017-sched-fair-keep-eas-estimates-consistent-across-em-updates.md) `fix/medium/under_review` — Lukasz Luba 发 2 补丁系列修 EAS 在 Energy Model（EM）运行时更新期间能量估算不一致的 bug：`find_energy_efficient_cpu()` 对同一个 PD 分别计算「不含任务」的 baseline 与各候选放置的能量的过程中，每次 `em_cpu_energy()` 都独立查找 EM 表；并发 EM 更新可在两次估算之间替换表，若新表某性能态 cos
+- [sched-20261215-006](../../2026/12/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-002](../../2026/12/sched-20261215-002-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-001](../../2026/12/sched-20261214-001-sched-fair-always-clear-se-exec-start-when-migrated.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261213-002](../../2026/12/sched-20261213-002-sched-fair-remove-magic-hardcoded-margin-in-fits-capacity.md) `discussion/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261213-001](../../2026/12/sched-20261213-001-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-013](../../2026/12/sched-20261212-013-scheduler-fixes.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-011](../../2026/12/sched-20261212-011-sched-fair-always-clear-se-exec-start-when-migrated.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-003](../../2026/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-013](../../2026/12/sched-20261211-013-sched-fair-add-push-task-mechanism-for-fair.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-002](../../2026/12/sched-20261211-002-sched-topology-preserve-shared-claims-for-single-cpu-domains.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-001](../../2026/12/sched-20261211-001-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-016](../../2026/12/sched-20261210-016-sched-cache-update-nr-running-avg-before-testing-it-in-task.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-006](../../2026/12/sched-20261210-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-005](../../2026/12/sched-20261209-005-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-002](../../2026/12/sched-20261209-002-sched-cache-update-nr-running-avg-before-testing-it-in-task.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-019](../../2026/12/sched-20261208-019-sched-fix-load-accounting-and-improve-imbalance-calculation.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-017](../../2026/12/sched-20261208-017-sched-numa-don-t-act-on-stale-numa-placement-state.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-007](../../2026/12/sched-20261208-007-sched-cache-update-nr-running-avg-before-testing-it-in-task.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-005](../../2026/12/sched-20261208-005-sched-cahce-document-cache-aware-scheduling.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-001](../../2026/12/sched-20261208-001-sched-numa-placement-signal-for-memory-that-numa-balancing-c.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-021](../../2026/12/sched-20261207-021-sched-numa-placement-signal-for-memory-that-numa-balancing-c.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-015](../../2026/12/sched-20261207-015-sched-numa-don-t-act-on-stale-numa-placement-state.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-012](../../2026/12/sched-20261207-012-sched-fix-load-accounting-and-improve-imbalance-calculation.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-006](../../2026/12/sched-20261207-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261206-004](../../2026/12/sched-20261206-004-sched-numa-placement-signal-for-memory-that-numa-balancing-c.md) `feature/rfc` — Qiliang Yuan 的 8 补丁 RFC 系列为 NUMA balancing 增加「内存无法迁移」的放置信号：对 DMA pinned folio、hugetlb 与 DAX 内存，`task_numa_work()` 不再靠 hinting fault，而是直接采样其 accessed bits（patches 1–4，含 secondary MMU 测试），并在任务级统计「大多数 fa
+- [sched-20261204-016](../../2026/12/sched-20261204-016-sched-fix-load-accounting-and-improve-imbalance-calculation.md) `fix/low/stalled` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-011](../../2026/12/sched-20261203-011-sched-topology-preserve-shared-claims-for-single-cpu-domains.md) `fix/medium/under_review` — Keisuke Nishimura 发两补丁系列修复 `init_sched_domain_shared()` 的 `sched_domain_shared` 分配/复用逻辑（两者都标 `Fixes: 9e005ed21152 ("sched/topology: Allow multiple domains to claim sched_domain_shared")`）：① 单 CPU 域因后续
+- [sched-20261203-009](../../2026/12/sched-20261203-009-sched-cache-update-nr-running-avg-before-testing-it-in-task.md) `bug/medium/under_review` — Hang Zhengyang 提交单补丁修复 cache-aware scheduling（`CONFIG_SCHED_CACHE`）的一个逻辑 bug：`task_cache_work()` 在开头用 `invalid_llc_nr()` 提前返回，而 `invalid_llc_nr()` 会测试 `grp->nr_running_avg`，但该平均值只在函数末尾扫描后才更新——于是线程突发把平
+- [sched-20261203-007](../../2026/12/sched-20261203-007-sched-fair-remove-magic-hardcoded-margin-in-fits-capacity.md) `discussion/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-006](../../2026/12/sched-20261202-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-004](../../2026/12/sched-20261202-004-documentation-scheduler-add-cache-aware-scheduling-documenta.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-013](../../2026/12/sched-20261201-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-012](../../2026/12/sched-20261201-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-012](../../2026/11/sched-20261130-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-007](../../2026/11/sched-20261130-007-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-013](../../2026/11/sched-20261129-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-012](../../2026/11/sched-20261129-012-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-011](../../2026/11/sched-20261127-011-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — Chen Yu 发 `[RFC PATCH]` 修小 LLC 系统上 SIS_UTIL 截断扫描导致的回归：系统每 LLC 少于 32 CPU 时按 32-CPU LLC 计算 `nr_idle_scan`（等同放大扫描数），使小 LLC 的扫描深度在中等利用率下不再被过早砍到 0。作者给出 LLC=8/12/16 的扫描数对照、Orange Pi 6 与 Radxa O6 回归被修复、AMD M
+- [sched-20261127-010](../../2026/11/sched-20261127-010-regression-sched-fair-sis-util-limit-in-select-idle-capacity.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-026](../../2026/11/sched-20261126-026-sched-cache-introduce-per-task-affinity-group-via-bpf-detect.md) `feature/rfc` — Luo Gengkun 发 RFC 系列（7 补丁），提出把 cache-aware scheduling 的分组单位从「mm（地址空间）」扩展为独立对象——**per-task affinity group**，由 BPF 程序根据 IPC（pipe/socket/共享内存等）提交「某两个任务在通信」的 hint，从而让不共享 mm 的通信双方也能落在同一 LLC。设计要点：patches 1-
+- [sched-20261126-015](../../2026/11/sched-20261126-015-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-006](../../2026/11/sched-20261126-006-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-026](../../2026/11/sched-20261125-026-sched-topology-count-llcs-per-node-from-the-sched-groups.md) `fix/medium/under_review` — Qiliang Yuan 修 `adjust_numa_imbalance()` 计算 `imb_numa_nr` 时的一个假设缺陷：原代码用父域 span 权重除以 LLC span 权重估算 node 内 LLC 数，假定同 node 内所有 LLC 大小一致。在 Hygon C86-4G 7493 这类存在 fused-off core slot 的拓扑上（每 node 四个 CCX 为 4
+- [sched-20261125-016](../../2026/11/sched-20261125-016-improving-latency-of-short-slice-tasks.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-014](../../2026/11/sched-20261125-014-sched-cache-enable-llc-aggregation-above-the-first-numa-leve.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-008](../../2026/11/sched-20261125-008-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-018](../../2026/11/sched-20261124-018-regression-sched-fair-sis-util-limit-in-select-idle-capacity.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-012](../../2026/11/sched-20261124-012-sched-numa-don-t-act-on-stale-numa-placement-state.md) `fix/medium/under_review` — Andrea Righi 发 3 补丁系列，先清理 fair 类对「陈旧 NUMA placement 状态」的错误使用，作为后续 sched_ext NUMA balancing 支持的前置：`p->numa_preferred_nid`、NUMA fault 统计与由其派生的 cache-aware footprint 在运行时关闭 NUMA balancing 后从不重置，而 `find_i
+- [sched-20261123-026](../../2026/11/sched-20261123-026-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-018](../../2026/11/sched-20261123-018-sched-fair-skip-sched-domain-traversal-when-wake-affine-is-d.md) `fix/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-011](../../2026/11/sched-20261123-011-linus-master-sched-fair-486c3d06b9-stress-ng-switch-ops-per.md) `regression/high/under_review` — Intel 0day（kernel test robot）报告：linus:master 上 commit `486c3d06b902`（"sched/fair: Avoid transient double accounting for delayed tasks"）在 Sapphire Rapids（224 线程、2 socket）上造成 **stress-ng.switch.ops_per_
+- [sched-20261123-010](../../2026/11/sched-20261123-010-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-006](../../2026/11/sched-20261123-006-revert-sched-fair-add-sis-util-support-to-select-idle-capaci.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-001](../../2026/11/sched-20261123-001-regression-6-12-117-soft-lockup-in-sched-balance-softirq-noh.md) `bug/high/under_review` — Topaz Tatiana 报告 Debian 6.12.117 内核在无 NUMA、200 vCPU 的 KVM guest 上出现大面积调度器 soft lockup（CPU 99% idle、内存充足、load 很低却触发 watchdog 60-97 秒延迟，栈在 `sched_balance_softirq` / `sched_balance_update_blocked_average
 - [sched-20261122-008](../../2026/11/sched-20261122-008-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — Ingo Molnar 向 Linus 发 sched/urgent 修复 pull request（tip 树 `sched-urgent-2026-11-22`，顶部 commit 342fe98c34311969950fa58a840fd0b95a16c9dd），含四枚此前各自补丁系列已过 review 的正确性修复：cfs_rq::idle 处理重构（Peter Zijlstra）、del
 - [sched-20261120-022](../../2026/11/sched-20261120-022-sched-fair-distribute-burst-woken-tasks-when-rq-depth-reache.md) `feature/stalled` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-004](../../2026/11/sched-20261120-004-sched-fix-load-accounting-and-improve-imbalance-calculation.md) `fix/low/under_review` — Srikar Dronamraju（IBM）发 3 补丁系列：patch 1 把 delayed-dequeued 任务从 `sum_nr_running` 剔除（修正调度组负载统计高估），patch 2 对「组内 core 数不同」的域改用可运行任务分布计算 imbalance，patch 3 清理 `cache_nice_tries` 初始化。Peter Zijlstra 对 patch 1 

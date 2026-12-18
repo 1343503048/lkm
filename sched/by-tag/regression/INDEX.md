@@ -1,7 +1,42 @@
 # tag: regression
 
-共 68 篇
+共 103 篇
 
+- [sched-20261217-027](../../2026/12/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-025](../../2026/12/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-016](../../2026/12/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-009](../../2026/12/sched-20261217-009-sched-ext-keep-the-pm-bypass-balanced-across-root-replacemen.md) `fix/medium/under_review` — Andrea Righi 修 sched_ext 在电源管理（PM）周期中 root 被替换时 PM bypass 计数失衡的问题：`scx_pm_handler()` 在 `PM_*_PREPARE` 和 `PM_POST_*` 各自查找 `scx_root`，但自 `5c8d98a1b4de` 之后 `bypass_depth` 是 per-`scx_sched` 的，而 PREPARE/PO
+- [sched-20261217-002](../../2026/12/sched-20261217-002-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.md) `fix/medium/under_review` — Usama Arif 的补丁在 !SMT 的非对称容量（asym capacity）系统上利用 idle hint 绕过 `SIS_UTIL` 扫描截断，恢复高负载下大量被拒绝的 idle CPU 扫描（来自 `61ea17a63719` 引入的 wakeup 路径回归）。今日 Andrea Righi 与 Arnav Aghav 分别给出 Vera/Grace 的详细对比与生产数据：补丁显著提高
+- [sched-20261216-023](../../2026/12/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-020](../../2026/12/sched-20261216-020-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.md) `fix/high/under_review` — Usama Arif 发单补丁修复 `61ea17a63719` 引入的回归：`select_idle_capacity()` 在 SIS_UTIL 将 `nr_idle_scan` 置 0 后直接返回，导致 72-CPU NVIDIA Grace（!SMT、非对称容量）上的生产负载只有 7% wakeup 落到 idle CPU（6.16 为 69%）、p50 延迟接近翻倍。方案是在 !SMT 
+- [sched-20261216-019](../../2026/12/sched-20261216-019-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-006](../../2026/12/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-004](../../2026/12/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261213-001](../../2026/12/sched-20261213-001-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-013](../../2026/12/sched-20261212-013-scheduler-fixes.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-003](../../2026/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-006](../../2026/12/sched-20261210-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-005](../../2026/12/sched-20261209-005-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-014](../../2026/12/sched-20261208-014-sched-clock-potential-timestamp-inconsistency-during-sched-c.md) `bug/medium/under_review` — Jeongho Choi（Samsung）报告一个生产 ARM64 平台（Android Common Kernel 6.18）上的 `sched_clock()` 时间戳不一致 bug：两次意外的 IPC 超时（配置 10 ms，但超时日志时间戳只过了约 33–35 us）都伴随另一 CPU 上执行 `sched_clock_poll()`；驱动用 `sched_clock()` 做超时判断并在
+- [sched-20261208-010](../../2026/12/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.md) `regression/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-016](../../2026/12/sched-20261207-016-core-scheduling-latency-with-idle-load.md) `regression/medium/stalled` — Thorsten Leemhuis（regressions 跟踪）向 Prateek、Mihail 追问「core scheduling latency with idle load」这个回归是否曾被合入或以其他方式修复，注意到一些针对 culprit 中 bug 的改动看起来并不相同；Peter Zijlstra 随后明确回答「It has not; Prateek, can you write
+- [sched-20261207-006](../../2026/12/sched-20261207-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-010](../../2026/12/sched-20261204-010-regression-sched-333238da9a19-makes-1-cpu-tcp-loopback-ping.md) `regression/high/stalled` — Jiri Vozar（Red Hat 内核性能 QE）报告 commit 333238da9a19（"sched: Update time before requeueing delayed entities"）使共享同一 CPU 的两个任务间 TCP loopback ping-pong 慢约 20-25%（Fedora ELN 7.2-rc6→7.3-rc5，以及 RHEL 6.12 的同一 
+- [sched-20261202-012](../../2026/12/sched-20261202-012-sched-fair-fix-removal-of-load-and-runnable-sums-on-32-bit.md) `bug/medium/under_review` — Tim Douglas 发单补丁修 32 位平台 PELT `load_sum`/`runnable_sum` 扣减错误：commit `089d84203ad4` 把 `update_cfs_rq_load_avg()` 的历史负载累积改为用 `cfs_rq->removed` 扣减后，变量 `r` 为 `unsigned long`，在 32 位上 `-r*divider` 是 32 位无符号
+- [sched-20261202-006](../../2026/12/sched-20261202-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-012](../../2026/12/sched-20261201-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-012](../../2026/11/sched-20261130-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-003](../../2026/11/sched-20261128-003-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-011](../../2026/11/sched-20261127-011-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — Chen Yu 发 `[RFC PATCH]` 修小 LLC 系统上 SIS_UTIL 截断扫描导致的回归：系统每 LLC 少于 32 CPU 时按 32-CPU LLC 计算 `nr_idle_scan`（等同放大扫描数），使小 LLC 的扫描深度在中等利用率下不再被过早砍到 0。作者给出 LLC=8/12/16 的扫描数对照、Orange Pi 6 与 Radxa O6 回归被修复、AMD M
+- [sched-20261127-010](../../2026/11/sched-20261127-010-regression-sched-fair-sis-util-limit-in-select-idle-capacity.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-006](../../2026/11/sched-20261126-006-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-008](../../2026/11/sched-20261125-008-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-018](../../2026/11/sched-20261124-018-regression-sched-fair-sis-util-limit-in-select-idle-capacity.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-016](../../2026/11/sched-20261124-016-sched-deadline-fix-forced-idle-charged-when-a-sibling-ends-i.md) `fix/high/under_review` — Fernand Sieber 发 2 补丁修复已合入 sched/urgent 的 `f4626e1c3c14`（"sched/deadline: Don't charge core-sched forced idle to the DL servers"）残留缺陷：当 SMT sibling 上带 cookie 的任务 block、由 core-wide pick 结束 forced idle 
+- [sched-20261123-011](../../2026/11/sched-20261123-011-linus-master-sched-fair-486c3d06b9-stress-ng-switch-ops-per.md) `regression/high/under_review` — Intel 0day（kernel test robot）报告：linus:master 上 commit `486c3d06b902`（"sched/fair: Avoid transient double accounting for delayed tasks"）在 Sapphire Rapids（224 线程、2 socket）上造成 **stress-ng.switch.ops_per_
+- [sched-20261123-010](../../2026/11/sched-20261123-010-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-006](../../2026/11/sched-20261123-006-revert-sched-fair-add-sis-util-support-to-select-idle-capaci.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-001](../../2026/11/sched-20261123-001-regression-6-12-117-soft-lockup-in-sched-balance-softirq-noh.md) `bug/high/under_review` — Topaz Tatiana 报告 Debian 6.12.117 内核在无 NUMA、200 vCPU 的 KVM guest 上出现大面积调度器 soft lockup（CPU 99% idle、内存充足、load 很低却触发 watchdog 60-97 秒延迟，栈在 `sched_balance_softirq` / `sched_balance_update_blocked_average
 - [sched-20261120-021](../../2026/11/sched-20261120-021-sched-fair-avoid-transient-double-accounting-for-delayed-tas.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261119-013](../../2026/11/sched-20261119-013-tip-sched-core-sched-fair-9e3fa63360-stress-ng-spawn-ops-per.md) `regression/high/under_review` — Intel 0day（kernel test robot）报告：已进入 tip/sched/core 的 `9e3fa63360`（"sched/fair: Rework/fix task_h_load()"）在 Sapphire Rapids（224 线程、2 socket）上造成 **stress-ng `spawn` 用例 12.8% 的性能回退**（ops_per_sec 17811→15
 - [sched-20261119-012](../../2026/11/sched-20261119-012-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。

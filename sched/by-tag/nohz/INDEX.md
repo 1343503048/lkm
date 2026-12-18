@@ -1,7 +1,37 @@
 # tag: nohz
 
-共 75 篇
+共 105 篇
 
+- [sched-20261217-017](../../2026/12/sched-20261217-017-sched-eevdf-add-min-slice-check-when-selecting-cpu.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-006](../../2026/12/sched-20261216-006-sched-ext-start-ext-server-from-the-tick.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-003](../../2026/12/sched-20261216-003-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `fix/medium/under_review` — Michal Blaszczyk 发单补丁修复 dl_server 排入/移出 runqueue 时不更新 tick dependency 的回归：commit 52d15521eb75 为修 CPU hotplug stall 让 dl_server 不再计入 `rq->nr_running`（`inc_dl_tasks()`/`dec_dl_tasks()` 对 server 跳过 `add_
+- [sched-20261215-011](../../2026/12/sched-20261215-011-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-010](../../2026/12/sched-20261214-010-sched-cputime-account-iowait-vtime-before-iowait-tasks-are-w.md) `bug/medium/under_review` — Keisuke Nishimura 发出单补丁修 vtime 记账下 iowait 时间几乎全丢的 bug：iowait/idle cputime 在 idle 状态结束时才记账，但此时被唤醒的 iowait 任务已先递减 `rq->nr_iowait`，导致判定为 idle 而非 iowait。修复在 IRQ 入口（`irq_enter_rcu()` 检测到 idle 任务被中断时）与 `do_
+- [sched-20261214-007](../../2026/12/sched-20261214-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-007](../../2026/12/sched-20261209-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `fix/medium/under_review` — Michal Blaszczyk 发单补丁修复 dl_server 排入/移出 runqueue 时不更新 tick dependency 的回归：commit 52d15521eb75 为修 CPU hotplug stall 让 dl_server 不再计入 `rq->nr_running`（`inc_dl_tasks()`/`dec_dl_tasks()` 对 server 跳过 `add_
+- [sched-20261208-013](../../2026/12/sched-20261208-013-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-011](../../2026/12/sched-20261207-011-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-009](../../2026/12/sched-20261205-009-sched-idle-don-t-handle-polling-idle-as-dynticks-idle.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-013](../../2026/12/sched-20261203-013-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-018](../../2026/12/sched-20261202-018-sched-ext-enable-tick-for-finite-slices-on-nohz-full.md) `fix/medium/merged_stable` — 本日缓存的全部内容是 stable 维护者 Sasha Levin 对 6.18.y 与 6.12.y 两个 stable 候选补丁 `[PATCH 6.18.y] sched_ext: Enable tick for finite slices on nohz_full` 与 `[PATCH 6.12.y] ...` 的排队回复：**「Queued for 6.18, thanks.」/「Que
+- [sched-20261201-015](../../2026/12/sched-20261201-015-sched-ext-enable-tick-for-finite-slices-on-nohz-full.md) `fix/medium/under_review` — Kuba Piecuch 将 Andrea Righi 的上游修复（`4ec10f38ff901dc10503d57cbdcf941248419ac1`）回移植到 **6.18.y stable**：修复 nohz_full CPU 上 sched_ext 有限 slice 任务可能不启用调度 tick、导致 slice 无法到期的问题。根因是 `set_next_task_scx()` 在 `_
+- [sched-20261130-004](../../2026/11/sched-20261130-004-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-007](../../2026/11/sched-20261129-007-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-004](../../2026/11/sched-20261129-004-sched-ext-start-ext-server-from-the-tick.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-007](../../2026/11/sched-20261128-007-sched-isolation-have-housekeeping-any-cpu-use-raw-smp-proces.md) `fix/low/under_review` — Steven Rostedt 修复 `housekeeping_any_cpu()` 在未启用 isolation 且从可抢占上下文调用时触发 `WARN_ON` 的问题：该函数在没有 housekeeping cpumask 限制时直接返回 `smp_processor_id()`，而 `smp_processor_id()` 在 preemptible 上下文中会打印 `BUG: using 
+- [sched-20261128-006](../../2026/11/sched-20261128-006-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-016](../../2026/11/sched-20261127-016-sched-ext-start-ext-server-from-the-tick.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-008](../../2026/11/sched-20261127-008-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-028](../../2026/11/sched-20261126-028-sched-move-cpuhp-ap-sched-starting-to-post-stop-machine.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-008](../../2026/11/sched-20261126-008-sched-ext-start-ext-server-from-the-tick.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-023](../../2026/11/sched-20261125-023-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-021](../../2026/11/sched-20261125-021-sched-ext-start-ext-server-from-the-tick.md) `fix/high/under_review` — Tejun Heo 的 for-7.5 系列（2 补丁）修 `ext_server` 启动时机导致的 SCHED_EXT 任务饥饿：`ext_server` 只在首次入队时启动、pick 无任务就停止，而 BPF scheduler 可在任意 CPU 运行任务，若目标 CPU 的 `ext_server` 已停且无新 enqueue（例如 CPU 被更高调度类任务一直占用），任务只能等到 watc
+- [sched-20261124-010](../../2026/11/sched-20261124-010-sched-isolation-forbid-the-boot-cpu-from-being-domain-isolat.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-009](../../2026/11/sched-20261124-009-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-022](../../2026/11/sched-20261123-022-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-014](../../2026/11/sched-20261123-014-sched-isolation-forbid-the-boot-cpu-from-being-isolated.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-013](../../2026/11/sched-20261123-013-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-001](../../2026/11/sched-20261123-001-regression-6-12-117-soft-lockup-in-sched-balance-softirq-noh.md) `bug/high/under_review` — Topaz Tatiana 报告 Debian 6.12.117 内核在无 NUMA、200 vCPU 的 KVM guest 上出现大面积调度器 soft lockup（CPU 99% idle、内存充足、load 很低却触发 watchdog 60-97 秒延迟，栈在 `sched_balance_softirq` / `sched_balance_update_blocked_average
 - [sched-20261121-007](../../2026/11/sched-20261121-007-sched-isolation-forbid-the-boot-cpu-from-being-isolated.md) `fix/high/under_review` — Waiman Long 发 PATCH-next 2/3，是 [BUG] select_fallback_rq 启动崩溃（isolcpus=domain 隔离 boot CPU）的正式修复：启动参数里若把 boot CPU 放进 isolcpus，就把它从隔离范围清除并打印警告，同时更新 kernel-parameters.txt。该改动属用户可见行为变更，需维护者确认取舍。
 - [sched-20261121-006](../../2026/11/sched-20261121-006-tick-sched-make-tick-nohz-full-mask-and-hk-type-kernel-noise.md) `fix/medium/under_review` — Waiman Long 的 3 补丁系列（PATCH-next）之一：修 `tick_nohz_full_mask` 与 `HK_TYPE_KERNEL_NOISE` 两个 cpumask 长期不一致的问题，属于其修复「boot CPU 被域隔离导致启动 BUG()」的前置一致化。当日 kernel test robot 报出构建警告：`EXPORT_SYMBOL used for init sy
 - [sched-20261120-005](../../2026/11/sched-20261120-005-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.md) `fix/low/under_review` — Valentin Schneider 发单补丁：在 NOHZ_FULL / isolcpus 场景下，housekeeping CPU 周期性地替 dyntick CPU 跑 `sched_tick_remote()`，从而触发 `task_tick_cache()` 的 `task_work_add()` 把纯用户态任务 IPI 踢出 userspace。补丁让 `task_tick_cache

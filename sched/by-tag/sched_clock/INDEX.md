@@ -1,7 +1,9 @@
 # tag: sched_clock
 
-共 16 篇
+共 18 篇
 
+- [sched-20261209-006](../../2026/12/sched-20261209-006-x86-kvmclock-preserve-the-scheduler-clock-across-hibernation.md) `fix/medium/under_review` — Brian Cosgrove 发单补丁修复 KVM guest 从 hibernation 恢复后 scheduler clock 回退/停滞的问题：新 VM 中 KVM 时钟接近 0，guest 恢复时重新注册 clock page 却沿用 boot 时的 `kvm_sched_clock_offset`，导致 `kvm_sched_clock_read()` 从休眠前的 23.725s 跌回 
+- [sched-20261208-014](../../2026/12/sched-20261208-014-sched-clock-potential-timestamp-inconsistency-during-sched-c.md) `bug/medium/under_review` — Jeongho Choi（Samsung）报告一个生产 ARM64 平台（Android Common Kernel 6.18）上的 `sched_clock()` 时间戳不一致 bug：两次意外的 IPC 超时（配置 10 ms，但超时日志时间戳只过了约 33–35 us）都伴随另一 CPU 上执行 `sched_clock_poll()`；驱动用 `sched_clock()` 做超时判断并在
 - [sched-20261118-021](../../2026/11/sched-20261118-021-softirq-treat-an-interrupted-idle-task-as-idle-in-tick.md) `fix/low/merged_tip` — Radu Toader 的修复**今日合入 tip/sched/core**（commit `b251360cb2e6`，Committer Peter Zijlstra）：`tick_irq_exit()` 只在 `sched_core_idle_cpu()`（即 `idle_cpu()`）为真时跑 `tick_nohz_irq_exit()`，但 sched_ext 的 BPF 调度器把可运行
 - [sched-20261109-007](../../2026/11/sched-20261109-007-sched-core-sched-fixes-and-balancing.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261026-005](../../2026/10/sched-20261026-005-question-sched-clock-potential-timestamp-jump-due-to-inter-c.md) `discussion/rfc` — Zhang Qiao 在 LKML 提问：`update_sched_clock()` 用某个 CPU 读到的 counter 发布共享 `epoch_cyc`，其他 CPU 随后用它减自己读到的 counter，若某 CPU 观察到的 counter 值**严格小于**新 epoch（且非正常回绕），无符号减法会下溢、mask 后得到近一个完整周期的巨大 delta，`cyc_to_ns()` 

@@ -2,9 +2,25 @@
 layout: default
 tag: "psi"
 title: "标签: psi"
-article_count: 31
+article_count: 47
 ---
 
+- [sched-20261216-009](/lkm/2026/12/16/sched-20261216-009-sched-psi-inline-psi-group-change.html) `feature/none/stalled` — sched/psi: Inline psi_group_change()
+- [sched-20261216-014](/lkm/2026/12/16/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261215-005](/lkm/2026/12/15/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261215-012](/lkm/2026/12/15/sched-20261215-012-sched-psi-save-irq-accounting-a-trip-to-the-clock.html) `feature/none/under_review` — sched/psi: Save IRQ accounting a trip to the clock
+- [sched-20261215-013](/lkm/2026/12/15/sched-20261215-013-sched-psi-use-rq-clock-during-task-state-changes.html) `feature/none/stalled` — sched: psi: use rq_clock() during task state changes
+- [sched-20261215-014](/lkm/2026/12/15/sched-20261215-014-sched-psi-honor-landlock-capability-restrictions.html) `fix/medium/under_review` — sched/psi: honor Landlock capability restrictions
+- [sched-20261214-005](/lkm/2026/12/14/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261214-006](/lkm/2026/12/14/sched-20261214-006-sched-psi-improve-performance-on-scheduler-hot-path.html) `feature/low/under_review` — sched/psi: Improve performance on scheduler hot path
+- [sched-20261212-001](/lkm/2026/12/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261211-005](/lkm/2026/12/11/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261209-010](/lkm/2026/12/09/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261204-014](/lkm/2026/12/04/sched-20261204-014-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.html) `fix/medium/under_review` — sched/psi: Check CAP_SYS_RESOURCE in the initial user namespace
+- [sched-20261203-002](/lkm/2026/12/03/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261203-012](/lkm/2026/12/03/sched-20261203-012-sched-psi-add-a-tracepoint-to-psi-avgs-work.html) `feature/none/under_review` — sched/psi: add a tracepoint to psi_avgs_work()
+- [sched-20261202-002](/lkm/2026/12/02/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261126-012](/lkm/2026/11/26/sched-20261126-012-sched-psi-preserve-sleep-persistent-psi-flags-on-off-cpu-sle.html) `fix/medium/rfc` — sched/psi: Preserve sleep-persistent PSI flags on off-CPU sleeping dequeues
 - [sched-20261120-010](/lkm/2026/11/20/sched-20261120-010-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.html) `fix/medium/under_review` — sched/psi: Check CAP_SYS_RESOURCE in the initial user namespace
 - [sched-20261111-012](/lkm/2026/11/11/sched-20261111-012-sched-psi-preserve-psi-state-on-delayed-dequeue.html) `fix/low/under_review` — sched/psi: Preserve PSI state on delayed dequeue
 - [sched-20261110-013](/lkm/2026/11/10/sched-20261110-013-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.html) `fix/high/under_review` — sched/psi: Check CAP_SYS_RESOURCE in the initial user namespace

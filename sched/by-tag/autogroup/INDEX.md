@@ -1,7 +1,8 @@
 # tag: autogroup
 
-共 8 篇
+共 9 篇
 
+- [sched-20261123-016](../../2026/11/sched-20261123-016-sched-autogroup-fix-task-group-use-after-free-when-fork-race.md) `fix/high/under_review` — Henry Martin 发单补丁修复 autogroup 的 task_group use-after-free：`sched_cgroup_fork()` 在未持 `->siglock`、且新线程尚未链入 `signal->thread_head` 前读取 `signal->autogroup->tg`；并发的 `autogroup_move_group()` 在 `for_each_thre
 - [sched-20261103-019](../../2026/11/sched-20261103-019-sched-autogroup-fix-task-group-uaf-during-thread-creation.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见 related_articles。
 - [sched-20261102-020](../../2026/11/sched-20261102-020-sched-autogroup-fix-task-group-uaf-during-thread-creation.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见 related_articles。
 - [sched-20261031-012](../../2026/10/sched-20261031-012-sched-autogroup-fix-task-group-uaf-during-thread-creation.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见 related_articles。

@@ -2,9 +2,28 @@
 layout: default
 tag: "arm64"
 title: "标签: arm64"
-article_count: 33
+article_count: 52
 ---
 
+- [sched-20261216-019](/lkm/2026/12/16/sched-20261216-019-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261216-020](/lkm/2026/12/16/sched-20261216-020-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/high/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
+- [sched-20261214-004](/lkm/2026/12/14/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.html) `bug/high/under_review` — sched/rt: Do not account migrate-disabled tasks as pushable
+- [sched-20261210-006](/lkm/2026/12/10/sched-20261210-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261209-005](/lkm/2026/12/09/sched-20261209-005-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261208-014](/lkm/2026/12/08/sched-20261208-014-sched-clock-potential-timestamp-inconsistency-during-sched-c.html) `bug/medium/under_review` — sched_clock: Potential timestamp inconsistency during sched_clock_poll() after resume
+- [sched-20261207-006](/lkm/2026/12/07/sched-20261207-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261207-008](/lkm/2026/12/07/sched-20261207-008-sched-preempt-check-preempt-counts-in-notrace-helpers.html) `fix/low/merged_tip` — sched/preempt: Check preempt counts in notrace helpers
+- [sched-20261202-006](/lkm/2026/12/02/sched-20261202-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261201-012](/lkm/2026/12/01/sched-20261201-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261130-010](/lkm/2026/11/30/sched-20261130-010-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.html) `fix/medium/merged_tip` — sched/topology: don't claim sched_domain_shared twice on the same domain
+- [sched-20261130-012](/lkm/2026/11/30/sched-20261130-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261127-010](/lkm/2026/11/27/sched-20261127-010-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261127-011](/lkm/2026/11/27/sched-20261127-011-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261127-013](/lkm/2026/11/27/sched-20261127-013-sched-preempt-check-notrace-preempt-count-updates.html) `fix/low/under_review` — sched/preempt: Check notrace preempt-count updates
+- [sched-20261126-006](/lkm/2026/11/26/sched-20261126-006-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.html) `regression/high/under_review` — sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261126-017](/lkm/2026/11/26/sched-20261126-017-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.html) `fix/medium/merged_tip` — sched/topology: don't claim sched_domain_shared twice on the same domain
+- [sched-20261126-019](/lkm/2026/11/26/sched-20261126-019-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261124-018](/lkm/2026/11/24/sched-20261124-018-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity()   leaves busy tasks on little CPUs while big CPUs are idle
 - [sched-20261111-021](/lkm/2026/11/11/sched-20261111-021-regression-cpuidle-psci-boot-stall-hang-on-i-mx8mp.html) `bug/high/rfc` — [REGRESSION] cpuidle: psci: boot stall/hang on i.MX8MP
 - [sched-20261102-025](/lkm/2026/11/02/sched-20261102-025-cpufreq-add-an-amlogic-speed-bin-driver.html) `feature/none/under_review` — cpufreq: add an Amlogic speed-bin driver
 - [sched-20261031-006](/lkm/2026/10/31/sched-20261031-006-regression-cpuidle-psci-boot-stall-hang-on-i-mx8mp.html) `bug/high/rfc` — [REGRESSION] cpuidle: psci: boot stall/hang on i.MX8MP

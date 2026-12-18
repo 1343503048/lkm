@@ -2,9 +2,74 @@
 layout: default
 tag: "cgroup"
 title: "标签: cgroup"
-article_count: 192
+article_count: 257
 ---
 
+- [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261217-010](/lkm/2026/12/17/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+- [sched-20261217-016](/lkm/2026/12/17/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261216-002](/lkm/2026/12/16/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261216-013](/lkm/2026/12/16/sched-20261216-013-sched-signal-add-helpers-for-using-signal-struct-to-refer-to.html) `feature/none/under_review` — sched/signal: Add helpers for using signal_struct to refer to a process
+- [sched-20261216-016](/lkm/2026/12/16/sched-20261216-016-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
+- [sched-20261216-021](/lkm/2026/12/16/sched-20261216-021-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261215-001](/lkm/2026/12/15/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261215-003](/lkm/2026/12/15/sched-20261215-003-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261214-009](/lkm/2026/12/14/sched-20261214-009-sched-signal-add-helpers-for-using-signal-struct-to-refer-to.html) `feature/low/under_review` — sched/signal: Add helpers for using signal_struct to refer to a process
+- [sched-20261214-014](/lkm/2026/12/14/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261214-017](/lkm/2026/12/14/sched-20261214-017-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261212-002](/lkm/2026/12/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261212-004](/lkm/2026/12/12/sched-20261212-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261212-007](/lkm/2026/12/12/sched-20261212-007-sched-fair-filelock-advance-group-runtime-on-flock-contentio.html) `feature/none/rfc` — sched/fair, filelock: Advance group runtime on flock contention
+- [sched-20261212-009](/lkm/2026/12/12/sched-20261212-009-sched-deadline-add-dl-init-tg.html) `bug/medium/rfc` — sched/deadline: Add dl_init_tg
+- [sched-20261212-010](/lkm/2026/12/12/sched-20261212-010-sched-eevdf-fix-sched-idle-task-group-preemption.html) `fix/medium/under_review` — sched/eevdf: Fix sched idle task group preemption
+- [sched-20261211-001](/lkm/2026/12/11/sched-20261211-001-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
+- [sched-20261211-009](/lkm/2026/12/11/sched-20261211-009-sched-fair-fix-vruntime-placement-of-new-group-entities.html) `fix/medium/under_review` — sched/fair: Fix vruntime placement of new group entities
+- [sched-20261209-008](/lkm/2026/12/09/sched-20261209-008-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261208-006](/lkm/2026/12/08/sched-20261208-006-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261208-012](/lkm/2026/12/08/sched-20261208-012-sched-isolation-add-runtime-isolation-helpers.html) `feature/none/rfc` — sched/isolation: Add runtime isolation helpers
+- [sched-20261208-018](/lkm/2026/12/08/sched-20261208-018-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.html) `fix/critical/merged_tip` — sched/deadline: first bandwidth accounting fixes and selftests
+- [sched-20261207-005](/lkm/2026/12/07/sched-20261207-005-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/merged_tip` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261207-013](/lkm/2026/12/07/sched-20261207-013-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.html) `fix/critical/merged_tip` — sched/deadline: first bandwidth accounting fixes and selftests
+- [sched-20261205-003](/lkm/2026/12/05/sched-20261205-003-sched-ext-fix-two-races-between-fork-and-scx-post-fork.html) `fix/medium/merged_tip` — sched_ext: Fix two races between fork and scx_post_fork()
+- [sched-20261205-010](/lkm/2026/12/05/sched-20261205-010-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/under_review` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261204-001](/lkm/2026/12/04/sched-20261204-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261204-005](/lkm/2026/12/04/sched-20261204-005-sched-ext-don-t-skip-none-tasks-in-sched-ext-dead.html) `fix/high/merged_tip` — sched_ext: Don't skip NONE tasks in sched_ext_dead()
+- [sched-20261204-006](/lkm/2026/12/04/sched-20261204-006-sched-ext-fix-two-races-between-fork-and-scx-post-fork.html) `fix/medium/under_review` — sched_ext: Fix two races between fork and scx_post_fork()
+- [sched-20261204-011](/lkm/2026/12/04/sched-20261204-011-sched-fair-use-the-task-s-cfs-rq-for-pelt-on-delayed-wakeup.html) `fix/medium/under_review` — sched/fair: Use the task's cfs_rq for PELT on delayed wakeup
+- [sched-20261204-013](/lkm/2026/12/04/sched-20261204-013-hierarchical-constant-bandwidth-server.html) `feature/none/rfc` — Hierarchical Constant Bandwidth Server
+- [sched-20261203-001](/lkm/2026/12/03/sched-20261203-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261203-012](/lkm/2026/12/03/sched-20261203-012-sched-psi-add-a-tracepoint-to-psi-avgs-work.html) `feature/none/under_review` — sched/psi: add a tracepoint to psi_avgs_work()
+- [sched-20261202-001](/lkm/2026/12/02/sched-20261202-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261202-010](/lkm/2026/12/02/sched-20261202-010-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.html) `bug/high/superseded` — sched/core: Avoid atomic cpuset_lock() in __sched_setscheduler()
+- [sched-20261202-014](/lkm/2026/12/02/sched-20261202-014-rfc-sched-clarify-why-cpu-stat-throttled-usec-deltas-can-exc.html) `discussion/low/rfc` — sched: clarify why cpu.stat throttled_usec deltas can exceed elapsed time
+- [sched-20261201-002](/lkm/2026/12/01/sched-20261201-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261201-007](/lkm/2026/12/01/sched-20261201-007-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261201-009](/lkm/2026/12/01/sched-20261201-009-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261130-005](/lkm/2026/11/30/sched-20261130-005-sched-isolation-add-runtime-isolation-helpers.html) `feature/none/rfc` — sched/isolation: Add runtime isolation helpers
+- [sched-20261130-006](/lkm/2026/11/30/sched-20261130-006-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261130-009](/lkm/2026/11/30/sched-20261130-009-sched-debug-drop-the-suffix-from-truncated-group-paths.html) `fix/low/under_review` — sched/debug: Drop the "..." suffix from truncated group paths
+- [sched-20261130-017](/lkm/2026/11/30/sched-20261130-017-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261130-019](/lkm/2026/11/30/sched-20261130-019-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261129-003](/lkm/2026/11/29/sched-20261129-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/under_review` — sched/mmcid: fixes for execve, mode switches and affinity
+- [sched-20261129-005](/lkm/2026/11/29/sched-20261129-005-sched-uclamp-fix-dequeue-accounting-across-static-key-update.html) `fix/medium/under_review` — sched/uclamp: Fix dequeue accounting across static-key updates
+- [sched-20261129-008](/lkm/2026/11/29/sched-20261129-008-sched-debug-mark-a-truncated-group-path-at-the-start.html) `fix/low/under_review` — sched/debug: Mark a truncated group path at the start
+- [sched-20261128-001](/lkm/2026/11/28/sched-20261128-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261128-006](/lkm/2026/11/28/sched-20261128-006-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.html) `fix/medium/merged_tip` — sched/isolation: Publish new HK_TYPE_DOMAIN cpumask under cpuset_mutex
+- [sched-20261128-011](/lkm/2026/11/28/sched-20261128-011-sched-numa-bound-cpuset-trace-masks-by-nr-node-ids.html) `fix/low/under_review` — sched/numa: bound cpuset trace masks by nr_node_ids
+- [sched-20261127-008](/lkm/2026/11/27/sched-20261127-008-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.html) `fix/medium/under_review` — sched/isolation: Publish new HK_TYPE_DOMAIN cpumask under cpuset_mutex
+- [sched-20261127-018](/lkm/2026/11/27/sched-20261127-018-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261126-001](/lkm/2026/11/26/sched-20261126-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261126-015](/lkm/2026/11/26/sched-20261126-015-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-sched.html) `bug/medium/under_review` — sched/fair: Don't pick recent_used_cpu if target has no sched domain
+- [sched-20261126-023](/lkm/2026/11/26/sched-20261126-023-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.html) `bug/high/under_review` — sched/core: Avoid atomic cpuset_lock() in __sched_setscheduler()
+- [sched-20261126-024](/lkm/2026/11/26/sched-20261126-024-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261125-019](/lkm/2026/11/25/sched-20261125-019-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261124-007](/lkm/2026/11/24/sched-20261124-007-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261123-002](/lkm/2026/11/23/sched-20261123-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261123-004](/lkm/2026/11/23/sched-20261123-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261123-005](/lkm/2026/11/23/sched-20261123-005-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261123-016](/lkm/2026/11/23/sched-20261123-016-sched-autogroup-fix-task-group-use-after-free-when-fork-race.html) `fix/high/under_review` — sched/autogroup: Fix task_group use-after-free when fork races autogroup_move_group()
+- [sched-20261123-017](/lkm/2026/11/23/sched-20261123-017-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261123-026](/lkm/2026/11/23/sched-20261123-026-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261122-008](/lkm/2026/11/22/sched-20261122-008-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261121-001](/lkm/2026/11/21/sched-20261121-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261121-008](/lkm/2026/11/21/sched-20261121-008-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.html) `bug/high/under_review` — [BUG] sched: BUG() in select_fallback_rq() at boot with isolcpus=domain on the boot CPU and CONFIG_CPUSETS=n

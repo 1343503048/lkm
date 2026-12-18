@@ -1,7 +1,20 @@
 # tag: sched_debug
 
-共 82 篇
+共 95 篇
 
+- [sched-20261217-007](../../2026/12/sched-20261217-007-sched-add-support-for-long-task-name.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-004](../../2026/12/sched-20261217-004-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.md) `fix/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-022](../../2026/12/sched-20261216-022-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.md) `fix/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-011](../../2026/12/sched-20261210-011-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.md) `fix/medium/under_review` — Mathieu Desnoyers 发 v1 七补丁系列，修 sysrq-n（`normalize_rt_tasks()`）与 RT/DL schedstats 的两类统计错误：① sysrq-n 仍把用户任务的 `exec_start` 与 schedstats 起始时间清零，而自 `3e51f33fcc7f` 起 runqueue clock 不再清零，导致运行中任务被按「开机以来时间」计费、
+- [sched-20261206-001](../../2026/12/sched-20261206-001-sched-add-support-for-long-task-name.md) `feature/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-015](../../2026/12/sched-20261202-015-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.md) `fix/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-009](../../2026/11/sched-20261130-009-sched-debug-drop-the-suffix-from-truncated-group-paths.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-008](../../2026/11/sched-20261129-008-sched-debug-mark-a-truncated-group-path-at-the-start.md) `fix/low/under_review` — Chris Down 的 v2 系列 patch 2/3 修正 `sched_debug` 中任务组路径截断标记方向错误：当另一个读者持有 `sched_debug_lock` 时，`SEQ_printf_task_group_path()` 用 128 字节栈缓冲并把 `"..."` 写在缓冲末尾；但自前一提交起 `cgroup_path()` 截断时保留路径**末尾**，于是长路径显示为最后 
+- [sched-20261126-025](../../2026/11/sched-20261126-025-sched-add-task-enqueue-dequeue-trace-points.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-020](../../2026/11/sched-20261126-020-sched-preempt-check-preempt-counts-in-notrace-helpers.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-004](../../2026/11/sched-20261124-004-rust-bindgen-preserve-sched-statistics-alignment.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-008](../../2026/11/sched-20261123-008-sched-ext-don-t-allow-unlocked-kfuncs-from-ops-dump-and-ops.md) `fix/medium/under_review` — Kuba Piecuch（Google）发 2 补丁收紧 sched_ext verifier 的 kfunc 权限：`scx_kf_allow_flags[]` 里 `ops.dump()` 与 `ops.init_cids()` 被授予 `SCX_KF_ALLOW_UNLOCKED`，使它们能调用会获取 rq/DSQ/pi 锁并可能嵌套触发 `ops.dequeue()` 的 kfunc（如 
+- [sched-20261123-007](../../2026/11/sched-20261123-007-sched-ext-fix-and-tighten-rcu-usage-in-kfuncs.md) `fix/low/under_review` — Kuba Piecuch（Google）发 2 补丁修复 sched_ext kfunc 的 RCU 标注问题：`scx_bpf_dsq_peek()` 与 `scx_bpf_tid_to_task()` 依赖 `KF_RCU_PROTECTED` 而未自己持 `rcu_read_lock()`，从 `bpf_timer` 回调（由 hrtimer softirq 直接调用、无 trampolin
 - [sched-20261121-014](../../2026/11/sched-20261121-014-rust-bindgen-preserve-sched-statistics-alignment.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-005](../../2026/11/sched-20261121-005-tracing-sched-add-irq-preemption-lifecycle-tracepoints.md) `discussion/rfc` — Karl Mehltretter 的 RFC v2（9 补丁，含 IRQ 抢占生命周期 tracepoint）当日收到 Gabriele Monaco 的 review：质疑一处「调度前禁用抢占前先 trace」的 bookkeeping 注释用途、认为不必手工检查 static key（trace 宏内部已检查）、并追问 tracepoint 里 owner 字段语义（是否只是拿来和 entry
 - [sched-20261120-012](../../2026/11/sched-20261120-012-rust-bindgen-preserve-sched-statistics-alignment.md) `fix/medium/under_review` — Peder Bergan 发单补丁修 Rust bindgen 布局 bug：`CONFIG_SCHEDSTATS=n` 时空结构体 `struct sched_statistics` 被 bindgen 丢掉对齐，导致其上 `task_struct.mm` 等字段错位（arm64 上报错位到 1168 vs C 的 1208），Rust Binder 经 `CurrentTask::mm()` 

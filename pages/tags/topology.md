@@ -2,9 +2,65 @@
 layout: default
 tag: "topology"
 title: "标签: topology"
-article_count: 184
+article_count: 240
 ---
 
+- [sched-20261217-015](/lkm/2026/12/17/sched-20261217-015-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/none/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+- [sched-20261217-024](/lkm/2026/12/17/sched-20261217-024-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261216-011](/lkm/2026/12/16/sched-20261216-011-x86-sched-mm-speed-up-cpu-hotplug-on-large-systems.html) `feature/none/under_review` — x86, sched, mm: Speed up CPU hotplug on large systems
+- [sched-20261216-018](/lkm/2026/12/16/sched-20261216-018-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.html) `fix/low/under_review` — sched: restore preferred CPUs when hotplug removes the last one
+- [sched-20261215-004](/lkm/2026/12/15/sched-20261215-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261215-007](/lkm/2026/12/15/sched-20261215-007-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/none/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+- [sched-20261215-015](/lkm/2026/12/15/sched-20261215-015-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.html) `fix/low/under_review` — sched: restore preferred CPUs when hotplug removes the last one
+- [sched-20261214-008](/lkm/2026/12/14/sched-20261214-008-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/low/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+- [sched-20261214-016](/lkm/2026/12/14/sched-20261214-016-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261211-002](/lkm/2026/12/11/sched-20261211-002-sched-topology-preserve-shared-claims-for-single-cpu-domains.html) `fix/medium/under_review` — sched/topology: Preserve shared claims for single-CPU domains
+- [sched-20261211-003](/lkm/2026/12/11/sched-20261211-003-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261211-010](/lkm/2026/12/11/sched-20261211-010-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/none/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+- [sched-20261210-005](/lkm/2026/12/10/sched-20261210-005-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261209-001](/lkm/2026/12/09/sched-20261209-001-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261209-011](/lkm/2026/12/09/sched-20261209-011-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/none/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+- [sched-20261208-004](/lkm/2026/12/08/sched-20261208-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261208-005](/lkm/2026/12/08/sched-20261208-005-sched-cahce-document-cache-aware-scheduling.html) `feature/none/under_review` — sched/cahce: Document cache aware scheduling
+- [sched-20261208-012](/lkm/2026/12/08/sched-20261208-012-sched-isolation-add-runtime-isolation-helpers.html) `feature/none/rfc` — sched/isolation: Add runtime isolation helpers
+- [sched-20261207-020](/lkm/2026/12/07/sched-20261207-020-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261205-012](/lkm/2026/12/05/sched-20261205-012-sched-core-core-scheduling-beyond-smt-siblings.html) `feature/none/rfc` — sched/core: Core scheduling beyond SMT siblings
+- [sched-20261205-013](/lkm/2026/12/05/sched-20261205-013-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.html) `feature/none/under_review` — sched/fair: Cut per-group work from sched domain rebuilds
+- [sched-20261204-009](/lkm/2026/12/04/sched-20261204-009-sched-core-core-scheduling-beyond-smt-siblings.html) `feature/none/under_review` — sched/core: Core scheduling beyond SMT siblings
+- [sched-20261204-012](/lkm/2026/12/04/sched-20261204-012-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
+- [sched-20261203-008](/lkm/2026/12/03/sched-20261203-008-sched-core-keep-offline-cpus-out-of-core-wide-selections.html) `fix/high/under_review` — sched/core: keep offline cpus out of core-wide selections
+- [sched-20261203-010](/lkm/2026/12/03/sched-20261203-010-docs-sched-ext-document-the-isolcpus-domain-isolation-restri.html) `feature/none/under_review` — docs: sched_ext: Document the isolcpus= domain isolation restriction
+- [sched-20261203-011](/lkm/2026/12/03/sched-20261203-011-sched-topology-preserve-shared-claims-for-single-cpu-domains.html) `fix/medium/under_review` — sched/topology: Preserve shared claims for single-CPU domains
+- [sched-20261203-013](/lkm/2026/12/03/sched-20261203-013-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261202-004](/lkm/2026/12/02/sched-20261202-004-documentation-scheduler-add-cache-aware-scheduling-documenta.html) `feature/none/under_review` — Documentation/scheduler: Add cache aware scheduling documentation
+- [sched-20261201-007](/lkm/2026/12/01/sched-20261201-007-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261201-013](/lkm/2026/12/01/sched-20261201-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.html) `feature/none/rfc` — sched/topology: Add llc_to_node() to translate LLC ID to NUMA node
+- [sched-20261130-004](/lkm/2026/11/30/sched-20261130-004-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261130-005](/lkm/2026/11/30/sched-20261130-005-sched-isolation-add-runtime-isolation-helpers.html) `feature/none/rfc` — sched/isolation: Add runtime isolation helpers
+- [sched-20261130-007](/lkm/2026/11/30/sched-20261130-007-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261130-010](/lkm/2026/11/30/sched-20261130-010-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.html) `fix/medium/merged_tip` — sched/topology: don't claim sched_domain_shared twice on the same domain
+- [sched-20261130-019](/lkm/2026/11/30/sched-20261130-019-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261129-007](/lkm/2026/11/29/sched-20261129-007-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.html) `fix/low/under_review` — sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+- [sched-20261129-012](/lkm/2026/11/29/sched-20261129-012-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261129-013](/lkm/2026/11/29/sched-20261129-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.html) `feature/none/rfc` — sched/topology: Add llc_to_node() to translate LLC ID to NUMA node
+- [sched-20261127-007](/lkm/2026/11/27/sched-20261127-007-sched-fair-simplify-pref-llc-queued-handling-in-account-llc.html) `discussion/none/under_review` — sched/fair: Simplify pref_llc_queued handling in account_llc_enqueue()
+- [sched-20261127-008](/lkm/2026/11/27/sched-20261127-008-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.html) `fix/medium/under_review` — sched/isolation: Publish new HK_TYPE_DOMAIN cpumask under cpuset_mutex
+- [sched-20261127-019](/lkm/2026/11/27/sched-20261127-019-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/none/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+- [sched-20261126-016](/lkm/2026/11/26/sched-20261126-016-sched-topology-avoid-unsequenced-accesses-to-jiffies-in-sd-i.html) `fix/low/under_review` — sched/topology: Avoid unsequenced accesses to jiffies in sd_init()
+- [sched-20261126-017](/lkm/2026/11/26/sched-20261126-017-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.html) `fix/medium/merged_tip` — sched/topology: don't claim sched_domain_shared twice on the same domain
+- [sched-20261126-018](/lkm/2026/11/26/sched-20261126-018-sched-topology-count-llcs-per-node-from-the-sched-groups.html) `fix/medium/under_review` — sched/topology: Count LLCs per node from the sched groups
+- [sched-20261126-019](/lkm/2026/11/26/sched-20261126-019-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/medium/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261126-024](/lkm/2026/11/26/sched-20261126-024-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261126-028](/lkm/2026/11/26/sched-20261126-028-sched-move-cpuhp-ap-sched-starting-to-post-stop-machine.html) `feature/none/under_review` — sched: Move CPUHP_AP_SCHED_STARTING to post stop_machine()
+- [sched-20261125-014](/lkm/2026/11/25/sched-20261125-014-sched-cache-enable-llc-aggregation-above-the-first-numa-leve.html) `feature/none/under_review` — sched/cache: Enable LLC aggregation above the first NUMA level
+- [sched-20261125-015](/lkm/2026/11/25/sched-20261125-015-sched-topology-avoid-unsequenced-accesses-to-jiffies-in-sd-i.html) `fix/low/under_review` — sched/topology: Avoid unsequenced accesses to jiffies in sd_init()
+- [sched-20261125-026](/lkm/2026/11/25/sched-20261125-026-sched-topology-count-llcs-per-node-from-the-sched-groups.html) `fix/medium/under_review` — sched/topology: Count LLCs per node from the sched groups
+- [sched-20261124-010](/lkm/2026/11/24/sched-20261124-010-sched-isolation-forbid-the-boot-cpu-from-being-domain-isolat.html) `fix/high/under_review` — sched/isolation: Forbid the boot CPU from being domain isolated
+- [sched-20261124-021](/lkm/2026/11/24/sched-20261124-021-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-llc-d.html) `fix/low/under_review` — sched/fair: Don't pick recent_used_cpu if target has no LLC domain
+- [sched-20261123-014](/lkm/2026/11/23/sched-20261123-014-sched-isolation-forbid-the-boot-cpu-from-being-isolated.html) `fix/high/under_review` — sched/isolation: Forbid the boot CPU from being domain isolated
+- [sched-20261123-015](/lkm/2026/11/23/sched-20261123-015-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.html) `feature/none/under_review` — sched/fair: Cut per-group work from sched domain rebuilds
+- [sched-20261123-017](/lkm/2026/11/23/sched-20261123-017-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.html) `feature/none/under_review` — cgroup/cpuset: Skip the sched domain attribute allocation on v2
+- [sched-20261123-025](/lkm/2026/11/23/sched-20261123-025-bug-topology-c-fails-to-build-with-clang-24.html) `bug/medium/under_review` — [BUG] topology.c fails to build with clang-24
 - [sched-20261122-002](/lkm/2026/11/22/sched-20261122-002-bug-topology-c-fails-to-build-with-clang-24.html) `bug/medium/under_review` — [BUG] topology.c fails to build with clang-24
 - [sched-20261121-007](/lkm/2026/11/21/sched-20261121-007-sched-isolation-forbid-the-boot-cpu-from-being-isolated.html) `fix/high/under_review` — sched/isolation: Forbid the boot CPU from being isolated
 - [sched-20261121-008](/lkm/2026/11/21/sched-20261121-008-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.html) `bug/high/under_review` — [BUG] sched: BUG() in select_fallback_rq() at boot with isolcpus=domain on the boot CPU and CONFIG_CPUSETS=n

@@ -1,7 +1,63 @@
 # tag: topology
 
-共 184 篇
+共 240 篇
 
+- [sched-20261217-024](../../2026/12/sched-20261217-024-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-015](../../2026/12/sched-20261217-015-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-018](../../2026/12/sched-20261216-018-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-011](../../2026/12/sched-20261216-011-x86-sched-mm-speed-up-cpu-hotplug-on-large-systems.md) `feature/under_review` — 跨 x86/sched/mm 的 8 补丁系列 [PATCH v2 0/8] 加速大系统 CPU hotplug/调度域构建；Saurabh Singh Sengar 本日回帖给出启动测试：Hyper-V 640 vCPU（AMD EPYC 9965，10 NUMA 节点）上 patches 5-7 把 `sched_init_smp()` 从 85 ms 降到 35 ms（3 次 boot 均值
+- [sched-20261215-015](../../2026/12/sched-20261215-015-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-007](../../2026/12/sched-20261215-007-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-004](../../2026/12/sched-20261215-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-016](../../2026/12/sched-20261214-016-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-008](../../2026/12/sched-20261214-008-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-010](../../2026/12/sched-20261211-010-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-003](../../2026/12/sched-20261211-003-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-002](../../2026/12/sched-20261211-002-sched-topology-preserve-shared-claims-for-single-cpu-domains.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-005](../../2026/12/sched-20261210-005-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-011](../../2026/12/sched-20261209-011-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-001](../../2026/12/sched-20261209-001-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-012](../../2026/12/sched-20261208-012-sched-isolation-add-runtime-isolation-helpers.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-005](../../2026/12/sched-20261208-005-sched-cahce-document-cache-aware-scheduling.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-004](../../2026/12/sched-20261208-004-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-020](../../2026/12/sched-20261207-020-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-013](../../2026/12/sched-20261205-013-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-012](../../2026/12/sched-20261205-012-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/rfc` — Ahmed Abdelraoof 发 4 补丁 RFC（base `74ce3843347b`），把 core scheduling 的隔离单位从硬编码的 SMT sibling 集合泛化为可配置隔离单元，并新增 x86 上的 cluster 单元（共享同一 L2 的 CPU 集合），以缓解无 SMT 但多核共享 L2 处理器上的跨核缓存侧信道。**Peter Zijlstra 回复质疑动机**：
+- [sched-20261204-012](../../2026/12/sched-20261204-012-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — Keisuke Nishimura（INRIA）修 `sd_share_id` 的两个分配错误：当某 CPU 没有 cluster domain 时，id 回退到 LLC 的第一个 CPU，导致 ① 与同 LLC 内某个 cluster 的 id 撞车（CPU 被 isolated/offline 时触发），② 在没有 cluster domain（cluster 退化为 SMT domain）的
+- [sched-20261204-009](../../2026/12/sched-20261204-009-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/under_review` — Ahmed Abdelraoof（补丁作者含 Anselm Busse，Amazon）发 4 补丁系列，把 core scheduling 的隔离单元从写死的 `cpu_smt_mask()` 泛化为可配置的 `sched_core_isolation_mask()`，并新增 `cluster` 单元（x86 上是共享 L2 的那组 CPU），以覆盖「两个 core 共享 L2 但无 SMT」处理
+- [sched-20261203-013](../../2026/12/sched-20261203-013-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-011](../../2026/12/sched-20261203-011-sched-topology-preserve-shared-claims-for-single-cpu-domains.md) `fix/medium/under_review` — Keisuke Nishimura 发两补丁系列修复 `init_sched_domain_shared()` 的 `sched_domain_shared` 分配/复用逻辑（两者都标 `Fixes: 9e005ed21152 ("sched/topology: Allow multiple domains to claim sched_domain_shared")`）：① 单 CPU 域因后续
+- [sched-20261203-010](../../2026/12/sched-20261203-010-docs-sched-ext-document-the-isolcpus-domain-isolation-restri.md) `feature/under_review` — Shaojie Sun 发一个两文件的文档补丁，记录 `sched_ext` 在启动参数使用 `isolcpus=` domain isolation（不给 flag 时的默认隔离模式）时拒绝加载 BPF 调度器的限制：自 commit `9f391f94a173 ("sched_ext: Disallow loading BPF scheduler if isolcpus= domain iso
+- [sched-20261203-008](../../2026/12/sched-20261203-008-sched-core-keep-offline-cpus-out-of-core-wide-selections.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-004](../../2026/12/sched-20261202-004-documentation-scheduler-add-cache-aware-scheduling-documenta.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-013](../../2026/12/sched-20261201-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-007](../../2026/12/sched-20261201-007-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-019](../../2026/11/sched-20261130-019-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-010](../../2026/11/sched-20261130-010-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-007](../../2026/11/sched-20261130-007-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-005](../../2026/11/sched-20261130-005-sched-isolation-add-runtime-isolation-helpers.md) `feature/rfc` — Kris Pan（Intel）的 10 补丁 RFC 系列（本日缓存仅收到 02/10 与 09/10）把 cpuset `cpuset.cpus.partition=isolated` 分区产生的**运行时隔离 CPU** 与启动期 `isolcpus=domain` 区分开：02/10 在 `isolation.h/isolation.c` 新增 `housekeeping_runtime_i
+- [sched-20261130-004](../../2026/11/sched-20261130-004-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-013](../../2026/11/sched-20261129-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-012](../../2026/11/sched-20261129-012-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-007](../../2026/11/sched-20261129-007-sched-isolation-prevent-out-of-bounds-read-in-isolcpus-boot.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-019](../../2026/11/sched-20261127-019-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-008](../../2026/11/sched-20261127-008-sched-isolation-publish-new-hk-type-domain-cpumask-under-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-007](../../2026/11/sched-20261127-007-sched-fair-simplify-pref-llc-queued-handling-in-account-llc.md) `discussion/under_review` — Li kunyu 的小清理补丁把 `account_llc_enqueue()` 里只使用一次的局部 `pref_llc_queued` 去掉，改为在原采样点直接赋值 `p->pref_llc_queued = (pref_llc == task_llc(p));` 并顺带把 `rq->nr_llc_running++` 移到该采样点。v1 因错误引用 Kayra Cizmeci 的 `Sugge
+- [sched-20261126-028](../../2026/11/sched-20261126-028-sched-move-cpuhp-ap-sched-starting-to-post-stop-machine.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-024](../../2026/11/sched-20261126-024-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-019](../../2026/11/sched-20261126-019-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-018](../../2026/11/sched-20261126-018-sched-topology-count-llcs-per-node-from-the-sched-groups.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-017](../../2026/11/sched-20261126-017-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.md) `fix/medium/merged_tip` — Breno Leitao 修 `build_sched_domains()` 中一个 `sched_domain_shared` 重复 claim 导致的内存泄漏：非对称容量路径在最低的 `SD_ASYM_CPUCAPACITY_FULL` 祖先上 claim 了一个 `sched_domain_shared`，随后又无条件为最顶层 `SD_SHARE_LLC` 域 claim 一个；当两者是同一
+- [sched-20261126-016](../../2026/11/sched-20261126-016-sched-topology-avoid-unsequenced-accesses-to-jiffies-in-sd-i.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-026](../../2026/11/sched-20261125-026-sched-topology-count-llcs-per-node-from-the-sched-groups.md) `fix/medium/under_review` — Qiliang Yuan 修 `adjust_numa_imbalance()` 计算 `imb_numa_nr` 时的一个假设缺陷：原代码用父域 span 权重除以 LLC span 权重估算 node 内 LLC 数，假定同 node 内所有 LLC 大小一致。在 Hygon C86-4G 7493 这类存在 fused-off core slot 的拓扑上（每 node 四个 CCX 为 4
+- [sched-20261125-015](../../2026/11/sched-20261125-015-sched-topology-avoid-unsequenced-accesses-to-jiffies-in-sd-i.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-014](../../2026/11/sched-20261125-014-sched-cache-enable-llc-aggregation-above-the-first-numa-leve.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-021](../../2026/11/sched-20261124-021-sched-fair-don-t-pick-recent-used-cpu-if-target-has-no-llc-d.md) `fix/low/under_review` — Keisuke Nishimura 发单补丁修一个隔离 CPU 间的错误迁移：`select_idle_sibling()` 在 prev/recent_used_cpu 空闲且与 target 共享 LLC（`cpus_share_cache()`）时可直接返回它们；但对孤立（isolated）CPU，`sd_llc_id` 从未设置、保持初始值，`cpus_share_cache()` 对任意
+- [sched-20261124-010](../../2026/11/sched-20261124-010-sched-isolation-forbid-the-boot-cpu-from-being-domain-isolat.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-025](../../2026/11/sched-20261123-025-bug-topology-c-fails-to-build-with-clang-24.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-017](../../2026/11/sched-20261123-017-cgroup-cpuset-skip-the-sched-domain-attribute-allocation-on.md) `feature/under_review` — Chuyi Zhou（ByteDance）发 cpuset 清理/优化补丁（缓存中见系列 1/3）：cgroup v2 cpuset 每个 partition 都使用默认 sched domain attributes，但 `generate_sched_domains()` 仍为 v2 分配 `sched_domain_attr` 数组并把每项填为 `SD_ATTR_INIT`，即使单 part
+- [sched-20261123-015](../../2026/11/sched-20261123-015-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-014](../../2026/11/sched-20261123-014-sched-isolation-forbid-the-boot-cpu-from-being-isolated.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261122-002](../../2026/11/sched-20261122-002-bug-topology-c-fails-to-build-with-clang-24.md) `bug/medium/under_review` — Marc Kleine-Budde 报告：Linus master（c44104f3642d，drm-fixes-2026-11-21）用 Debian 的 clang-24 编译 x86-64 defconfig（LLVM=-24）时，`kernel/sched/topology.c` 的 `sd_init()` 里 `.last_decay_max_lb_cost = jiffies` 触发 
 - [sched-20261121-010](../../2026/11/sched-20261121-010-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-008](../../2026/11/sched-20261121-008-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。

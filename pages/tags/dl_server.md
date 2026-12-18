@@ -2,9 +2,45 @@
 layout: default
 tag: "dl_server"
 title: "标签: dl_server"
-article_count: 32
+article_count: 68
 ---
 
+- [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261216-002](/lkm/2026/12/16/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261216-003](/lkm/2026/12/16/sched-20261216-003-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `fix/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261216-021](/lkm/2026/12/16/sched-20261216-021-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261215-001](/lkm/2026/12/15/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261215-003](/lkm/2026/12/15/sched-20261215-003-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261215-011](/lkm/2026/12/15/sched-20261215-011-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `fix/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261214-007](/lkm/2026/12/14/sched-20261214-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `bug/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261214-014](/lkm/2026/12/14/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261214-017](/lkm/2026/12/14/sched-20261214-017-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261212-002](/lkm/2026/12/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261212-004](/lkm/2026/12/12/sched-20261212-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261212-009](/lkm/2026/12/12/sched-20261212-009-sched-deadline-add-dl-init-tg.html) `bug/medium/rfc` — sched/deadline: Add dl_init_tg
+- [sched-20261209-007](/lkm/2026/12/09/sched-20261209-007-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `fix/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued
+- [sched-20261209-008](/lkm/2026/12/09/sched-20261209-008-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261208-006](/lkm/2026/12/08/sched-20261208-006-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261208-018](/lkm/2026/12/08/sched-20261208-018-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.html) `fix/critical/merged_tip` — sched/deadline: first bandwidth accounting fixes and selftests
+- [sched-20261207-013](/lkm/2026/12/07/sched-20261207-013-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.html) `fix/critical/merged_tip` — sched/deadline: first bandwidth accounting fixes and selftests
+- [sched-20261204-001](/lkm/2026/12/04/sched-20261204-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261204-013](/lkm/2026/12/04/sched-20261204-013-hierarchical-constant-bandwidth-server.html) `feature/none/rfc` — Hierarchical Constant Bandwidth Server
+- [sched-20261203-001](/lkm/2026/12/03/sched-20261203-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261202-001](/lkm/2026/12/02/sched-20261202-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261201-009](/lkm/2026/12/01/sched-20261201-009-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261130-007](/lkm/2026/11/30/sched-20261130-007-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261130-017](/lkm/2026/11/30/sched-20261130-017-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261130-020](/lkm/2026/11/30/sched-20261130-020-selftests-sched-add-a-core-sched-forced-idle-dl-server-test.html) `fix/medium/merged_tip` — selftests/sched: Add a core-sched forced-idle DL server test
+- [sched-20261129-010](/lkm/2026/11/29/sched-20261129-010-sched-fix-dl-server-starvation-under-core-scheduling.html) `fix/high/merged_tip` — sched: Fix DL server starvation under core scheduling
+- [sched-20261129-012](/lkm/2026/11/29/sched-20261129-012-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
+- [sched-20261128-001](/lkm/2026/11/28/sched-20261128-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261127-018](/lkm/2026/11/27/sched-20261127-018-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261126-028](/lkm/2026/11/26/sched-20261126-028-sched-move-cpuhp-ap-sched-starting-to-post-stop-machine.html) `feature/none/under_review` — sched: Move CPUHP_AP_SCHED_STARTING to post stop_machine()
+- [sched-20261124-016](/lkm/2026/11/24/sched-20261124-016-sched-deadline-fix-forced-idle-charged-when-a-sibling-ends-i.html) `fix/high/under_review` — sched/deadline: Fix forced idle charged when a sibling ends it
+- [sched-20261123-002](/lkm/2026/11/23/sched-20261123-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261123-004](/lkm/2026/11/23/sched-20261123-004-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261123-009](/lkm/2026/11/23/sched-20261123-009-sched-ext-fix-two-gaps-in-dl-server-protection-against-rt-st.html) `fix/high/under_review` — sched_ext: Fix two gaps in dl_server protection against RT starvation
+- [sched-20261123-021](/lkm/2026/11/23/sched-20261123-021-sched-fix-dl-server-starvation-under-core-scheduling.html) `fix/high/merged_tip` — sched: Fix DL server starvation under core scheduling
 - [sched-20261121-001](/lkm/2026/11/21/sched-20261121-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261120-001](/lkm/2026/11/20/sched-20261120-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261120-002](/lkm/2026/11/20/sched-20261120-002-sched-deadline-first-bandwidth-accounting-fixes-and-selftest.html) `fix/critical/under_review` — sched/deadline: first bandwidth accounting fixes and selftests

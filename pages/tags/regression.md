@@ -2,9 +2,44 @@
 layout: default
 tag: "regression"
 title: "标签: regression"
-article_count: 68
+article_count: 103
 ---
 
+- [sched-20261217-002](/lkm/2026/12/17/sched-20261217-002-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/medium/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
+- [sched-20261217-009](/lkm/2026/12/17/sched-20261217-009-sched-ext-keep-the-pm-bypass-balanced-across-root-replacemen.html) `fix/medium/under_review` — sched_ext: Keep the PM bypass balanced across root replacement
+- [sched-20261217-016](/lkm/2026/12/17/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261217-025](/lkm/2026/12/17/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261217-027](/lkm/2026/12/17/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.html) `fix/medium/under_review` — sched/fair: Stop core-scheduled siblings trading rescheduling IPIs
+- [sched-20261216-019](/lkm/2026/12/16/sched-20261216-019-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261216-020](/lkm/2026/12/16/sched-20261216-020-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/high/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
+- [sched-20261216-023](/lkm/2026/12/16/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261215-006](/lkm/2026/12/15/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261214-004](/lkm/2026/12/14/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.html) `bug/high/under_review` — sched/rt: Do not account migrate-disabled tasks as pushable
+- [sched-20261213-001](/lkm/2026/12/13/sched-20261213-001-scheduler-fixes.html) `fix/high/merged_tip` — scheduler fixes
+- [sched-20261212-003](/lkm/2026/12/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261212-013](/lkm/2026/12/12/sched-20261212-013-scheduler-fixes.html) `fix/high/under_review` — scheduler fixes
+- [sched-20261210-006](/lkm/2026/12/10/sched-20261210-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261209-005](/lkm/2026/12/09/sched-20261209-005-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261208-010](/lkm/2026/12/08/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.html) `regression/high/merged_tip` — sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide pick
+- [sched-20261208-014](/lkm/2026/12/08/sched-20261208-014-sched-clock-potential-timestamp-inconsistency-during-sched-c.html) `bug/medium/under_review` — sched_clock: Potential timestamp inconsistency during sched_clock_poll() after resume
+- [sched-20261207-006](/lkm/2026/12/07/sched-20261207-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/merged_tip` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261207-016](/lkm/2026/12/07/sched-20261207-016-core-scheduling-latency-with-idle-load.html) `regression/medium/stalled` — core scheduling latency with idle load
+- [sched-20261204-010](/lkm/2026/12/04/sched-20261204-010-regression-sched-333238da9a19-makes-1-cpu-tcp-loopback-ping.html) `regression/high/stalled` — [REGRESSION] sched: 333238da9a19 makes 1-CPU TCP loopback ping-pong ~25% slower (lost wakeup preemption)
+- [sched-20261202-006](/lkm/2026/12/02/sched-20261202-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261202-012](/lkm/2026/12/02/sched-20261202-012-sched-fair-fix-removal-of-load-and-runnable-sums-on-32-bit.html) `bug/medium/under_review` — sched/fair: Fix removal of load and runnable sums on 32-bit
+- [sched-20261201-012](/lkm/2026/12/01/sched-20261201-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261130-012](/lkm/2026/11/30/sched-20261130-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261128-003](/lkm/2026/11/28/sched-20261128-003-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/critical/merged_tip` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261127-010](/lkm/2026/11/27/sched-20261127-010-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261127-011](/lkm/2026/11/27/sched-20261127-011-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.html) `fix/high/under_review` — sched/fair: Expand SIS_UTIL scan depth for small LLC system
+- [sched-20261126-006](/lkm/2026/11/26/sched-20261126-006-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.html) `regression/high/under_review` — sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261125-008](/lkm/2026/11/25/sched-20261125-008-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.html) `regression/high/under_review` — sched/fair: SIS_UTIL limit in select_idle_capacity() leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261124-016](/lkm/2026/11/24/sched-20261124-016-sched-deadline-fix-forced-idle-charged-when-a-sibling-ends-i.html) `fix/high/under_review` — sched/deadline: Fix forced idle charged when a sibling ends it
+- [sched-20261124-018](/lkm/2026/11/24/sched-20261124-018-regression-sched-fair-sis-util-limit-in-select-idle-capacity.html) `regression/high/under_review` — [REGRESSION] sched/fair: SIS_UTIL limit in select_idle_capacity()   leaves busy tasks on little CPUs while big CPUs are idle
+- [sched-20261123-001](/lkm/2026/11/23/sched-20261123-001-regression-6-12-117-soft-lockup-in-sched-balance-softirq-noh.html) `bug/high/under_review` — [REGRESSION] 6.12.117: soft lockup in sched_balance_softirq / _nohz_idle_balance on KVM guest without NUMA
+- [sched-20261123-006](/lkm/2026/11/23/sched-20261123-006-revert-sched-fair-add-sis-util-support-to-select-idle-capaci.html) `regression/high/under_review` — Revert "sched/fair: Add SIS_UTIL support to select_idle_capacity()"
+- [sched-20261123-010](/lkm/2026/11/23/sched-20261123-010-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.html) `fix/high/under_review` — sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+- [sched-20261123-011](/lkm/2026/11/23/sched-20261123-011-linus-master-sched-fair-486c3d06b9-stress-ng-switch-ops-per.html) `regression/high/under_review` — [linus:master] [sched/fair]  486c3d06b9: stress-ng.switch.ops_per_sec 33.3% regression
 - [sched-20261120-021](/lkm/2026/11/20/sched-20261120-021-sched-fair-avoid-transient-double-accounting-for-delayed-tas.html) `regression/high/under_review` — sched/fair: Avoid transient double accounting for delayed tasks
 - [sched-20261119-012](/lkm/2026/11/19/sched-20261119-012-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.html) `bug/high/under_review` — [BUG] sched: BUG() in select_fallback_rq() at boot with isolcpus=domain on the boot CPU and CONFIG_CPUSETS=n
 - [sched-20261119-013](/lkm/2026/11/19/sched-20261119-013-tip-sched-core-sched-fair-9e3fa63360-stress-ng-spawn-ops-per.html) `regression/high/under_review` — [tip:sched/core] [sched/fair]  9e3fa63360: stress-ng.spawn.ops_per_sec 12.8% regression

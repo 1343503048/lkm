@@ -2,9 +2,64 @@
 layout: default
 tag: "perf"
 title: "标签: perf"
-article_count: 63
+article_count: 118
 ---
 
+- [sched-20261217-001](/lkm/2026/12/17/sched-20261217-001-sched-fair-ignore-marginal-capacity-gaps-in-asym-idle-select.html) `fix/medium/under_review` — sched/fair: Ignore marginal capacity gaps in asym idle selection
+- [sched-20261217-002](/lkm/2026/12/17/sched-20261217-002-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/medium/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
+- [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261217-025](/lkm/2026/12/17/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261216-002](/lkm/2026/12/16/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261216-005](/lkm/2026/12/16/sched-20261216-005-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261216-009](/lkm/2026/12/16/sched-20261216-009-sched-psi-inline-psi-group-change.html) `feature/none/stalled` — sched/psi: Inline psi_group_change()
+- [sched-20261216-010](/lkm/2026/12/16/sched-20261216-010-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261216-011](/lkm/2026/12/16/sched-20261216-011-x86-sched-mm-speed-up-cpu-hotplug-on-large-systems.html) `feature/none/under_review` — x86, sched, mm: Speed up CPU hotplug on large systems
+- [sched-20261216-023](/lkm/2026/12/16/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261215-001](/lkm/2026/12/15/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261215-002](/lkm/2026/12/15/sched-20261215-002-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
+- [sched-20261215-006](/lkm/2026/12/15/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261215-012](/lkm/2026/12/15/sched-20261215-012-sched-psi-save-irq-accounting-a-trip-to-the-clock.html) `feature/none/under_review` — sched/psi: Save IRQ accounting a trip to the clock
+- [sched-20261215-013](/lkm/2026/12/15/sched-20261215-013-sched-psi-use-rq-clock-during-task-state-changes.html) `feature/none/stalled` — sched: psi: use rq_clock() during task state changes
+- [sched-20261214-001](/lkm/2026/12/14/sched-20261214-001-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261214-002](/lkm/2026/12/14/sched-20261214-002-sched-uclamp-use-wrappers-instead-of-open-coding-uclamp-flag.html) `bug/medium/under_review` — sched/uclamp: Use wrappers instead of open coding UCLAMP_FLAG_IDLE
+- [sched-20261214-006](/lkm/2026/12/14/sched-20261214-006-sched-psi-improve-performance-on-scheduler-hot-path.html) `feature/low/under_review` — sched/psi: Improve performance on scheduler hot path
+- [sched-20261214-008](/lkm/2026/12/14/sched-20261214-008-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/low/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+- [sched-20261214-014](/lkm/2026/12/14/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261213-001](/lkm/2026/12/13/sched-20261213-001-scheduler-fixes.html) `fix/high/merged_tip` — scheduler fixes
+- [sched-20261213-004](/lkm/2026/12/13/sched-20261213-004-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261212-002](/lkm/2026/12/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
+- [sched-20261212-003](/lkm/2026/12/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261212-006](/lkm/2026/12/12/sched-20261212-006-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261212-011](/lkm/2026/12/12/sched-20261212-011-sched-fair-always-clear-se-exec-start-when-migrated.html) `feature/medium/under_review` — sched/fair: Always clear se->exec_start when migrated
+- [sched-20261212-013](/lkm/2026/12/12/sched-20261212-013-scheduler-fixes.html) `fix/high/under_review` — scheduler fixes
+- [sched-20261211-013](/lkm/2026/12/11/sched-20261211-013-sched-fair-add-push-task-mechanism-for-fair.html) `feature/none/under_review` — sched/fair: Add push task mechanism for fair
+- [sched-20261210-007](/lkm/2026/12/10/sched-20261210-007-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261209-012](/lkm/2026/12/09/sched-20261209-012-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261208-001](/lkm/2026/12/08/sched-20261208-001-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/under_review` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261208-008](/lkm/2026/12/08/sched-20261208-008-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261208-010](/lkm/2026/12/08/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.html) `regression/high/merged_tip` — sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide pick
+- [sched-20261207-010](/lkm/2026/12/07/sched-20261207-010-sched-core-skip-empty-source-rqs-in-try-steal-cookie.html) `feature/none/merged_tip` — sched/core: Skip empty source rqs in try_steal_cookie()
+- [sched-20261207-021](/lkm/2026/12/07/sched-20261207-021-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/under_review` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261206-002](/lkm/2026/12/06/sched-20261206-002-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261206-004](/lkm/2026/12/06/sched-20261206-004-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/rfc` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261205-004](/lkm/2026/12/05/sched-20261205-004-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261205-013](/lkm/2026/12/05/sched-20261205-013-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.html) `feature/none/under_review` — sched/fair: Cut per-group work from sched domain rebuilds
+- [sched-20261204-015](/lkm/2026/12/04/sched-20261204-015-sched-ext-add-p-scx-bpf-data-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_data for O(1) task context lookup
+- [sched-20261203-004](/lkm/2026/12/03/sched-20261203-004-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261201-010](/lkm/2026/12/01/sched-20261201-010-sched-ext-add-p-scx-bpf-data-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_data for O(1) task context lookup
+- [sched-20261130-001](/lkm/2026/11/30/sched-20261130-001-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261130-002](/lkm/2026/11/30/sched-20261130-002-sched-fair-skip-pelt-on-config-smp.html) `feature/none/stalled` — sched/fair: Skip PELT on !CONFIG_SMP
+- [sched-20261129-005](/lkm/2026/11/29/sched-20261129-005-sched-uclamp-fix-dequeue-accounting-across-static-key-update.html) `fix/medium/under_review` — sched/uclamp: Fix dequeue accounting across static-key updates
+- [sched-20261129-006](/lkm/2026/11/29/sched-20261129-006-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261127-003](/lkm/2026/11/27/sched-20261127-003-sched-core-skip-empty-source-rqs-in-try-steal-cookie.html) `feature/none/under_review` — sched/core: Skip empty source rqs in try_steal_cookie()
+- [sched-20261126-002](/lkm/2026/11/26/sched-20261126-002-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.html) `fix/medium/under_review` — sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+- [sched-20261126-014](/lkm/2026/11/26/sched-20261126-014-sched-fair-extend-util-est-to-improve-rampup-time.html) `feature/none/under_review` — sched/fair: Extend util_est to improve rampup time
+- [sched-20261126-022](/lkm/2026/11/26/sched-20261126-022-sched-eevdf-decay-positive-lag-of-sleeping-entities.html) `feature/medium/under_review` — sched/eevdf: Decay positive lag of sleeping entities
+- [sched-20261126-026](/lkm/2026/11/26/sched-20261126-026-sched-cache-introduce-per-task-affinity-group-via-bpf-detect.html) `feature/none/rfc` — sched/cache: Introduce per-task affinity group via BPF detector
+- [sched-20261124-020](/lkm/2026/11/24/sched-20261124-020-sched-eevdf-decay-positive-lag-of-sleeping-entities.html) `feature/medium/under_review` — sched/eevdf: Decay positive lag of sleeping entities
+- [sched-20261124-022](/lkm/2026/11/24/sched-20261124-022-sched-numa-fix-scan-period-adaptation-and-candidate-node-dis.html) `fix/medium/under_review` — sched/numa: Fix scan period adaptation and candidate node distance
+- [sched-20261123-015](/lkm/2026/11/23/sched-20261123-015-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.html) `feature/none/under_review` — sched/fair: Cut per-group work from sched domain rebuilds
+- [sched-20261123-018](/lkm/2026/11/23/sched-20261123-018-sched-fair-skip-sched-domain-traversal-when-wake-affine-is-d.html) `fix/none/under_review` — sched/fair: Skip sched-domain traversal when wake affine is disabled
 - [sched-20261121-010](/lkm/2026/11/21/sched-20261121-010-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.html) `feature/none/under_review` — sched/fair: Cut per-group work from sched domain rebuilds
 - [sched-20261118-009](/lkm/2026/11/18/sched-20261118-009-sched-pelt-skip-redundant-decay-and-divisions-when-sched-avg.html) `feature/none/under_review` — sched/pelt: Skip redundant decay and divisions when sched_avg is zero
 - [sched-20261118-017](/lkm/2026/11/18/sched-20261118-017-sched-cache-reduce-the-overhead-of-task-cache-work-by-only-s.html) `feature/none/merged_tip` — sched/cache: Reduce the overhead of task_cache_work by only scan the visisted cpus

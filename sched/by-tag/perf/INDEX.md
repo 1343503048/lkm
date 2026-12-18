@@ -1,7 +1,62 @@
 # tag: perf
 
-共 63 篇
+共 118 篇
 
+- [sched-20261217-025](../../2026/12/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-002](../../2026/12/sched-20261217-002-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.md) `fix/medium/under_review` — Usama Arif 的补丁在 !SMT 的非对称容量（asym capacity）系统上利用 idle hint 绕过 `SIS_UTIL` 扫描截断，恢复高负载下大量被拒绝的 idle CPU 扫描（来自 `61ea17a63719` 引入的 wakeup 路径回归）。今日 Andrea Righi 与 Arnav Aghav 分别给出 Vera/Grace 的详细对比与生产数据：补丁显著提高
+- [sched-20261217-001](../../2026/12/sched-20261217-001-sched-fair-ignore-marginal-capacity-gaps-in-asym-idle-select.md) `fix/medium/under_review` — Andrea Righi 的单补丁修非对称 CPU 容量（asym capacity）系统上 `util_fits_cpu()` 的 ~20% 余量过于严格导致高利用率任务在任何 CPU 上都不 fit、每次唤醒都退化到全 domain 扫描的问题：当没有 CPU 比当前 CPU「明显更大」（`capacity_greater()`，约 5% 迁移余量）时即视为 fit。今日收到 Usama Ar
+- [sched-20261216-023](../../2026/12/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-011](../../2026/12/sched-20261216-011-x86-sched-mm-speed-up-cpu-hotplug-on-large-systems.md) `feature/under_review` — 跨 x86/sched/mm 的 8 补丁系列 [PATCH v2 0/8] 加速大系统 CPU hotplug/调度域构建；Saurabh Singh Sengar 本日回帖给出启动测试：Hyper-V 640 vCPU（AMD EPYC 9965，10 NUMA 节点）上 patches 5-7 把 `sched_init_smp()` 从 85 ms 降到 35 ms（3 次 boot 均值
+- [sched-20261216-010](../../2026/12/sched-20261216-010-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-009](../../2026/12/sched-20261216-009-sched-psi-inline-psi-group-change.md) `feature/stalled` — Chris Down 的 3 补丁系列 patch 3/3 尝试把 `psi_group_change()` 内联，以降低唤醒/切换热路径的函数调用开销。Johannes Weiner 质疑原测试不能代表真实场景（未覆盖 L1i eviction 等效应）；Chris 补测在每个任务交接前执行 256K 其他代码冲刷 L1i 后仍看到收益（1621 ns→1550 ns/handoff；无额外代码
+- [sched-20261216-005](../../2026/12/sched-20261216-005-sched-fair-add-push-task-mechanism-for-fair.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-002](../../2026/12/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-013](../../2026/12/sched-20261215-013-sched-psi-use-rq-clock-during-task-state-changes.md) `feature/stalled` — 这是一个 2026-01-14 发出后长期没有进展的 PSI 优化补丁系列（`[PATCH resend 2/2]`，2 补丁）：把 `psi_task_change()`/`psi_task_switch()` 里读取的 `cpu_clock()` 换成 `rq_clock()`，以降低每次任务状态变化与上下文切换的时钟读取开销。今天 Chris Down 在列表中追问「Any plan to 
+- [sched-20261215-012](../../2026/12/sched-20261215-012-sched-psi-save-irq-accounting-a-trip-to-the-clock.md) `feature/under_review` — Chris Down 的 3 补丁 PSI 性能优化系列（`[PATCH 1/3]` 至 `[PATCH 3/3]`）：① `psi_account_irqtime()` 去掉每次 tick/上下文切换里的 `cpu_clock()` 读取与 `record_times()` 调用（IRQ delta 本就直接进入 `PSI_IRQ_FULL`，剩余时间由 `get_recent_times()`
+- [sched-20261215-006](../../2026/12/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-002](../../2026/12/sched-20261215-002-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261215-001](../../2026/12/sched-20261215-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-014](../../2026/12/sched-20261214-014-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-008](../../2026/12/sched-20261214-008-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-006](../../2026/12/sched-20261214-006-sched-psi-improve-performance-on-scheduler-hot-path.md) `feature/low/under_review` — Chris Down 发出 3 补丁系列（v1，2026-12-14）削减 PSI 在调度器热路径上的开销：① `psi_account_irqtime()` 不再每次读 clock 并逐层调用 `record_times()`；② 调整 `struct psi_group` 布局，把调度器读取的 `parent`/`pcpu`/`enabled`/`rtpoll_states` 与 `avgs_
+- [sched-20261214-002](../../2026/12/sched-20261214-002-sched-uclamp-use-wrappers-instead-of-open-coding-uclamp-flag.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-001](../../2026/12/sched-20261214-001-sched-fair-always-clear-se-exec-start-when-migrated.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261213-004](../../2026/12/sched-20261213-004-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261213-001](../../2026/12/sched-20261213-001-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-013](../../2026/12/sched-20261212-013-scheduler-fixes.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-011](../../2026/12/sched-20261212-011-sched-fair-always-clear-se-exec-start-when-migrated.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-006](../../2026/12/sched-20261212-006-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-003](../../2026/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-002](../../2026/12/sched-20261212-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-013](../../2026/12/sched-20261211-013-sched-fair-add-push-task-mechanism-for-fair.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-007](../../2026/12/sched-20261210-007-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-012](../../2026/12/sched-20261209-012-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-010](../../2026/12/sched-20261208-010-sched-core-use-root-cfs-rq-to-track-zero-vruntime-fi-for-cor.md) `regression/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-008](../../2026/12/sched-20261208-008-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-001](../../2026/12/sched-20261208-001-sched-numa-placement-signal-for-memory-that-numa-balancing-c.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-021](../../2026/12/sched-20261207-021-sched-numa-placement-signal-for-memory-that-numa-balancing-c.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-010](../../2026/12/sched-20261207-010-sched-core-skip-empty-source-rqs-in-try-steal-cookie.md) `feature/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261206-004](../../2026/12/sched-20261206-004-sched-numa-placement-signal-for-memory-that-numa-balancing-c.md) `feature/rfc` — Qiliang Yuan 的 8 补丁 RFC 系列为 NUMA balancing 增加「内存无法迁移」的放置信号：对 DMA pinned folio、hugetlb 与 DAX 内存，`task_numa_work()` 不再靠 hinting fault，而是直接采样其 accessed bits（patches 1–4，含 secondary MMU 测试），并在任务级统计「大多数 fa
+- [sched-20261206-002](../../2026/12/sched-20261206-002-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-013](../../2026/12/sched-20261205-013-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-004](../../2026/12/sched-20261205-004-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-015](../../2026/12/sched-20261204-015-sched-ext-add-p-scx-bpf-data-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-004](../../2026/12/sched-20261203-004-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-010](../../2026/12/sched-20261201-010-sched-ext-add-p-scx-bpf-data-for-o-1-task-context-lookup.md) `feature/under_review` — Changwoo Min 的 5 补丁系列为 sched_ext 增加 `p->scx.bpf_data`（opaque u64，由任务所属调度器通过 `scx_bpf_task_set_data()` 设置，通常是 task context 的 arena 指针），任意 BPF 程序（含 tracing）可用一次普通 load 读取，替代每次回调中的 `bpf_task_storage_get(
+- [sched-20261130-002](../../2026/11/sched-20261130-002-sched-fair-skip-pelt-on-config-smp.md) `feature/stalled` — Mehmet Fide 的 RFC 单补丁希望在 `CONFIG_SMP=n` 内核上重新跳过 fair class 的 PELT 更新（`update_load_avg()`、`{attach,detach,remove}_entity_load_avg()`、`util_est_{enqueue,dequeue}()` 等），理由是自 `cac5cefbade9 ("sched/smp: Ma
+- [sched-20261130-001](../../2026/11/sched-20261130-001-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-006](../../2026/11/sched-20261129-006-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-005](../../2026/11/sched-20261129-005-sched-uclamp-fix-dequeue-accounting-across-static-key-update.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-003](../../2026/11/sched-20261127-003-sched-core-skip-empty-source-rqs-in-try-steal-cookie.md) `feature/under_review` — Kuba Piecuch 发单补丁优化 core scheduling 的 forced-idle 负载均衡：`try_steal_cookie()` 在 `src->core_tree` 为空时仍会关中断并 `double_rq_lock()`，大机器上一轮 forced-idle balance 会有大量无意义的 IRQ-off 锁竞争；补丁在关中断与加锁前用 `data_race(RB_EM
+- [sched-20261126-026](../../2026/11/sched-20261126-026-sched-cache-introduce-per-task-affinity-group-via-bpf-detect.md) `feature/rfc` — Luo Gengkun 发 RFC 系列（7 补丁），提出把 cache-aware scheduling 的分组单位从「mm（地址空间）」扩展为独立对象——**per-task affinity group**，由 BPF 程序根据 IPC（pipe/socket/共享内存等）提交「某两个任务在通信」的 hint，从而让不共享 mm 的通信双方也能落在同一 LLC。设计要点：patches 1-
+- [sched-20261126-022](../../2026/11/sched-20261126-022-sched-eevdf-decay-positive-lag-of-sleeping-entities.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-014](../../2026/11/sched-20261126-014-sched-fair-extend-util-est-to-improve-rampup-time.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-002](../../2026/11/sched-20261126-002-sched-uclamp-fix-race-condition-leading-to-imbalanced-uclamp.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-022](../../2026/11/sched-20261124-022-sched-numa-fix-scan-period-adaptation-and-candidate-node-dis.md) `fix/medium/under_review` — Herman Semenoff 发单补丁修两处 NUMA balancing 逻辑缺陷：① `update_task_scan_period()` 中自 `37ec97deb3a8`（"sched/numa: Slow down scan rate if shared faults dominate"）起，`ps_ratio`（private/(private+shared)）与 `lr_rati
+- [sched-20261124-020](../../2026/11/sched-20261124-020-sched-eevdf-decay-positive-lag-of-sleeping-entities.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-018](../../2026/11/sched-20261123-018-sched-fair-skip-sched-domain-traversal-when-wake-affine-is-d.md) `fix/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-015](../../2026/11/sched-20261123-015-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261121-010](../../2026/11/sched-20261121-010-sched-fair-cut-per-group-work-from-sched-domain-rebuilds.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261118-020](../../2026/11/sched-20261118-020-sched-fair-avoid-redundant-updates-for-unchanged-defa.md) `feature/merged_tip` — Chengfeng Lin 的性能优化**今日合入 tip/sched/core**（commit `9dc6cae4904f`，Committer Peter Zijlstra）：`_sched_setscheduler()` 对使用默认 slice 的 fair 任务，此前 `attr.sched_runtime=0` 与 `se.slice` 直接比较恒不相等，导致一个「参数未变的 `sch
 - [sched-20261118-017](../../2026/11/sched-20261118-017-sched-cache-reduce-the-overhead-of-task-cache-work-by-only-s.md) `feature/merged_tip` — Luo Gengkun（华为）的 `task_cache_work()` 开销优化**今日被合入 tip/sched/core**（commit `953f9fc86e54`，Committer Peter Zijlstra）：用 `visited_cpus` 追踪已访问 CPU 并按 `llc_epoch_affinity_timeout` 淘汰，避免多 NUMA 系统上扫描全量 CPU，随之删

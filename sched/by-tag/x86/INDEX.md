@@ -1,7 +1,20 @@
 # tag: x86
 
-共 36 篇
+共 49 篇
 
+- [sched-20261217-011](../../2026/12/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.md) `bug/high/under_review` — samera liu 报告一个 x86-64 KVM host 上 `task_numa_group()` 的 general protection fault：在基于 Linux 6.6 的 vendor 内核（下行含 DAMOS migration 实现）上，把 `kernel.numa_balancing` 从 3 改为 1（关闭 memory tiering）时，两个仍生效的 DAMOS 
+- [sched-20261216-011](../../2026/12/sched-20261216-011-x86-sched-mm-speed-up-cpu-hotplug-on-large-systems.md) `feature/under_review` — 跨 x86/sched/mm 的 8 补丁系列 [PATCH v2 0/8] 加速大系统 CPU hotplug/调度域构建；Saurabh Singh Sengar 本日回帖给出启动测试：Hyper-V 640 vCPU（AMD EPYC 9965，10 NUMA 节点）上 patches 5-7 把 `sched_init_smp()` 从 85 ms 降到 35 ms（3 次 boot 均值
+- [sched-20261215-008](../../2026/12/sched-20261215-008-sched-cputime-account-the-whole-tick-to-the-task-it-hits.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-015](../../2026/12/sched-20261214-015-sched-cputime-account-the-whole-tick-to-the-task-it-hits.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-004](../../2026/12/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-008](../../2026/12/sched-20261212-008-sched-cputime-account-the-whole-tick-to-the-task-it-hits.md) `fix/medium/rfc` — Keisuke Nishimura 的 RFC 2 补丁系列（patch 1/2 `sched/cputime: Account the whole tick to the task it hits`）试图把 tick 记账改为「整个 tick 都记到被 tick 命中的任务上」，同时避免 idle/irqtime overlap 被重复计入。今日 Stian Halseth 回帖给出 **spa
+- [sched-20261209-006](../../2026/12/sched-20261209-006-x86-kvmclock-preserve-the-scheduler-clock-across-hibernation.md) `fix/medium/under_review` — Brian Cosgrove 发单补丁修复 KVM guest 从 hibernation 恢复后 scheduler clock 回退/停滞的问题：新 VM 中 KVM 时钟接近 0，guest 恢复时重新注册 clock page 却沿用 boot 时的 `kvm_sched_clock_offset`，导致 `kvm_sched_clock_read()` 从休眠前的 23.725s 跌回 
+- [sched-20261207-004](../../2026/12/sched-20261207-004-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-012](../../2026/12/sched-20261205-012-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/rfc` — Ahmed Abdelraoof 发 4 补丁 RFC（base `74ce3843347b`），把 core scheduling 的隔离单位从硬编码的 SMT sibling 集合泛化为可配置隔离单元，并新增 x86 上的 cluster 单元（共享同一 L2 的 CPU 集合），以缓解无 SMT 但多核共享 L2 处理器上的跨核缓存侧信道。**Peter Zijlstra 回复质疑动机**：
+- [sched-20261204-009](../../2026/12/sched-20261204-009-sched-core-core-scheduling-beyond-smt-siblings.md) `feature/under_review` — Ahmed Abdelraoof（补丁作者含 Anselm Busse，Amazon）发 4 补丁系列，把 core scheduling 的隔离单元从写死的 `cpu_smt_mask()` 泛化为可配置的 `sched_core_isolation_mask()`，并新增 `cluster` 单元（x86 上是共享 L2 的那组 CPU），以覆盖「两个 core 共享 L2 但无 SMT」处理
+- [sched-20261203-008](../../2026/12/sched-20261203-008-sched-core-keep-offline-cpus-out-of-core-wide-selections.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-013](../../2026/12/sched-20261201-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-013](../../2026/11/sched-20261129-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
 - [sched-20261112-020](../../2026/11/sched-20261112-020-sched-itmt-delay-dequeue-woken-task-waits-1-ms-behind-anothe.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261105-011](../../2026/11/sched-20261105-011-sched-itmt-delay-dequeue-woken-task-waits-1-ms-behind-anothe.md) `bug/medium/under_review` — Francesco Nigro 报告的 bug：在启用 ITMT（Intel Turbo Boost Max 3.0，非对称算力）+ DELAY_DEQUEUE 的环境里，被唤醒任务会在首选 CPU 上等约 1ms 落在另一任务之后，即便允许的其它 CPU 全部空闲。K Prateek Nayak（AMD）初步定位为 idle 平衡器把 delayed 任务迁到首选 CPU、与同一 CPU 上并发
 - [sched-20261102-027](../../2026/11/sched-20261102-027-sched-convert-paravirt-steal-to-new-static-key-apis.md) `fix/merged_tip` — Hongyan Xia 的 paravirt_steal 静态 key API 迁移补丁（RESEND 单补丁，亦为「Remove deprecated static key API in scheduler code」0/3 系列的 2/3）已被 Peter Zijlstra 收取，commit `a5576ebce920` 进 riscv/linux.git（fixes）。这是跨月的静态 ke

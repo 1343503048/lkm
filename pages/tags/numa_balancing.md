@@ -2,9 +2,40 @@
 layout: default
 tag: "numa_balancing"
 title: "标签: numa_balancing"
-article_count: 84
+article_count: 115
 ---
 
+- [sched-20261217-011](/lkm/2026/12/17/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.html) `bug/high/under_review` — [BUG] sched/numa: GPF in task_numa_group after disabling memory tiering
+- [sched-20261217-025](/lkm/2026/12/17/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261216-016](/lkm/2026/12/16/sched-20261216-016-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
+- [sched-20261216-023](/lkm/2026/12/16/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261215-006](/lkm/2026/12/15/sched-20261215-006-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
+- [sched-20261215-016](/lkm/2026/12/15/sched-20261215-016-sched-numa-score-alternate-nodes-with-their-own-distance.html) `fix/medium/under_review` — sched/numa: Score alternate nodes with their own distance
+- [sched-20261212-003](/lkm/2026/12/12/sched-20261212-003-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261211-001](/lkm/2026/12/11/sched-20261211-001-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
+- [sched-20261211-008](/lkm/2026/12/11/sched-20261211-008-mm-memory-tiers-move-pgdat-free-space-enough-out-of-the-sche.html) `feature/none/rfc` — mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+- [sched-20261211-011](/lkm/2026/12/11/sched-20261211-011-sched-numa-restrict-numa-migration-targets-to-common-memory.html) `fix/low/under_review` — sched/numa: restrict NUMA migration targets to common memory
+- [sched-20261210-004](/lkm/2026/12/10/sched-20261210-004-sched-numa-stop-vma-scan-filters-from-gating-promotion.html) `fix/high/under_review` — sched/numa: stop VMA scan filters from gating promotion
+- [sched-20261210-014](/lkm/2026/12/10/sched-20261210-014-mm-memory-tiers-move-pgdat-free-space-enough-out-of-the-sche.html) `discussion/none/superseded` — mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+- [sched-20261208-001](/lkm/2026/12/08/sched-20261208-001-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/under_review` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261208-005](/lkm/2026/12/08/sched-20261208-005-sched-cahce-document-cache-aware-scheduling.html) `feature/none/under_review` — sched/cahce: Document cache aware scheduling
+- [sched-20261208-017](/lkm/2026/12/08/sched-20261208-017-sched-numa-don-t-act-on-stale-numa-placement-state.html) `fix/medium/merged_tip` — sched/numa: Don't act on stale NUMA placement state
+- [sched-20261207-015](/lkm/2026/12/07/sched-20261207-015-sched-numa-don-t-act-on-stale-numa-placement-state.html) `fix/medium/under_review` — sched/numa: Don't act on stale NUMA placement state
+- [sched-20261207-021](/lkm/2026/12/07/sched-20261207-021-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/under_review` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261206-004](/lkm/2026/12/06/sched-20261206-004-sched-numa-placement-signal-for-memory-that-numa-balancing-c.html) `feature/none/rfc` — sched/numa: Placement signal for memory that NUMA balancing cannot migrate
+- [sched-20261202-004](/lkm/2026/12/02/sched-20261202-004-documentation-scheduler-add-cache-aware-scheduling-documenta.html) `feature/none/under_review` — Documentation/scheduler: Add cache aware scheduling documentation
+- [sched-20261201-013](/lkm/2026/12/01/sched-20261201-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.html) `feature/none/rfc` — sched/topology: Add llc_to_node() to translate LLC ID to NUMA node
+- [sched-20261201-016](/lkm/2026/12/01/sched-20261201-016-mm-memory-tiers-move-pgdat-free-space-enough-out-of-the-sche.html) `feature/none/rfc` — mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+- [sched-20261130-008](/lkm/2026/11/30/sched-20261130-008-sched-fair-initialize-rss-directly-in-task-nr-scan-windows.html) `feature/none/under_review` — sched/fair: Initialize rss directly in task_nr_scan_windows()
+- [sched-20261129-013](/lkm/2026/11/29/sched-20261129-013-sched-topology-add-llc-to-node-to-translate-llc-id-to-numa-n.html) `feature/none/rfc` — sched/topology: Add llc_to_node() to translate LLC ID to NUMA node
+- [sched-20261128-011](/lkm/2026/11/28/sched-20261128-011-sched-numa-bound-cpuset-trace-masks-by-nr-node-ids.html) `fix/low/under_review` — sched/numa: bound cpuset trace masks by nr_node_ids
+- [sched-20261127-012](/lkm/2026/11/27/sched-20261127-012-sched-fair-reorder-variable-reads-in-get-scan-cpumasks.html) `discussion/none/under_review` — sched/fair: Reorder variable reads in get_scan_cpumasks()
+- [sched-20261126-018](/lkm/2026/11/26/sched-20261126-018-sched-topology-count-llcs-per-node-from-the-sched-groups.html) `fix/medium/under_review` — sched/topology: Count LLCs per node from the sched groups
+- [sched-20261125-012](/lkm/2026/11/25/sched-20261125-012-sched-numa-only-pick-a-fair-task-as-a-swap-partner.html) `fix/medium/under_review` — sched/numa: Only pick a fair task as a swap partner
+- [sched-20261125-014](/lkm/2026/11/25/sched-20261125-014-sched-cache-enable-llc-aggregation-above-the-first-numa-leve.html) `feature/none/under_review` — sched/cache: Enable LLC aggregation above the first NUMA level
+- [sched-20261125-026](/lkm/2026/11/25/sched-20261125-026-sched-topology-count-llcs-per-node-from-the-sched-groups.html) `fix/medium/under_review` — sched/topology: Count LLCs per node from the sched groups
+- [sched-20261124-012](/lkm/2026/11/24/sched-20261124-012-sched-numa-don-t-act-on-stale-numa-placement-state.html) `fix/medium/under_review` — sched/numa: Don't act on stale NUMA placement state
+- [sched-20261124-022](/lkm/2026/11/24/sched-20261124-022-sched-numa-fix-scan-period-adaptation-and-candidate-node-dis.html) `fix/medium/under_review` — sched/numa: Fix scan period adaptation and candidate node distance
 - [sched-20261121-013](/lkm/2026/11/21/sched-20261121-013-sched-numa-restrict-numa-migration-targets-to-common-memory.html) `fix/low/under_review` — sched/numa: restrict NUMA migration targets to common memory
 - [sched-20261118-011](/lkm/2026/11/18/sched-20261118-011-sched-topology-add-new-kernel-parameter-to-tune-numa-do.html) `feature/none/under_review` — sched/topology: Add new kernel parameter to tune NUMA domain flags
 - [sched-20261118-017](/lkm/2026/11/18/sched-20261118-017-sched-cache-reduce-the-overhead-of-task-cache-work-by-only-s.html) `feature/none/merged_tip` — sched/cache: Reduce the overhead of task_cache_work by only scan the visisted cpus

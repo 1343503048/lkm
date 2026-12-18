@@ -1,7 +1,18 @@
 # tag: idle
 
-共 103 篇
+共 114 篇
 
+- [sched-20261214-010](../../2026/12/sched-20261214-010-sched-cputime-account-iowait-vtime-before-iowait-tasks-are-w.md) `bug/medium/under_review` — Keisuke Nishimura 发出单补丁修 vtime 记账下 iowait 时间几乎全丢的 bug：iowait/idle cputime 在 idle 状态结束时才记账，但此时被唤醒的 iowait 任务已先递减 `rq->nr_iowait`，导致判定为 idle 而非 iowait。修复在 IRQ 入口（`irq_enter_rcu()` 检测到 idle 任务被中断时）与 `do_
+- [sched-20261213-003](../../2026/12/sched-20261213-003-sched-idle-avoid-32-bit-overflow-in-cpuidle-idle-call.md) `bug/medium/under_review` — Jingyi Sun 发单补丁修复 `cpuidle_idle_call()` 在 32 位架构上的有符号 32 位乘法溢出：`cpu_wakeup_latency_qos_limit()` 返回微秒级 s32 值、`NSEC_PER_USEC` 为 `1000L`，当 wakeup latency QoS 限制超过 2147483 us（约 2.15 s）——包括默认值 `PM_QOS_CPU_
+- [sched-20261208-013](../../2026/12/sched-20261208-013-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-011](../../2026/12/sched-20261207-011-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-011](../../2026/12/sched-20261205-011-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.md) `fix/medium/stalled` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-009](../../2026/12/sched-20261205-009-sched-idle-don-t-handle-polling-idle-as-dynticks-idle.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-007](../../2026/12/sched-20261204-007-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.md) `fix/medium/stalled` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-004](../../2026/12/sched-20261204-004-sched-idle-document-stop-tick-parameter.md) `fix/low/under_review` — Robin Müller 发出单行文档修复：`cpuidle_idle_call()` 新增的 `stop_tick` 参数没有写进 kernel-doc 注释，导致 `scripts/kernel-doc` 报 warning；补上一行 `@stop_tick` 说明。纯文档/告警修复，v1 刚发出、暂无 review。
+- [sched-20261127-002](../../2026/11/sched-20261127-002-sched-fair-don-t-pick-recent-used-cpu-if-it-has-no-sched-dom.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-023](../../2026/11/sched-20261125-023-sched-fair-don-t-let-task-tick-fair-ipi-isolated-cpus.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-022](../../2026/11/sched-20261123-022-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-006](../../2026/11/sched-20261120-006-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.md) `fix/medium/under_review` — Hang Zhengyang 发 2 补丁系列（sched_ext/for-7.5）：sched_ext 默认 idle CPU 选择会把 sync wakee 放到 waker 所在 CPU，即使 waker 是仍在运行的 RT/DL 任务——wakee 在其它 CPU 都空闲时被迫等待（实测最长 1.5s）。patch 1 对更高 class 的 waker 停止该捷径，patch 2 加 s
 - [sched-20261120-005](../../2026/11/sched-20261120-005-sched-fair-don-t-let-task-tick-cache-ipi-dyntick-cpus.md) `fix/low/under_review` — Valentin Schneider 发单补丁：在 NOHZ_FULL / isolcpus 场景下，housekeeping CPU 周期性地替 dyntick CPU 跑 `sched_tick_remote()`，从而触发 `task_tick_cache()` 的 `task_work_add()` 把纯用户态任务 IPI 踢出 userspace。补丁让 `task_tick_cache
 - [sched-20261118-027](../../2026/11/sched-20261118-027-cpuidle-do-not-reinstall-the-idle-handler-while-paused.md) `fix/high/under_review` — Wondertan 修复 ACPI 平台冬眠（hibernation）间歇性挂死：PM core 在系统级切换时暂停 cpuidle，但 `acpi_soft_cpu_online()` 里 `acpi_processor_hotplug()` 会用 `cpuidle_resume_and_unlock()` 无条件重装 idle handler，导致第一颗 secondary CPU 上线后 c

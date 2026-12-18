@@ -2,9 +2,22 @@
 layout: default
 tag: "sched_debug"
 title: "标签: sched_debug"
-article_count: 82
+article_count: 95
 ---
 
+- [sched-20261217-004](/lkm/2026/12/17/sched-20261217-004-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.html) `fix/none/under_review` — sched: Replace nr_pinned offset hack with a dedicated per-CPU counter
+- [sched-20261217-007](/lkm/2026/12/17/sched-20261217-007-sched-add-support-for-long-task-name.html) `feature/none/under_review` — sched: Add support for long task name
+- [sched-20261216-022](/lkm/2026/12/16/sched-20261216-022-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.html) `fix/none/under_review` — sched: Replace nr_pinned offset hack with a dedicated per-CPU counter
+- [sched-20261210-011](/lkm/2026/12/10/sched-20261210-011-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.html) `fix/medium/under_review` — sched: Fix the sysrq-n resets and the rt/dl wait statistics
+- [sched-20261206-001](/lkm/2026/12/06/sched-20261206-001-sched-add-support-for-long-task-name.html) `feature/low/under_review` — sched: Add support for long task name
+- [sched-20261202-015](/lkm/2026/12/02/sched-20261202-015-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.html) `fix/none/under_review` — sched: Replace nr_pinned offset hack with a dedicated per-CPU counter
+- [sched-20261130-009](/lkm/2026/11/30/sched-20261130-009-sched-debug-drop-the-suffix-from-truncated-group-paths.html) `fix/low/under_review` — sched/debug: Drop the "..." suffix from truncated group paths
+- [sched-20261129-008](/lkm/2026/11/29/sched-20261129-008-sched-debug-mark-a-truncated-group-path-at-the-start.html) `fix/low/under_review` — sched/debug: Mark a truncated group path at the start
+- [sched-20261126-020](/lkm/2026/11/26/sched-20261126-020-sched-preempt-check-preempt-counts-in-notrace-helpers.html) `fix/low/under_review` — sched/preempt: Check preempt counts in notrace helpers
+- [sched-20261126-025](/lkm/2026/11/26/sched-20261126-025-sched-add-task-enqueue-dequeue-trace-points.html) `feature/none/under_review` — sched: Add task enqueue/dequeue trace points
+- [sched-20261124-004](/lkm/2026/11/24/sched-20261124-004-rust-bindgen-preserve-sched-statistics-alignment.html) `fix/medium/under_review` — rust: bindgen: Preserve sched_statistics alignment
+- [sched-20261123-007](/lkm/2026/11/23/sched-20261123-007-sched-ext-fix-and-tighten-rcu-usage-in-kfuncs.html) `fix/low/under_review` — sched_ext: Fix and tighten RCU usage in kfuncs
+- [sched-20261123-008](/lkm/2026/11/23/sched-20261123-008-sched-ext-don-t-allow-unlocked-kfuncs-from-ops-dump-and-ops.html) `fix/medium/under_review` — sched_ext: Don't allow unlocked kfuncs from ops.dump() and ops.init_cids()
 - [sched-20261121-005](/lkm/2026/11/21/sched-20261121-005-tracing-sched-add-irq-preemption-lifecycle-tracepoints.html) `discussion/none/rfc` — tracing/sched: Add IRQ preemption lifecycle tracepoints
 - [sched-20261121-014](/lkm/2026/11/21/sched-20261121-014-rust-bindgen-preserve-sched-statistics-alignment.html) `fix/medium/under_review` — rust: bindgen: Preserve sched_statistics alignment
 - [sched-20261120-012](/lkm/2026/11/20/sched-20261120-012-rust-bindgen-preserve-sched-statistics-alignment.html) `fix/medium/under_review` — rust: bindgen: Preserve sched_statistics alignment

@@ -1,7 +1,30 @@
 # tag: crash
 
-共 52 篇
+共 75 篇
 
+- [sched-20261217-011](../../2026/12/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.md) `bug/high/under_review` — samera liu 报告一个 x86-64 KVM host 上 `task_numa_group()` 的 general protection fault：在基于 Linux 6.6 的 vendor 内核（下行含 DAMOS migration 实现）上，把 `kernel.numa_balancing` 从 3 改为 1（关闭 memory tiering）时，两个仍生效的 DAMOS 
+- [sched-20261214-011](../../2026/12/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-012](../../2026/12/sched-20261211-012-sched-rt-fix-lost-rt-group-entity-on-enqueue-restore.md) `fix/high/under_review` — Karl Mehltretter 发单补丁修复 `CONFIG_RT_GROUP_SCHED` 下一个导致 `pick_next_rt_entity()` 命中 `BUG_ON` 的缺陷：当 PI-boosted 任务在 throttled 的 RT group 中被 requeue 且没有 `DEQUEUE_MOVE` 时，dequeue 会把 `rt_nr_boosted` 降为 0 并把 t
+- [sched-20261208-002](../../2026/12/sched-20261208-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-009](../../2026/12/sched-20261207-009-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-005](../../2026/12/sched-20261204-005-sched-ext-don-t-skip-none-tasks-in-sched-ext-dead.md) `fix/high/merged_tip` — Chris Mason 修 sched_ext 的一处 use-after-free：`sched_ext_dead()` 对处于 `SCX_TASK_NONE` 的任务直接跳过，而 `scx_fail_parent()`→`scx_punt_task()` 会留下一个 `p->scx.sched` 仍指向父调度器的 NONE 任务，父 `scx_sched` 被 RCU 释放后仍被解引用。v1 
+- [sched-20261202-010](../../2026/12/sched-20261202-010-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.md) `bug/high/superseded` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-003](../../2026/12/sched-20261202-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-002](../../2026/12/sched-20261201-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-011](../../2026/11/sched-20261130-011-sched-ext-fix-kernel-oob-memory-read-in-scx-bpf-x-bstr-kfunc.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-006](../../2026/11/sched-20261130-006-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-011](../../2026/11/sched-20261129-011-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-009](../../2026/11/sched-20261129-009-sched-ext-fix-kernel-oob-memory-read-in-scx-bpf-x-bstr-kfunc.md) `fix/medium/under_review` — Masoud Aghasi 发 `sched_ext/for-7.4-fixes` 单补丁修 `scx_bpf_exit_bstr()`、`scx_bpf_error_bstr()`、`scx_bpf_dump_bstr()`、`scx_bpf_sub_kill_bstr()` 的 `fmt` 参数越界读：这些 kfunc 的 `fmt` 定义为动态字符串指针、长度任意，会在 `bpf_bprin
+- [sched-20261129-003](../../2026/11/sched-20261129-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-009](../../2026/11/sched-20261128-009-sched-membarrier-fix-stale-runqueue-state-after-a-lazy-mm-sw.md) `bug/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-003](../../2026/11/sched-20261128-003-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-017](../../2026/11/sched-20261127-017-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.md) `fix/critical/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-023](../../2026/11/sched-20261126-023-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.md) `bug/high/under_review` — Elkin Cruz 发单补丁修 `__sched_setscheduler()` 在原子上下文里锁 mutex 的问题：Magic SysRq-N 触发 `normalize_rt_tasks()` 时持 `read_lock(&tasklist_lock)`（原子上下文）调用 `__sched_setscheduler(p, &attr, false, false)` 且 `pi == fal
+- [sched-20261126-007](../../2026/11/sched-20261126-007-sched-ext-fix-ops-state-and-ops-dequeue-locking-in-dispatch.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-001](../../2026/11/sched-20261126-001-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-027](../../2026/11/sched-20261125-027-sched-fair-fix-h-nr-runnable-leak-in-dequeue-hierarchy.md) `fix/critical/under_review` — Prabhakar Mahadev Lad 的补丁修 `dequeue_hierarchy()` 中 `h_nr_runnable` 计数泄漏。Vlad Poenaru 当日报告该泄漏在 Meta 的 v7.4-rc4 基线内核上可导致机器崩溃：176-CPU x86_64 机器跑 1 小时 stress-ng soak，16 台里 15 台触发 `Oops: divide error`（`RIP
+- [sched-20261123-020](../../2026/11/sched-20261123-020-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-016](../../2026/11/sched-20261123-016-sched-autogroup-fix-task-group-use-after-free-when-fork-race.md) `fix/high/under_review` — Henry Martin 发单补丁修复 autogroup 的 task_group use-after-free：`sched_cgroup_fork()` 在未持 `->siglock`、且新线程尚未链入 `signal->thread_head` 前读取 `signal->autogroup->tg`；并发的 `autogroup_move_group()` 在 `for_each_thre
 - [sched-20261121-008](../../2026/11/sched-20261121-008-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-020](../../2026/11/sched-20261120-020-bug-sched-bug-in-select-fallback-rq-at-boot-with-isolcpus-do.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-003](../../2026/11/sched-20261120-003-sched-core-fix-stale-core-pick-and-forced-idle-after-sm-idle.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。

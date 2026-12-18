@@ -1,7 +1,26 @@
 # tag: arm64
 
-共 33 篇
+共 52 篇
 
+- [sched-20261216-020](../../2026/12/sched-20261216-020-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.md) `fix/high/under_review` — Usama Arif 发单补丁修复 `61ea17a63719` 引入的回归：`select_idle_capacity()` 在 SIS_UTIL 将 `nr_idle_scan` 置 0 后直接返回，导致 72-CPU NVIDIA Grace（!SMT、非对称容量）上的生产负载只有 7% wakeup 落到 idle CPU（6.16 为 69%）、p50 延迟接近翻倍。方案是在 !SMT 
+- [sched-20261216-019](../../2026/12/sched-20261216-019-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-004](../../2026/12/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261210-006](../../2026/12/sched-20261210-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-005](../../2026/12/sched-20261209-005-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-014](../../2026/12/sched-20261208-014-sched-clock-potential-timestamp-inconsistency-during-sched-c.md) `bug/medium/under_review` — Jeongho Choi（Samsung）报告一个生产 ARM64 平台（Android Common Kernel 6.18）上的 `sched_clock()` 时间戳不一致 bug：两次意外的 IPC 超时（配置 10 ms，但超时日志时间戳只过了约 33–35 us）都伴随另一 CPU 上执行 `sched_clock_poll()`；驱动用 `sched_clock()` 做超时判断并在
+- [sched-20261207-008](../../2026/12/sched-20261207-008-sched-preempt-check-preempt-counts-in-notrace-helpers.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-006](../../2026/12/sched-20261207-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-006](../../2026/12/sched-20261202-006-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261201-012](../../2026/12/sched-20261201-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-012](../../2026/11/sched-20261130-012-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261130-010](../../2026/11/sched-20261130-010-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-013](../../2026/11/sched-20261127-013-sched-preempt-check-notrace-preempt-count-updates.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261127-011](../../2026/11/sched-20261127-011-sched-fair-expand-sis-util-scan-depth-for-small-llc-system.md) `fix/high/under_review` — Chen Yu 发 `[RFC PATCH]` 修小 LLC 系统上 SIS_UTIL 截断扫描导致的回归：系统每 LLC 少于 32 CPU 时按 32-CPU LLC 计算 `nr_idle_scan`（等同放大扫描数），使小 LLC 的扫描深度在中等利用率下不再被过早砍到 0。作者给出 LLC=8/12/16 的扫描数对照、Orange Pi 6 与 Radxa O6 回归被修复、AMD M
+- [sched-20261127-010](../../2026/11/sched-20261127-010-regression-sched-fair-sis-util-limit-in-select-idle-capacity.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-019](../../2026/11/sched-20261126-019-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-017](../../2026/11/sched-20261126-017-sched-topology-don-t-claim-sched-domain-shared-twice-on-the.md) `fix/medium/merged_tip` — Breno Leitao 修 `build_sched_domains()` 中一个 `sched_domain_shared` 重复 claim 导致的内存泄漏：非对称容量路径在最低的 `SD_ASYM_CPUCAPACITY_FULL` 祖先上 claim 了一个 `sched_domain_shared`，随后又无条件为最顶层 `SD_SHARE_LLC` 域 claim 一个；当两者是同一
+- [sched-20261126-006](../../2026/11/sched-20261126-006-sched-fair-sis-util-limit-in-select-idle-capacity-leaves-bus.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-018](../../2026/11/sched-20261124-018-regression-sched-fair-sis-util-limit-in-select-idle-capacity.md) `regression/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261111-021](../../2026/11/sched-20261111-021-regression-cpuidle-psci-boot-stall-hang-on-i-mx8mp.md) `bug/high/rfc` — 本文为增量更新，完整脉络见下。
 - [sched-20261102-025](../../2026/11/sched-20261102-025-cpufreq-add-an-amlogic-speed-bin-driver.md) `feature/under_review` — 本文为增量更新，完整脉络见 related_articles。
 - [sched-20261031-006](../../2026/10/sched-20261031-006-regression-cpuidle-psci-boot-stall-hang-on-i-mx8mp.md) `bug/high/rfc` — Dario Binacchi 报告一个 cpuidle/psci 的启动回归：i.MX8M Plus（Engicam i.Core MX8M Plus）在 mainline `c339f4010dea` 上，约 1/3 的启动在 `ledtrig-cpu` 注册后 stall ~0.9s 或直接 hang 到看门狗复位。`cpuidle.off=1` 或 revert `65705b18162b`

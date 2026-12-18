@@ -2,9 +2,114 @@
 layout: default
 tag: "sched_ext"
 title: "标签: sched_ext"
-article_count: 357
+article_count: 462
 ---
 
+- [sched-20261217-005](/lkm/2026/12/17/sched-20261217-005-tools-sched-ext-scx-simple-scx-sdt-clear-scx-wake-sync-in-se.html) `bug/high/under_review` — tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
+- [sched-20261217-006](/lkm/2026/12/17/sched-20261217-006-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.html) `bug/high/under_review` — tools/sched_ext: scx_flatcg: Fix a sync wakeup stall and a cgv_node stash error
+- [sched-20261217-009](/lkm/2026/12/17/sched-20261217-009-sched-ext-keep-the-pm-bypass-balanced-across-root-replacemen.html) `fix/medium/under_review` — sched_ext: Keep the PM bypass balanced across root replacement
+- [sched-20261217-013](/lkm/2026/12/17/sched-20261217-013-sched-ext-fix-proxy-donor-blocking-on-class-switches.html) `fix/medium/under_review` — sched_ext: Fix proxy donor blocking on class switches
+- [sched-20261217-014](/lkm/2026/12/17/sched-20261217-014-kernel-sched-ext-ext-c-7890-scx-enable-warn-inconsistent-ind.html) `bug/low/rfc` — kernel/sched/ext/ext.c:7890 scx_enable() warn: inconsistent indenting
+- [sched-20261217-016](/lkm/2026/12/17/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261217-029](/lkm/2026/12/17/sched-20261217-029-sched-core-preserve-wf-rq-selected-across-queued-wakeups.html) `fix/medium/under_review` — sched/core: Preserve WF_RQ_SELECTED across queued wakeups
+- [sched-20261216-006](/lkm/2026/12/16/sched-20261216-006-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261216-007](/lkm/2026/12/16/sched-20261216-007-sched-core-preserve-wf-rq-selected-across-queued-wakeups.html) `fix/medium/merged_tip` — sched/core: Preserve WF_RQ_SELECTED across queued wakeups
+- [sched-20261216-008](/lkm/2026/12/16/sched-20261216-008-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/merged_tip` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261216-010](/lkm/2026/12/16/sched-20261216-010-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261216-012](/lkm/2026/12/16/sched-20261216-012-sched-ext-don-t-lose-kicks-arriving-during-dispatch-one.html) `bug/medium/under_review` — sched_ext: Don't lose kicks arriving during dispatch_one()
+- [sched-20261215-018](/lkm/2026/12/15/sched-20261215-018-sched-ext-drop-unlocked-scx-rq-clock-invalidate-from-scx-roo.html) `fix/medium/under_review` — sched_ext: Drop unlocked scx_rq_clock_invalidate() from scx_root_disable()
+- [sched-20261215-019](/lkm/2026/12/15/sched-20261215-019-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html) `fix/low/under_review` — sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+- [sched-20261214-003](/lkm/2026/12/14/sched-20261214-003-sched-ext-don-t-lose-kicks-arriving-during-dispatch-one.html) `bug/medium/under_review` — sched_ext: Don't lose kicks arriving during dispatch_one()
+- [sched-20261214-012](/lkm/2026/12/14/sched-20261214-012-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html) `bug/low/under_review` — sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+- [sched-20261214-013](/lkm/2026/12/14/sched-20261214-013-sched-ext-drop-unlocked-scx-rq-clock-invalidate-from-scx-roo.html) `bug/low/under_review` — sched_ext: Drop unlocked scx_rq_clock_invalidate() from scx_root_disable()
+- [sched-20261212-005](/lkm/2026/12/12/sched-20261212-005-sched-ext-don-t-lose-kicks-arriving-during-dispatch-one.html) `bug/medium/under_review` — sched_ext: Don't lose kicks arriving during dispatch_one()
+- [sched-20261212-006](/lkm/2026/12/12/sched-20261212-006-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261212-012](/lkm/2026/12/12/sched-20261212-012-sched-ext-prefer-v2-kfunc-names-in-compat-bpf-h.html) `fix/low/under_review` — sched_ext: Prefer ___v2 kfunc names in compat.bpf.h
+- [sched-20261211-006](/lkm/2026/12/11/sched-20261211-006-sched-ext-prefer-v2-kfunc-names-in-compat-bpf-h.html) `fix/low/under_review` — sched_ext: Prefer ___v2 kfunc names in compat.bpf.h
+- [sched-20261210-002](/lkm/2026/12/10/sched-20261210-002-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261210-003](/lkm/2026/12/10/sched-20261210-003-sched-core-don-t-count-voluntary-idle-picks-as-forced-idle.html) `fix/medium/under_review` — sched/core: Don't count voluntary idle picks as forced idle
+- [sched-20261210-007](/lkm/2026/12/10/sched-20261210-007-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261210-015](/lkm/2026/12/10/sched-20261210-015-git-pull-sched-ext-fixes-for-v7-4-rc6.html) `fix/medium/merged_tip` — [GIT PULL] sched_ext: Fixes for v7.4-rc6
+- [sched-20261209-003](/lkm/2026/12/09/sched-20261209-003-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261209-004](/lkm/2026/12/09/sched-20261209-004-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261209-012](/lkm/2026/12/09/sched-20261209-012-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261209-014](/lkm/2026/12/09/sched-20261209-014-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/merged_stable` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261208-003](/lkm/2026/12/08/sched-20261208-003-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261208-008](/lkm/2026/12/08/sched-20261208-008-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261208-009](/lkm/2026/12/08/sched-20261208-009-sched-ext-fix-watchdog-not-detecting-all-stalled-sub-schedul.html) `fix/medium/under_review` — sched_ext: Fix watchdog not detecting all stalled sub-schedulers
+- [sched-20261208-011](/lkm/2026/12/08/sched-20261208-011-sched-ext-sched-fair-drain-blocked-load-on-scx-switched-all.html) `fix/medium/under_review` — sched_ext, sched/fair: Drain blocked load on scx_switched_all
+- [sched-20261208-015](/lkm/2026/12/08/sched-20261208-015-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/under_review` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261207-002](/lkm/2026/12/07/sched-20261207-002-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261207-017](/lkm/2026/12/07/sched-20261207-017-sched-ext-fix-watchdog-not-detecting-all-stalled-sub-schedul.html) `fix/medium/under_review` — sched_ext: Fix watchdog not detecting all stalled sub-schedulers
+- [sched-20261206-002](/lkm/2026/12/06/sched-20261206-002-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261206-003](/lkm/2026/12/06/sched-20261206-003-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `bug/medium/under_review` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261206-006](/lkm/2026/12/06/sched-20261206-006-kernel-sched-ext-ext-c-5693-27-sparse-sparse-incorrect-type.html) `bug/low/rfc` — kernel/sched/ext/ext.c:5693:27: sparse: sparse: incorrect type in initializer (different base types)
+- [sched-20261205-001](/lkm/2026/12/05/sched-20261205-001-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `discussion/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261205-003](/lkm/2026/12/05/sched-20261205-003-sched-ext-fix-two-races-between-fork-and-scx-post-fork.html) `fix/medium/merged_tip` — sched_ext: Fix two races between fork and scx_post_fork()
+- [sched-20261205-004](/lkm/2026/12/05/sched-20261205-004-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261205-006](/lkm/2026/12/05/sched-20261205-006-git-pull-sched-ext-fixes-for-v7-4-rc5.html) `fix/high/merged_tip` — [GIT PULL] sched_ext: Fixes for v7.4-rc5
+- [sched-20261205-011](/lkm/2026/12/05/sched-20261205-011-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.html) `fix/medium/stalled` — sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+- [sched-20261204-005](/lkm/2026/12/04/sched-20261204-005-sched-ext-don-t-skip-none-tasks-in-sched-ext-dead.html) `fix/high/merged_tip` — sched_ext: Don't skip NONE tasks in sched_ext_dead()
+- [sched-20261204-006](/lkm/2026/12/04/sched-20261204-006-sched-ext-fix-two-races-between-fork-and-scx-post-fork.html) `fix/medium/under_review` — sched_ext: Fix two races between fork and scx_post_fork()
+- [sched-20261204-007](/lkm/2026/12/04/sched-20261204-007-sched-ext-idle-don-t-stack-a-sync-wakee-behind-a-higher-clas.html) `fix/medium/stalled` — sched_ext: idle: Don't stack a sync wakee behind a higher-class task
+- [sched-20261204-008](/lkm/2026/12/04/sched-20261204-008-sched-ext-fix-stale-fair-load-weight-after-renice-under-scx.html) `fix/medium/stalled` — sched_ext: Fix stale fair load weight after renice under SCX
+- [sched-20261204-015](/lkm/2026/12/04/sched-20261204-015-sched-ext-add-p-scx-bpf-data-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_data for O(1) task context lookup
+- [sched-20261203-004](/lkm/2026/12/03/sched-20261203-004-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+- [sched-20261203-010](/lkm/2026/12/03/sched-20261203-010-docs-sched-ext-document-the-isolcpus-domain-isolation-restri.html) `feature/none/under_review` — docs: sched_ext: Document the isolcpus= domain isolation restriction
+- [sched-20261202-007](/lkm/2026/12/02/sched-20261202-007-sched-ext-sched-fair-drain-blocked-load-on-scx-switched-all.html) `fix/medium/under_review` — sched_ext, sched/fair: Drain blocked load on scx_switched_all
+- [sched-20261202-008](/lkm/2026/12/02/sched-20261202-008-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.html) `fix/medium/under_review` — sched: Let switching_to() decide whether to keep a retained proxy donor
+- [sched-20261202-017](/lkm/2026/12/02/sched-20261202-017-sched-ext-fix-this-rq-assumptions-in-dispatch-kfuncs.html) `fix/high/stalled` — sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+- [sched-20261202-018](/lkm/2026/12/02/sched-20261202-018-sched-ext-enable-tick-for-finite-slices-on-nohz-full.html) `fix/medium/merged_stable` — sched_ext: Enable tick for finite slices on nohz_full
+- [sched-20261201-001](/lkm/2026/12/01/sched-20261201-001-sched-ext-fix-unbounded-format-string-reads-in-the-bstr-kfun.html) `fix/medium/merged_tip` — sched_ext: Fix unbounded format string reads in the bstr kfuncs
+- [sched-20261201-003](/lkm/2026/12/01/sched-20261201-003-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261201-004](/lkm/2026/12/01/sched-20261201-004-sched-core-preserve-wf-rq-selected-across-queued-wakeups.html) `fix/medium/under_review` — sched/core: Preserve WF_RQ_SELECTED across queued wakeups
+- [sched-20261201-005](/lkm/2026/12/01/sched-20261201-005-sched-ext-reject-rq-lock-sensitive-kfuncs-from-ops-sub-caps.html) `fix/medium/merged_tip` — sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
+- [sched-20261201-006](/lkm/2026/12/01/sched-20261201-006-sched-ext-clarify-ops-sub-caps-updated-context-and-intended.html) `fix/low/merged_tip` — sched_ext: Clarify ops.sub_caps_updated() context and intended use
+- [sched-20261201-010](/lkm/2026/12/01/sched-20261201-010-sched-ext-add-p-scx-bpf-data-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_data for O(1) task context lookup
+- [sched-20261201-014](/lkm/2026/12/01/sched-20261201-014-sched-core-don-t-count-voluntary-idle-picks-as-forced-idle.html) `fix/medium/under_review` — sched/core: Don't count voluntary idle picks as forced idle
+- [sched-20261201-015](/lkm/2026/12/01/sched-20261201-015-sched-ext-enable-tick-for-finite-slices-on-nohz-full.html) `fix/medium/under_review` — sched_ext: Enable tick for finite slices on nohz_full
+- [sched-20261130-011](/lkm/2026/11/30/sched-20261130-011-sched-ext-fix-kernel-oob-memory-read-in-scx-bpf-x-bstr-kfunc.html) `fix/high/under_review` — sched_ext: Fix kernel OOB memory read in scx_bpf_x_bstr kfuncs
+- [sched-20261130-014](/lkm/2026/11/30/sched-20261130-014-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261130-015](/lkm/2026/11/30/sched-20261130-015-sched-ext-sub-don-t-run-ops-sub-caps-updated-in-an-scx-op-co.html) `fix/medium/under_review` — sched_ext: sub: Don't run ops.sub_caps_updated() in an SCX op context
+- [sched-20261130-016](/lkm/2026/11/30/sched-20261130-016-sched-fix-scx-enq-cpu-selected-for-queued-wakeups.html) `fix/medium/under_review` — sched: Fix SCX_ENQ_CPU_SELECTED for queued wakeups
+- [sched-20261129-001](/lkm/2026/11/29/sched-20261129-001-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.html) `fix/medium/under_review` — sched: Let switching_to() decide whether to keep a retained proxy donor
+- [sched-20261129-004](/lkm/2026/11/29/sched-20261129-004-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261129-009](/lkm/2026/11/29/sched-20261129-009-sched-ext-fix-kernel-oob-memory-read-in-scx-bpf-x-bstr-kfunc.html) `fix/medium/under_review` — sched_ext: Fix kernel OOB memory read in scx_bpf_x_bstr kfuncs
+- [sched-20261128-002](/lkm/2026/11/28/sched-20261128-002-sched-ext-read-exit-kind-before-flushing-in-scx-flush-disabl.html) `fix/medium/merged_stable` — sched_ext: Read exit_kind before flushing in scx_flush_disable_work()
+- [sched-20261128-004](/lkm/2026/11/28/sched-20261128-004-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.html) `fix/medium/merged_tip` — sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
+- [sched-20261128-005](/lkm/2026/11/28/sched-20261128-005-sched-ext-make-scx-ops-enq-blocked-a-hierarchy-wide-setting.html) `fix/medium/under_review` — sched_ext: Make SCX_OPS_ENQ_BLOCKED a hierarchy-wide setting
+- [sched-20261127-005](/lkm/2026/11/27/sched-20261127-005-sched-ext-enforce-scx-cap-base-in-core-sched-task-selection.html) `fix/medium/under_review` — sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
+- [sched-20261127-014](/lkm/2026/11/27/sched-20261127-014-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261127-015](/lkm/2026/11/27/sched-20261127-015-sched-ext-sub-don-t-run-ops-sub-caps-updated-in-an-scx-op-co.html) `fix/medium/stalled` — sched_ext: sub: Don't run ops.sub_caps_updated() in an SCX op context
+- [sched-20261127-016](/lkm/2026/11/27/sched-20261127-016-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261126-007](/lkm/2026/11/26/sched-20261126-007-sched-ext-fix-ops-state-and-ops-dequeue-locking-in-dispatch.html) `fix/high/merged_tip` — sched_ext: Fix ops_state and ops.dequeue() locking in dispatch
+- [sched-20261126-008](/lkm/2026/11/26/sched-20261126-008-sched-ext-start-ext-server-from-the-tick.html) `fix/medium/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261126-009](/lkm/2026/11/26/sched-20261126-009-git-pull-sched-ext-fixes-for-v7-4-rc4.html) `fix/high/merged_tip` — [GIT PULL] sched_ext: Fixes for v7.4-rc4
+- [sched-20261126-010](/lkm/2026/11/26/sched-20261126-010-sched-proxy-handle-retained-donors-on-scheduling-class-trans.html) `fix/medium/under_review` — sched/proxy: Handle retained donors on scheduling class transitions
+- [sched-20261126-027](/lkm/2026/11/26/sched-20261126-027-tools-sched-ext-document-clang-requirement-for-arena-schedul.html) `feature/low/merged_tip` — tools/sched_ext: Document clang requirement for arena schedulers
+- [sched-20261125-004](/lkm/2026/11/25/sched-20261125-004-sched-ext-reject-oversized-exit-dump-len.html) `fix/low/merged_tip` — sched_ext: reject oversized exit_dump_len
+- [sched-20261125-009](/lkm/2026/11/25/sched-20261125-009-sched-ext-don-t-allow-unlocked-kfuncs-from-ops-dump-and-ops.html) `fix/medium/merged_tip` — sched_ext: Don't allow unlocked kfuncs from ops.dump() and ops.init_cids()
+- [sched-20261125-010](/lkm/2026/11/25/sched-20261125-010-sched-ext-prefer-v2-kfunc-names-in-compat-bpf-h.html) `fix/low/under_review` — sched_ext: Prefer ___v2 kfunc names in compat.bpf.h
+- [sched-20261125-011](/lkm/2026/11/25/sched-20261125-011-sched-ext-fix-ops-state-and-ops-dequeue-locking-in-dis.html) `fix/high/under_review` — sched_ext: Fix ops_state and ops.dequeue() locking in dispatch
+- [sched-20261125-017](/lkm/2026/11/25/sched-20261125-017-sched-ext-attach-fair-server-before-tasks-fall-back-to-fair.html) `fix/medium/merged_tip` — sched_ext: Attach fair_server before tasks fall back to fair on disable
+- [sched-20261125-018](/lkm/2026/11/25/sched-20261125-018-sched-ext-start-ext-server-on-every-enqueue.html) `fix/high/superseded` — sched_ext: Start ext_server on every enqueue
+- [sched-20261125-020](/lkm/2026/11/25/sched-20261125-020-git-pull-sched-ext-fixes-for-v7-4-rc4.html) `fix/high/merged_tip` — [GIT PULL] sched_ext: Fixes for v7.4-rc4
+- [sched-20261125-021](/lkm/2026/11/25/sched-20261125-021-sched-ext-start-ext-server-from-the-tick.html) `fix/high/under_review` — sched_ext: Start ext_server from the tick
+- [sched-20261125-024](/lkm/2026/11/25/sched-20261125-024-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261125-028](/lkm/2026/11/25/sched-20261125-028-sched-ext-read-exit-kind-before-flushing-in-scx-flush-disabl.html) `fix/medium/under_review` — sched_ext: Read exit_kind before flushing in scx_flush_disable_work()
+- [sched-20261125-029](/lkm/2026/11/25/sched-20261125-029-sched-ext-sub-don-t-run-ops-sub-caps-updated-in-an-scx-op-co.html) `fix/medium/rfc` — sched_ext: sub: Don't run ops.sub_caps_updated() in an SCX op context
+- [sched-20261124-001](/lkm/2026/11/24/sched-20261124-001-sched-ext-sched-fair-drain-blocked-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Drain blocked fair load on scx_switched_all
+- [sched-20261124-002](/lkm/2026/11/24/sched-20261124-002-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/superseded` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry
+- [sched-20261124-005](/lkm/2026/11/24/sched-20261124-005-sched-ext-fix-ops-state-and-ops-dequeue-locking-in-dispatch.html) `fix/high/under_review` — sched_ext: Fix ops_state and ops.dequeue() locking in dispatch
+- [sched-20261124-006](/lkm/2026/11/24/sched-20261124-006-sched-fix-scx-enq-cpu-selected-for-queued-wakeups.html) `fix/medium/under_review` — sched: Fix SCX_ENQ_CPU_SELECTED for queued wakeups
+- [sched-20261124-017](/lkm/2026/11/24/sched-20261124-017-sched-ext-fix-suspicious-rcu-usage-in-kf-rcu-protected-kfunc.html) `fix/low/merged_tip` — sched_ext: Fix suspicious RCU usage in KF_RCU_PROTECTED kfuncs
+- [sched-20261124-023](/lkm/2026/11/24/sched-20261124-023-sched-ext-reject-oversized-exit-dump-len.html) `fix/low/under_review` — sched_ext: reject oversized exit_dump_len
+- [sched-20261123-007](/lkm/2026/11/23/sched-20261123-007-sched-ext-fix-and-tighten-rcu-usage-in-kfuncs.html) `fix/low/under_review` — sched_ext: Fix and tighten RCU usage in kfuncs
+- [sched-20261123-008](/lkm/2026/11/23/sched-20261123-008-sched-ext-don-t-allow-unlocked-kfuncs-from-ops-dump-and-ops.html) `fix/medium/under_review` — sched_ext: Don't allow unlocked kfuncs from ops.dump() and ops.init_cids()
+- [sched-20261123-009](/lkm/2026/11/23/sched-20261123-009-sched-ext-fix-two-gaps-in-dl-server-protection-against-rt-st.html) `fix/high/under_review` — sched_ext: Fix two gaps in dl_server protection against RT starvation
+- [sched-20261123-023](/lkm/2026/11/23/sched-20261123-023-sched-pelt-skip-dormant-cfs-util-sum-under-scx-switched-all.html) `fix/medium/under_review` — sched/pelt: Skip dormant cfs util_sum under scx_switched_all
+- [sched-20261123-024](/lkm/2026/11/23/sched-20261123-024-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/under_review` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry
+- [sched-20261123-026](/lkm/2026/11/23/sched-20261123-026-git-pull-scheduler-fixes.html) `fix/high/merged_tip` — [GIT PULL] scheduler fixes
 - [sched-20261122-001](/lkm/2026/11/22/sched-20261122-001-sched-core-pass-enqueue-rq-selected-on-initial-enqueue.html) `fix/medium/merged_tip` — sched/core: Pass ENQUEUE_RQ_SELECTED on initial enqueue
 - [sched-20261122-004](/lkm/2026/11/22/sched-20261122-004-sched-pelt-skip-dormant-cfs-util-sum-under-scx-switched-all.html) `fix/medium/under_review` — sched/pelt: Skip dormant cfs util_sum under scx_switched_all
 - [sched-20261122-005](/lkm/2026/11/22/sched-20261122-005-sched-ext-update-other-load-avgs-on-set-next-task-scx-and-id.html) `fix/medium/under_review` — sched_ext: Update other_load_avgs on set_next_task_scx and idle entry

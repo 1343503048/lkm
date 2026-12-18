@@ -2,9 +2,35 @@
 layout: default
 tag: "proxy_execution"
 title: "标签: proxy_execution"
-article_count: 103
+article_count: 129
 ---
 
+- [sched-20261217-013](/lkm/2026/12/17/sched-20261217-013-sched-ext-fix-proxy-donor-blocking-on-class-switches.html) `fix/medium/under_review` — sched_ext: Fix proxy donor blocking on class switches
+- [sched-20261217-021](/lkm/2026/12/17/sched-20261217-021-0aabd2a8cd-warning-at-kernel-sched-core-c-ttwu-do-wakeup.html) `bug/medium/rfc` — 0aabd2a8cd: WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup
+- [sched-20261216-004](/lkm/2026/12/16/sched-20261216-004-sched-core-don-t-lower-rq-next-class-in-proxy-reset-donor.html) `fix/medium/merged_tip` — sched/core: Don't lower rq->next_class in proxy_reset_donor()
+- [sched-20261216-014](/lkm/2026/12/16/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261215-005](/lkm/2026/12/15/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261214-005](/lkm/2026/12/14/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261212-001](/lkm/2026/12/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261211-005](/lkm/2026/12/11/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261210-001](/lkm/2026/12/10/sched-20261210-001-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261210-002](/lkm/2026/12/10/sched-20261210-002-sched-ext-reenqueue-immed-tasks-when-a-higher-class-wins-the.html) `fix/medium/rfc` — sched_ext: Reenqueue IMMED tasks when a higher class wins the pick
+- [sched-20261209-010](/lkm/2026/12/09/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261208-016](/lkm/2026/12/08/sched-20261208-016-sched-proxy-wake-blocked-rt-and-deadline-tasks-through-the-f.html) `fix/medium/under_review` — sched/proxy: Wake blocked RT and deadline tasks through the full path
+- [sched-20261206-006](/lkm/2026/12/06/sched-20261206-006-kernel-sched-ext-ext-c-5693-27-sparse-sparse-incorrect-type.html) `bug/low/rfc` — kernel/sched/ext/ext.c:5693:27: sparse: sparse: incorrect type in initializer (different base types)
+- [sched-20261205-005](/lkm/2026/12/05/sched-20261205-005-sched-deadline-hold-a-reference-on-the-deadline-donor-of-a-b.html) `fix/critical/under_review` — sched/deadline: Hold a reference on the deadline donor of a boosted task
+- [sched-20261203-002](/lkm/2026/12/03/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261202-002](/lkm/2026/12/02/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.html) `fix/medium/rfc` — Sleeping Owner Handling for Proxy Execution (v34)
+- [sched-20261202-008](/lkm/2026/12/02/sched-20261202-008-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.html) `fix/medium/under_review` — sched: Let switching_to() decide whether to keep a retained proxy donor
+- [sched-20261129-001](/lkm/2026/11/29/sched-20261129-001-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.html) `fix/medium/under_review` — sched: Let switching_to() decide whether to keep a retained proxy donor
+- [sched-20261128-005](/lkm/2026/11/28/sched-20261128-005-sched-ext-make-scx-ops-enq-blocked-a-hierarchy-wide-setting.html) `fix/medium/under_review` — sched_ext: Make SCX_OPS_ENQ_BLOCKED a hierarchy-wide setting
+- [sched-20261127-001](/lkm/2026/11/27/sched-20261127-001-sched-let-switching-to-decide-whether-to-keep-a-retained-pro.html) `fix/medium/under_review` — sched: Let switching_to() decide whether to keep a retained proxy donor
+- [sched-20261126-010](/lkm/2026/11/26/sched-20261126-010-sched-proxy-handle-retained-donors-on-scheduling-class-trans.html) `fix/medium/under_review` — sched/proxy: Handle retained donors on scheduling class transitions
+- [sched-20261126-011](/lkm/2026/11/26/sched-20261126-011-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
+- [sched-20261126-012](/lkm/2026/11/26/sched-20261126-012-sched-psi-preserve-sleep-persistent-psi-flags-on-off-cpu-sle.html) `fix/medium/rfc` — sched/psi: Preserve sleep-persistent PSI flags on off-CPU sleeping dequeues
+- [sched-20261126-013](/lkm/2026/11/26/sched-20261126-013-sched-core-activate-blocked-donor-when-no-owner-is-found.html) `fix/medium/rfc` — sched/core: Activate blocked donor when no owner is found
+- [sched-20261125-005](/lkm/2026/11/25/sched-20261125-005-sched-proxy-reschedule-when-a-blocked-task-is-woken-under-a.html) `bug/high/rfc` — sched/proxy: Reschedule when a blocked task is woken under a proxy
+- [sched-20261125-022](/lkm/2026/11/25/sched-20261125-022-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.html) `fix/medium/under_review` — sched/stats: Fix run_delay over-count for tasks parked on the runqueue while blocked
 - [sched-20261122-006](/lkm/2026/11/22/sched-20261122-006-sched-proxy-sched-ext-skip-proxy-exec-on-scx-owner-with-hold.html) `fix/medium/under_review` — sched/proxy, sched_ext: Skip proxy-exec on SCX owner with holding_cpu
 - [sched-20261122-007](/lkm/2026/11/22/sched-20261122-007-sched-ext-block-donor-on-rt-mutex-setprio-switch-to-scx.html) `fix/medium/under_review` — sched_ext: Block donor on rt_mutex_setprio() switch to SCX
 - [sched-20261122-009](/lkm/2026/11/22/sched-20261122-009-sched-stats-fix-run-delay-over-count-for-tasks-parked-on-the.html) `fix/medium/under_review` — sched/stats: Fix run_delay over-count for tasks parked on the runqueue while blocked

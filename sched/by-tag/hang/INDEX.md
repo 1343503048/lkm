@@ -1,7 +1,24 @@
 # tag: hang
 
-共 18 篇
+共 35 篇
 
+- [sched-20261217-012](../../2026/12/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261217-006](../../2026/12/sched-20261217-006-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.md) `bug/high/under_review` — Mahdi Alizadeh 的 2 补丁系列修 `scx_flatcg` 的两个问题：① 与 `scx_simple`/`scx_sdt` 同源的 `SCX_WAKE_SYNC` 唤醒停顿——唤醒任务被插入仍在运行 waker 的 CPU local DSQ，使 `ops.dispatch()` 不再被调用、FALLBACK_DSQ/DSQ 中的任务（尤其 pin 在该 CPU 的任务）无限等待
+- [sched-20261217-005](../../2026/12/sched-20261217-005-tools-sched-ext-scx-simple-scx-sdt-clear-scx-wake-sync-in-se.md) `bug/high/under_review` — Mahdi Alizadeh 修 sched_ext 示例调度器 `scx_simple` 与 `scx_sdt` 的一个唤醒停顿（runnable task stall）：`SCX_WAKE_SYNC` 唤醒时 `scx_bpf_select_cpu_dfl()` 会返回仍在运行 waker 的 CPU 且置 `is_idle`，wakee 被放进该 CPU 的 local DSQ；两个互相唤醒
+- [sched-20261207-014](../../2026/12/sched-20261207-014-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/superseded` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-002](../../2026/12/sched-20261204-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-005](../../2026/12/sched-20261203-005-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-003](../../2026/12/sched-20261203-003-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-010](../../2026/12/sched-20261202-010-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.md) `bug/high/superseded` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-009](../../2026/12/sched-20261202-009-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-023](../../2026/11/sched-20261126-023-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.md) `bug/high/under_review` — Elkin Cruz 发单补丁修 `__sched_setscheduler()` 在原子上下文里锁 mutex 的问题：Magic SysRq-N 触发 `normalize_rt_tasks()` 时持 `read_lock(&tasklist_lock)`（原子上下文）调用 `__sched_setscheduler(p, &attr, false, false)` 且 `pi == fal
+- [sched-20261126-021](../../2026/11/sched-20261126-021-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-007](../../2026/11/sched-20261126-007-sched-ext-fix-ops-state-and-ops-dequeue-locking-in-dispatch.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-004](../../2026/11/sched-20261126-004-sched-wait-add-wq-flag-poll-exclusive-for-user-space-waiters.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-003](../../2026/11/sched-20261126-003-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-001](../../2026/11/sched-20261125-001-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-011](../../2026/11/sched-20261124-011-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.md) `bug/high/stalled` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-003](../../2026/11/sched-20261123-003-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261118-027](../../2026/11/sched-20261118-027-cpuidle-do-not-reinstall-the-idle-handler-while-paused.md) `fix/high/under_review` — Wondertan 修复 ACPI 平台冬眠（hibernation）间歇性挂死：PM core 在系统级切换时暂停 cpuidle，但 `acpi_soft_cpu_online()` 里 `acpi_processor_hotplug()` 会用 `cpuidle_resume_and_unlock()` 无条件重装 idle handler，导致第一颗 secondary CPU 上线后 c
 - [sched-20261112-005](../../2026/11/sched-20261112-005-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.md) `bug/high/under_review` — Mani Tofigh 修一个可让任务永久睡眠的 waitqueue 缺陷：`wait_event_interruptible_locked_irq()`（eventfd/timerfd 用）把非独占读等待者加到队列尾部，若同一文件上先加了一个 `EPOLLEXCLUSIVE` 的 epoll 观察者，`__wake_up_common()` 唤醒独占条目后就停，被唤醒的 epoll 任务若被杀或
 - [sched-20261111-021](../../2026/11/sched-20261111-021-regression-cpuidle-psci-boot-stall-hang-on-i-mx8mp.md) `bug/high/rfc` — 本文为增量更新，完整脉络见下。

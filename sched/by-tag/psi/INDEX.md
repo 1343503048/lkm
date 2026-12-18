@@ -1,7 +1,23 @@
 # tag: psi
 
-共 31 篇
+共 47 篇
 
+- [sched-20261216-014](../../2026/12/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261216-009](../../2026/12/sched-20261216-009-sched-psi-inline-psi-group-change.md) `feature/stalled` — Chris Down 的 3 补丁系列 patch 3/3 尝试把 `psi_group_change()` 内联，以降低唤醒/切换热路径的函数调用开销。Johannes Weiner 质疑原测试不能代表真实场景（未覆盖 L1i eviction 等效应）；Chris 补测在每个任务交接前执行 256K 其他代码冲刷 L1i 后仍看到收益（1621 ns→1550 ns/handoff；无额外代码
+- [sched-20261215-014](../../2026/12/sched-20261215-014-sched-psi-honor-landlock-capability-restrictions.md) `fix/medium/under_review` — Forest Huang 发单补丁修复 `psi_trigger_create()` 绕过 capability mediation 的问题：当前代码直接读 opener 凭据的 effective capability 位图检查 `CAP_SYS_RESOURCE`（`cap_raised(file->f_cred->cap_effective, CAP_SYS_RESOURCE)`），于是被 
+- [sched-20261215-013](../../2026/12/sched-20261215-013-sched-psi-use-rq-clock-during-task-state-changes.md) `feature/stalled` — 这是一个 2026-01-14 发出后长期没有进展的 PSI 优化补丁系列（`[PATCH resend 2/2]`，2 补丁）：把 `psi_task_change()`/`psi_task_switch()` 里读取的 `cpu_clock()` 换成 `rq_clock()`，以降低每次任务状态变化与上下文切换的时钟读取开销。今天 Chris Down 在列表中追问「Any plan to 
+- [sched-20261215-012](../../2026/12/sched-20261215-012-sched-psi-save-irq-accounting-a-trip-to-the-clock.md) `feature/under_review` — Chris Down 的 3 补丁 PSI 性能优化系列（`[PATCH 1/3]` 至 `[PATCH 3/3]`）：① `psi_account_irqtime()` 去掉每次 tick/上下文切换里的 `cpu_clock()` 读取与 `record_times()` 调用（IRQ delta 本就直接进入 `PSI_IRQ_FULL`，剩余时间由 `get_recent_times()`
+- [sched-20261215-005](../../2026/12/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-006](../../2026/12/sched-20261214-006-sched-psi-improve-performance-on-scheduler-hot-path.md) `feature/low/under_review` — Chris Down 发出 3 补丁系列（v1，2026-12-14）削减 PSI 在调度器热路径上的开销：① `psi_account_irqtime()` 不再每次读 clock 并逐层调用 `record_times()`；② 调整 `struct psi_group` 布局，把调度器读取的 `parent`/`pcpu`/`enabled`/`rtpoll_states` 与 `avgs_
+- [sched-20261214-005](../../2026/12/sched-20261214-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261212-001](../../2026/12/sched-20261212-001-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261211-005](../../2026/12/sched-20261211-005-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261209-010](../../2026/12/sched-20261209-010-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-014](../../2026/12/sched-20261204-014-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-012](../../2026/12/sched-20261203-012-sched-psi-add-a-tracepoint-to-psi-avgs-work.md) `feature/under_review` — Roman Gushchin / Ben Gardon 的 bpf-next v4 系列中与 PSI 有关的两枚补丁（06/17、07/17）：① 在 `psi_avgs_work()` 加一个 bare tracepoint（`DECLARE_TRACE(psi_avgs_work_tp, TP_PROTO(struct psi_group *group))`），让 BPF 程序可监控内存压力；
+- [sched-20261203-002](../../2026/12/sched-20261203-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-002](../../2026/12/sched-20261202-002-sleeping-owner-handling-for-proxy-execution-v34.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-012](../../2026/11/sched-20261126-012-sched-psi-preserve-sleep-persistent-psi-flags-on-off-cpu-sle.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
 - [sched-20261120-010](../../2026/11/sched-20261120-010-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261111-012](../../2026/11/sched-20261111-012-sched-psi-preserve-psi-state-on-delayed-dequeue.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261110-013](../../2026/11/sched-20261110-013-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。

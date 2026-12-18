@@ -1,7 +1,38 @@
 # tag: preempt
 
-共 90 篇
+共 121 篇
 
+- [sched-20261217-012](../../2026/12/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-011](../../2026/12/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261214-004](../../2026/12/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261208-002](../../2026/12/sched-20261208-002-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-014](../../2026/12/sched-20261207-014-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/superseded` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-008](../../2026/12/sched-20261207-008-sched-preempt-check-preempt-counts-in-notrace-helpers.md) `fix/low/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261207-001](../../2026/12/sched-20261207-001-git-pull-scheduler-fixes.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-008](../../2026/12/sched-20261205-008-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261205-007](../../2026/12/sched-20261205-007-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261204-003](../../2026/12/sched-20261204-003-sched-core-fix-race-between-set-cpus-allowed-ptr-and-cpu-hot.md) `fix/high/merged_tip` — Peter Zijlstra 的 5 个 `sched/core` 提交在 2026-12-04 由 tip-bot2 合入 `tip/sched/urgent`，修复 Sebastian Andrzej Siewior 解出的 syzbot 报告：IRQ 线程 `set_cpus_allowed_ptr()` 与 CPU hot-unplug 并发时，`migration_cpu_stop()`
+- [sched-20261204-002](../../2026/12/sched-20261204-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-005](../../2026/12/sched-20261203-005-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261203-003](../../2026/12/sched-20261203-003-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-013](../../2026/12/sched-20261202-013-sched-cputime-account-for-softirq-preemption-on-preempt-rt.md) `fix/medium/under_review` — Yiyang Chen 发单补丁修 PREEMPT_RT 上 CPU 时间记账错误：IRQ time accounting 用 per-CPU 时间戳并假设正在服务 softirq 的任务不会被调度出去，但 PREEMPT_RT 上 softirq 执行可被抢占，另一个任务可能在无 irqtime 更新时运行，导致时间被错误记到 `CPUTIME_SOFTIRQ` 或丢失。补丁在 `__sched
+- [sched-20261202-009](../../2026/12/sched-20261202-009-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261202-003](../../2026/12/sched-20261202-003-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261129-002](../../2026/11/sched-20261129-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-010](../../2026/11/sched-20261128-010-sched-membarrier-report-only-completed-registrations.md) `bug/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-009](../../2026/11/sched-20261128-009-sched-membarrier-fix-stale-runqueue-state-after-a-lazy-mm-sw.md) `bug/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-008](../../2026/11/sched-20261128-008-sched-rt-push-a-queued-task-when-its-priority-is-boosted.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261128-007](../../2026/11/sched-20261128-007-sched-isolation-have-housekeeping-any-cpu-use-raw-smp-proces.md) `fix/low/under_review` — Steven Rostedt 修复 `housekeeping_any_cpu()` 在未启用 isolation 且从可抢占上下文调用时触发 `WARN_ON` 的问题：该函数在没有 housekeeping cpumask 限制时直接返回 `smp_processor_id()`，而 `smp_processor_id()` 在 preemptible 上下文中会打印 `BUG: using 
+- [sched-20261127-013](../../2026/11/sched-20261127-013-sched-preempt-check-notrace-preempt-count-updates.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-021](../../2026/11/sched-20261126-021-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261126-020](../../2026/11/sched-20261126-020-sched-preempt-check-preempt-counts-in-notrace-helpers.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-013](../../2026/11/sched-20261125-013-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261125-003](../../2026/11/sched-20261125-003-sched-preempt-check-preempt-counts-in-notrace-helpers.md) `fix/low/under_review` — Karl Mehltretter 的 3 补丁系列之 3/3 在 notrace 的 preempt-count helper 路径上增加计数检查，并（从评审意见可推断）在 branch profiling/追踪插桩上做了较大范围的排除；当日收到两位评审：Steven Rostedt 认为 branch profiling 面向生产代码而非 debug 代码，建议干脆让 `BRANCH_PROFI
+- [sched-20261125-002](../../2026/11/sched-20261125-002-sched-split-preempt-count-bookkeeping-from-raw-updates.md) `feature/rfc` — Karl Mehltretter 的 RFC v2 大系列（13 补丁）第 03/13 补丁尝试把 preempt-count 的「簿记」与「底层 raw 更新」拆开，以便通过 `CONFIG_HAS_SEPARATE_PREEMPT_RESCHED_BITS` 等条件在需要的配置上单独维护计数语义；Steven Rostedt 当日评审建议改成在不需要时提供空 stub（`irqentry_ha
+- [sched-20261124-019](../../2026/11/sched-20261124-019-sched-rt-push-a-queued-task-when-its-priority-is-boosted.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261124-008](../../2026/11/sched-20261124-008-sched-rt-restore-the-push-ipi-fallback-for-migration-disable.md) `fix/medium/under_review` — Josh Lafleur (Zipline) 发 2 补丁修复 migrate-disabled RT 任务长期滞留在 pushable 列表、push 失败导致 RT 延迟与 IPI 风暴的问题：当前 PUSH_IPI 路径因 `dae5c0292080` 在选候选时跳过 pinned（migrate-disabled）任务，且 `690e47d1403e` 在重新获取源 rq 锁后的 push
+- [sched-20261123-019](../../2026/11/sched-20261123-019-sched-core-fix-a-toctou-bug-in-sched-non-preferred-cpu-push.md) `fix/medium/merged_tip` — 本文为增量更新，完整脉络见下。
+- [sched-20261123-012](../../2026/11/sched-20261123-012-linus-master-virt-steal-governor-1fb28c664a-warning-at-kerne.md) `bug/medium/merged_tip` — Intel 0day（kernel test robot）在 linus:master 上报告 `WARN_ON_ONCE` 风格告警 `is_migration_disabled(p)`：`WARNING: kernel/sched/core.c:3422 at set_task_cpu+0xb7/0x180, CPU#3: migration/3/33`，触发 commit 标为 `1fb28
 - [sched-20261122-003](../../2026/11/sched-20261122-003-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — Dylan Hatch 的两补丁系列修复 livepatch 转换在 CPU 密集任务上的卡死：commit 676e8cf70cb0 把 `klp_sched_try_switch()` 从 `cond_resched()` 挪进 `__schedule()` 并加 `TASK_FREEZABLE` 门控后，CPU 密集 kthread / PF_USER_WORKER 线程（如 vhost）在
 - [sched-20261121-005](../../2026/11/sched-20261121-005-tracing-sched-add-irq-preemption-lifecycle-tracepoints.md) `discussion/rfc` — Karl Mehltretter 的 RFC v2（9 补丁，含 IRQ 抢占生命周期 tracepoint）当日收到 Gabriele Monaco 的 review：质疑一处「调度前禁用抢占前先 trace」的 bookkeeping 注释用途、认为不必手工检查 static key（trace 宏内部已检查）、并追问 tracepoint 里 owner 字段语义（是否只是拿来和 entry
 - [sched-20261121-004](../../2026/11/sched-20261121-004-sched-rt-push-a-queued-task-when-its-priority-is-boosted.md) `fix/medium/under_review` — Chaosheng Qu 修 sched/rt 的一个迁移延迟问题：PI boost 把排队 RT 任务提到高于其它 CPU 上所有任务，但它仍不能在自己的 rq 上跑（当前任务优先级相同或更高），`prio_changed_rt()` 只 `resched_curr()`，任务要等当前任务自己让出；pull 侧 `pull_rt_task()` 只挑亲和包含本 CPU 的任务，mask 不含刚 

@@ -2,9 +2,26 @@
 layout: default
 tag: "hang"
 title: "标签: hang"
-article_count: 18
+article_count: 35
 ---
 
+- [sched-20261217-005](/lkm/2026/12/17/sched-20261217-005-tools-sched-ext-scx-simple-scx-sdt-clear-scx-wake-sync-in-se.html) `bug/high/under_review` — tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
+- [sched-20261217-006](/lkm/2026/12/17/sched-20261217-006-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.html) `bug/high/under_review` — tools/sched_ext: scx_flatcg: Fix a sync wakeup stall and a cgv_node stash error
+- [sched-20261217-012](/lkm/2026/12/17/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
+- [sched-20261207-014](/lkm/2026/12/07/sched-20261207-014-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/superseded` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261204-002](/lkm/2026/12/04/sched-20261204-002-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/merged_tip` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261203-003](/lkm/2026/12/03/sched-20261203-003-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261203-005](/lkm/2026/12/03/sched-20261203-005-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
+- [sched-20261202-009](/lkm/2026/12/02/sched-20261202-009-sched-reset-cpumask-if-migrate-task-failed-for-migration-cpu.html) `fix/high/under_review` — sched: Reset cpumask if __migrate_task() failed for migration_cpu_stop()
+- [sched-20261202-010](/lkm/2026/12/02/sched-20261202-010-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.html) `bug/high/superseded` — sched/core: Avoid atomic cpuset_lock() in __sched_setscheduler()
+- [sched-20261126-003](/lkm/2026/11/26/sched-20261126-003-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.html) `bug/high/under_review` — sched/wait: Queue non-exclusive waiters at the head in do_wait_intr*()
+- [sched-20261126-004](/lkm/2026/11/26/sched-20261126-004-sched-wait-add-wq-flag-poll-exclusive-for-user-space-waiters.html) `fix/medium/under_review` — sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space waiters
+- [sched-20261126-007](/lkm/2026/11/26/sched-20261126-007-sched-ext-fix-ops-state-and-ops-dequeue-locking-in-dispatch.html) `fix/high/merged_tip` — sched_ext: Fix ops_state and ops.dequeue() locking in dispatch
+- [sched-20261126-021](/lkm/2026/11/26/sched-20261126-021-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
+- [sched-20261126-023](/lkm/2026/11/26/sched-20261126-023-sched-core-avoid-atomic-cpuset-lock-in-sched-setscheduler.html) `bug/high/under_review` — sched/core: Avoid atomic cpuset_lock() in __sched_setscheduler()
+- [sched-20261125-001](/lkm/2026/11/25/sched-20261125-001-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.html) `bug/high/under_review` — sched/wait: Queue non-exclusive waiters at the head in do_wait_intr*()
+- [sched-20261124-011](/lkm/2026/11/24/sched-20261124-011-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.html) `bug/high/stalled` — sched/wait: Queue non-exclusive waiters at the head in do_wait_intr*()
+- [sched-20261123-003](/lkm/2026/11/23/sched-20261123-003-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.html) `bug/high/under_review` — sched/wait: Queue non-exclusive waiters at the head in do_wait_intr*()
 - [sched-20261118-027](/lkm/2026/11/18/sched-20261118-027-cpuidle-do-not-reinstall-the-idle-handler-while-paused.html) `fix/high/under_review` — cpuidle: Do not reinstall the idle handler while paused
 - [sched-20261112-005](/lkm/2026/11/12/sched-20261112-005-sched-wait-queue-non-exclusive-waiters-at-the-head-in-do-wai.html) `bug/high/under_review` — sched/wait: Queue non-exclusive waiters at the head in do_wait_intr*()
 - [sched-20261111-021](/lkm/2026/11/11/sched-20261111-021-regression-cpuidle-psci-boot-stall-hang-on-i-mx8mp.html) `bug/high/rfc` — [REGRESSION] cpuidle: psci: boot stall/hang on i.MX8MP
