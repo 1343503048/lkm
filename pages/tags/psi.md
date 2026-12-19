@@ -2,9 +2,11 @@
 layout: default
 tag: "psi"
 title: "标签: psi"
-article_count: 47
+article_count: 49
 ---
 
+- [sched-20261218-023](/lkm/2026/12/18/sched-20261218-023-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.html) `fix/medium/under_review` — sched/psi: Check CAP_SYS_RESOURCE in the initial user namespace
+- [sched-20261218-025](/lkm/2026/12/18/sched-20261218-025-sched-psi-add-a-tracepoint-to-psi-avgs-work.html) `feature/none/under_review` — sched/psi: add a tracepoint to psi_avgs_work()
 - [sched-20261216-009](/lkm/2026/12/16/sched-20261216-009-sched-psi-inline-psi-group-change.html) `feature/none/stalled` — sched/psi: Inline psi_group_change()
 - [sched-20261216-014](/lkm/2026/12/16/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
 - [sched-20261215-005](/lkm/2026/12/15/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()

@@ -2,9 +2,11 @@
 layout: default
 tag: "proxy_execution"
 title: "标签: proxy_execution"
-article_count: 129
+article_count: 131
 ---
 
+- [sched-20261218-003](/lkm/2026/12/18/sched-20261218-003-sched-proxy-handle-retained-donors-on-scheduling-class-tran.html) `fix/medium/under_review` — sched/proxy: Handle retained donors on scheduling class transitions
+- [sched-20261218-004](/lkm/2026/12/18/sched-20261218-004-a-few-proxy-deadline-offline-migration-fixes.html) `fix/medium/rfc` — A few proxy/deadline offline-migration fixes
 - [sched-20261217-013](/lkm/2026/12/17/sched-20261217-013-sched-ext-fix-proxy-donor-blocking-on-class-switches.html) `fix/medium/under_review` — sched_ext: Fix proxy donor blocking on class switches
 - [sched-20261217-021](/lkm/2026/12/17/sched-20261217-021-0aabd2a8cd-warning-at-kernel-sched-core-c-ttwu-do-wakeup.html) `bug/medium/rfc` — 0aabd2a8cd: WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup
 - [sched-20261216-004](/lkm/2026/12/16/sched-20261216-004-sched-core-don-t-lower-rq-next-class-in-proxy-reset-donor.html) `fix/medium/merged_tip` — sched/core: Don't lower rq->next_class in proxy_reset_donor()

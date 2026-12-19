@@ -2,9 +2,11 @@
 layout: default
 tag: "preempt"
 title: "标签: preempt"
-article_count: 121
+article_count: 123
 ---
 
+- [sched-20261218-012](/lkm/2026/12/18/sched-20261218-012-kcov-keep-timer-and-scheduler-noise-out-of-task-coverage.html) `fix/low/under_review` — kcov: Keep timer and scheduler noise out of task coverage
+- [sched-20261218-024](/lkm/2026/12/18/sched-20261218-024-sched-move-stack-canary-to-the-start-of-the-randomizable-reg.html) `fix/low/under_review` — sched: move stack_canary to the start of the randomizable region
 - [sched-20261217-012](/lkm/2026/12/17/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks
 - [sched-20261214-004](/lkm/2026/12/14/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.html) `bug/high/under_review` — sched/rt: Do not account migrate-disabled tasks as pushable
 - [sched-20261214-011](/lkm/2026/12/14/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity

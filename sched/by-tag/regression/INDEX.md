@@ -1,7 +1,8 @@
 # tag: regression
 
-共 103 篇
+共 104 篇
 
+- [sched-20261218-019](../../2026/12/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-027](../../2026/12/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-025](../../2026/12/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-016](../../2026/12/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。

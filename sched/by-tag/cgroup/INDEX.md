@@ -1,7 +1,11 @@
 # tag: cgroup
 
-共 257 篇
+共 261 篇
 
+- [sched-20261218-025](../../2026/12/sched-20261218-025-sched-psi-add-a-tracepoint-to-psi-avgs-work.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-019](../../2026/12/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-007](../../2026/12/sched-20261218-007-sched-fair-clear-h-load-next-when-unregistering-a-cgroup.md) `bug/high/merged_tip` — Meta 在生产环境持续命中 `update_cfs_rq_h_load()` 的 NULL 解引用（arm64 KVM 宿主、Neoverse V2，6.18 与 7.3 都出现、7.3 更频繁）：cgroup 注销后其 `cfs_rq->h_load_next` 仍指向已释放的 sched_entity，唤醒路径拿着 `p->pi_lock` 走 `task_h_load()` 时踩空。修复（
+- [sched-20261218-002](../../2026/12/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-016](../../2026/12/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-010](../../2026/12/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。

@@ -1,7 +1,10 @@
 # tag: topology
 
-共 240 篇
+共 243 篇
 
+- [sched-20261218-022](../../2026/12/sched-20261218-022-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-021](../../2026/12/sched-20261218-021-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-011](../../2026/12/sched-20261218-011-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-024](../../2026/12/sched-20261217-024-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-015](../../2026/12/sched-20261217-015-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261216-018](../../2026/12/sched-20261216-018-sched-restore-preferred-cpus-when-hotplug-removes-the-last-o.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。

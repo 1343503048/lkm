@@ -1,7 +1,9 @@
 # tag: eevdf
 
-共 146 篇
+共 148 篇
 
+- [sched-20261218-013](../../2026/12/sched-20261218-013-sched-eevdf-add-min-slice-check-when-selecting-cpu.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-006](../../2026/12/sched-20261218-006-rwsem-priority-boost-for-holders-blocking-high-priority-wa.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-019](../../2026/12/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-017](../../2026/12/sched-20261217-017-sched-eevdf-add-min-slice-check-when-selecting-cpu.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-010](../../2026/12/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.md) `feature/under_review` — 本文为增量更新，完整脉络见下。

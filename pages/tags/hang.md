@@ -2,9 +2,10 @@
 layout: default
 tag: "hang"
 title: "标签: hang"
-article_count: 35
+article_count: 36
 ---
 
+- [sched-20261218-015](/lkm/2026/12/18/sched-20261218-015-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.html) `bug/high/under_review` — tools/sched_ext: scx_flatcg: Fix a sync wakeup stall and a cgv_node stash error
 - [sched-20261217-005](/lkm/2026/12/17/sched-20261217-005-tools-sched-ext-scx-simple-scx-sdt-clear-scx-wake-sync-in-se.html) `bug/high/under_review` — tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
 - [sched-20261217-006](/lkm/2026/12/17/sched-20261217-006-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.html) `bug/high/under_review` — tools/sched_ext: scx_flatcg: Fix a sync wakeup stall and a cgv_node stash error
 - [sched-20261217-012](/lkm/2026/12/17/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.html) `fix/high/under_review` — sched, livepatch: Fix transition stall for CPU-bound tasks

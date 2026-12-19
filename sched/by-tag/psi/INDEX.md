@@ -1,7 +1,9 @@
 # tag: psi
 
-共 47 篇
+共 49 篇
 
+- [sched-20261218-025](../../2026/12/sched-20261218-025-sched-psi-add-a-tracepoint-to-psi-avgs-work.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-023](../../2026/12/sched-20261218-023-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261216-014](../../2026/12/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
 - [sched-20261216-009](../../2026/12/sched-20261216-009-sched-psi-inline-psi-group-change.md) `feature/stalled` — Chris Down 的 3 补丁系列 patch 3/3 尝试把 `psi_group_change()` 内联，以降低唤醒/切换热路径的函数调用开销。Johannes Weiner 质疑原测试不能代表真实场景（未覆盖 L1i eviction 等效应）；Chris 补测在每个任务交接前执行 256K 其他代码冲刷 L1i 后仍看到收益（1621 ns→1550 ns/handoff；无额外代码
 - [sched-20261215-014](../../2026/12/sched-20261215-014-sched-psi-honor-landlock-capability-restrictions.md) `fix/medium/under_review` — Forest Huang 发单补丁修复 `psi_trigger_create()` 绕过 capability mediation 的问题：当前代码直接读 opener 凭据的 effective capability 位图检查 `CAP_SYS_RESOURCE`（`cap_raised(file->f_cred->cap_effective, CAP_SYS_RESOURCE)`），于是被 

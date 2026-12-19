@@ -2,9 +2,15 @@
 layout: default
 tag: "sched_ext"
 title: "标签: sched_ext"
-article_count: 462
+article_count: 468
 ---
 
+- [sched-20261218-003](/lkm/2026/12/18/sched-20261218-003-sched-proxy-handle-retained-donors-on-scheduling-class-tran.html) `fix/medium/under_review` — sched/proxy: Handle retained donors on scheduling class transitions
+- [sched-20261218-015](/lkm/2026/12/18/sched-20261218-015-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.html) `bug/high/under_review` — tools/sched_ext: scx_flatcg: Fix a sync wakeup stall and a cgv_node stash error
+- [sched-20261218-017](/lkm/2026/12/18/sched-20261218-017-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html) `fix/low/merged_stable` — sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
+- [sched-20261218-018](/lkm/2026/12/18/sched-20261218-018-sched-core-renumber-wf-migrated-and-wf-rq-selected-consecutive.html) `feature/none/under_review` — sched/core: Renumber WF_MIGRATED and WF_RQ_SELECTED consecutively
+- [sched-20261218-019](/lkm/2026/12/18/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261218-020](/lkm/2026/12/18/sched-20261218-020-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html) `feature/none/under_review` — sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
 - [sched-20261217-005](/lkm/2026/12/17/sched-20261217-005-tools-sched-ext-scx-simple-scx-sdt-clear-scx-wake-sync-in-se.html) `bug/high/under_review` — tools/sched_ext: scx_simple, scx_sdt: Clear SCX_WAKE_SYNC in select_cpu
 - [sched-20261217-006](/lkm/2026/12/17/sched-20261217-006-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.html) `bug/high/under_review` — tools/sched_ext: scx_flatcg: Fix a sync wakeup stall and a cgv_node stash error
 - [sched-20261217-009](/lkm/2026/12/17/sched-20261217-009-sched-ext-keep-the-pm-bypass-balanced-across-root-replacemen.html) `fix/medium/under_review` — sched_ext: Keep the PM bypass balanced across root replacement

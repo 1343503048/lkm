@@ -2,9 +2,10 @@
 layout: default
 tag: "numa_balancing"
 title: "标签: numa_balancing"
-article_count: 115
+article_count: 116
 ---
 
+- [sched-20261218-005](/lkm/2026/12/18/sched-20261218-005-sched-numa-stop-vma-scan-filters-from-gating-promotion.html) `fix/high/under_review` — sched/numa: stop VMA scan filters from gating promotion
 - [sched-20261217-011](/lkm/2026/12/17/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.html) `bug/high/under_review` — [BUG] sched/numa: GPF in task_numa_group after disabling memory tiering
 - [sched-20261217-025](/lkm/2026/12/17/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.html) `fix/medium/under_review` — sched/cache: Use the RSS as the footprint floor until the second NUMA sweep
 - [sched-20261216-016](/lkm/2026/12/16/sched-20261216-016-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes

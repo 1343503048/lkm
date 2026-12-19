@@ -2,9 +2,11 @@
 layout: default
 tag: "eevdf"
 title: "标签: eevdf"
-article_count: 146
+article_count: 148
 ---
 
+- [sched-20261218-006](/lkm/2026/12/18/sched-20261218-006-rwsem-priority-boost-for-holders-blocking-high-priority-wa.html) `feature/none/rfc` — rwsem: priority boost for holders blocking high-priority waiters
+- [sched-20261218-013](/lkm/2026/12/18/sched-20261218-013-sched-eevdf-add-min-slice-check-when-selecting-cpu.html) `feature/none/under_review` — sched/eevdf: Add min slice check when selecting CPU
 - [sched-20261217-010](/lkm/2026/12/17/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
 - [sched-20261217-017](/lkm/2026/12/17/sched-20261217-017-sched-eevdf-add-min-slice-check-when-selecting-cpu.html) `feature/none/under_review` — sched/eevdf: Add min slice check when selecting CPU
 - [sched-20261217-019](/lkm/2026/12/17/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.html) `feature/none/under_review` — sched/fair: Rework feec() to use cost instead of spare capacity

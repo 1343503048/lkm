@@ -2,9 +2,10 @@
 layout: default
 tag: "core_sched"
 title: "标签: core_sched"
-article_count: 99
+article_count: 100
 ---
 
+- [sched-20261218-017](/lkm/2026/12/18/sched-20261218-017-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html) `fix/low/merged_stable` — sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling
 - [sched-20261217-027](/lkm/2026/12/17/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.html) `fix/medium/under_review` — sched/fair: Stop core-scheduled siblings trading rescheduling IPIs
 - [sched-20261216-014](/lkm/2026/12/16/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()
 - [sched-20261215-005](/lkm/2026/12/15/sched-20261215-005-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.html) `fix/medium/rfc` — sched/proxy: Add deactivated (sleeping) owner handling to find_proxy_task()

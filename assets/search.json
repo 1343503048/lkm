@@ -34139,6 +34139,442 @@
     "tldr": "本文为增量更新，完整脉络见下。  - sched-20261124-006：Kuba Piecuch 的 2 补丁系列（RESEND v2）修 `SCX_ENQ_CPU_SELECTED` 经 wakelist 投递的唤醒丢失的问题：`sched_ttwu_pending()` 只跨 wakelist 保留 `WF_MIGRATED`，丢掉了 `WF_RQ_SELECTED`，导致设置了 `SCX_OPS_ALLOW_QUEUED_WAKEUP` 的 BPF 调度器在 `ops.enqueue()` 中被错误告知 `ops.select_cpu()` 未运行，同时 `SCX_EV_SELECT"
   },
   {
+    "title": "sched: RT throttling cleanup and a bit of documentation",
+    "id": "sched-20261218-001",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "under_review",
+    "severity": "none",
+    "tags": [
+      "rt",
+      "rt_bandwidth",
+      "dl_server"
+    ],
+    "authors": [
+      "Sebastian Andrzej Siewior"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-001-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261111-001：Sebastian Andrzej Siewior（PREEMPT_RT 维护者）发 v2 七补丁系列，梳理 RT throttling 历史包袱：把 CONFIG_RT_GROUP_SCHED 标记为 broken、把 SCHED_DEADLINE 准入控制从 `sched_rt_{period,runtime}_us` 解耦并迁到 sysfs、把 rcutorture 从 procfs 接口迁移走、新增 per-CPU fair_server sysfs 接口并更新文档；Paul E. McKenney 回复「Ni"
+  },
+  {
+    "title": "sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)",
+    "id": "sched-20261218-002",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "critical",
+    "tags": [
+      "deadline",
+      "dl_server",
+      "cgroup",
+      "rt_bandwidth"
+    ],
+    "authors": [
+      "Mathieu Desnoyers",
+      "Juri Lelli",
+      "Keisuke Nishimura"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261105-001：Mathieu Desnoyers 的 v2（21 补丁）在 Juri Lelli 此前 4 个 sched/urgent 修复之上再修 17 个 SCHED_DEADLINE 带宽记账 bug（其中 3 个可直接打死内核），带自测与 sched_debug；Ingo 要求「严格只含 -stable 可回退修复的子集」。 - sched-20261118-001：v7 扩到 40 补丁，Juri 密集评审并首次提出把「地基修复子集」拆出先行合入。 - sched-20261119-001 至 sched-2026120"
+  },
+  {
+    "title": "sched/proxy: Handle retained donors on scheduling class transitions",
+    "id": "sched-20261218-003",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "sched_ext",
+      "proxy_execution",
+      "deadline"
+    ],
+    "authors": [
+      "Andrea Righi"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-003-sched-proxy-handle-retained-donors-on-scheduling-class-tran.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261122-007：Peng Huang 补 sched_ext 代理 donor 清理的遗漏——`rt_mutex_setprio()` 在 PI deboost 把受阻 RT/DL donor 交回 `ext_sched_class` 时漏掉阻断（`Fixes: be8be8acb268`）；历史上 Peter 曾 NAK 在 `rt_mutex_setprio()` 撒钩子。 - sched-20261217-013：Peng Huang 的 v2 0/3 系列修同类问题；**Andrea Righi 回复指出与自己基于 `swit"
+  },
+  {
+    "title": "A few proxy/deadline offline-migration fixes",
+    "id": "sched-20261218-004",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "rfc",
+    "severity": "medium",
+    "tags": [
+      "deadline",
+      "proxy_execution"
+    ],
+    "authors": [
+      "John Stultz"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-004-a-few-proxy-deadline-offline-migration-fixes.html",
+    "tldr": "John Stultz（Google/Android）发 RFC 0/4，修 CPU offline 路径上 proxy/deadline 迁移的四个边界 bug：`push_cpu_stop()` 不检查任务是否仍在队列（可复活 TASK_DEAD 任务触发 `do_task_dead()` BUG）、`dl_task_offline_migration()` 在锁间隙后不复验任务状态（rbtree 损坏）、migration-disabled DL 任务被迁离其 CPU（nr_pinned 损坏 + hotplug 卡死）、运行中或捐赠中的 DL 任务被错误 offline 迁移（两 CP"
+  },
+  {
+    "title": "sched/numa: stop VMA scan filters from gating promotion",
+    "id": "sched-20261218-005",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "high",
+    "tags": [
+      "numa_balancing"
+    ],
+    "authors": [
+      "Gregory Price"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-005-sched-numa-stop-vma-scan-filters-from-gating-promotion.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261110-002：Gregory Price（Meta）发 v5 七补丁系列，修 NUMA balancing 的 fault-injection（PROT_NONE 喷涂）侧被「为 socket 放置设计的过滤器」误伤、导致内存 tier 升级（promotion）被完全卡死的问题：AMD Zen5（768GB DRAM + 256GB CXL）实测 DRAM 带宽 150-200→250+ GB/s、CXL 带宽 40-45→5-10 GB/s、请求延迟从 >5ms 降到 800us-2ms。 - sched-20261210-00"
+  },
+  {
+    "title": "rwsem: priority boost for holders blocking high-priority waiters",
+    "id": "sched-20261218-006",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "rfc",
+    "severity": "none",
+    "tags": [
+      "cfs",
+      "eevdf"
+    ],
+    "authors": [
+      "Peng Huang"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-006-rwsem-priority-boost-for-holders-blocking-high-priority-wa.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261120-013：Peng Huang（Google）发 RFC 3 补丁系列：跟踪每任务持有的 rw_semaphore 与每把 rwsem 的最高优先级 waiter，对「持锁且被高优先级 waiter 竞争」的 fair 任务临时提升 priority 与 EEVDF weight，缓解 rwsem 优先级反转；纯 RFC、无维护者表态。 - sched-20261201-011：系列扩为 **RFC v2（6 补丁）**：boost 限定 fair 类（`p->rwsem_boost.prio` 喂 `set_load_weig"
+  },
+  {
+    "title": "sched/fair: Clear ->h_load_next when unregistering a cgroup",
+    "id": "sched-20261218-007",
+    "date": "2026-12-18",
+    "type": "bug",
+    "status": "merged_tip",
+    "severity": "high",
+    "tags": [
+      "cfs",
+      "cgroup",
+      "crash"
+    ],
+    "authors": [],
+    "url": "/lkm/2026/12/18/sched-20261218-007-sched-fair-clear-h-load-next-when-unregistering-a-cgroup.html",
+    "tldr": "Meta 在生产环境持续命中 `update_cfs_rq_h_load()` 的 NULL 解引用（arm64 KVM 宿主、Neoverse V2，6.18 与 7.3 都出现、7.3 更频繁）：cgroup 注销后其 `cfs_rq->h_load_next` 仍指向已释放的 sched_entity，唤醒路径拿着 `p->pi_lock` 走 `task_h_load()` 时踩空。修复（`unregister_fair_sched_group()` 时清 `->h_load_next`）已在 `tip:sched/urgent`（Peter Zijlstra 的合并邮件），但此前的 "
+  },
+  {
+    "title": "sched/cpufreq: fix schedutil's boost frequency handling",
+    "id": "sched-20261218-008",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "cpufreq"
+    ],
+    "authors": [
+      "Ananthu C V"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-008-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20260929-004 至 sched-20261011-005：v3 迭代（drop `max_table_freq`、新增表最大频率 helper、`Fixes:` 改 `db80ad776cd2`）；Oleg Keri 给 v2 `Tested-by`（因实现变更未沿用）；Zhongqiu Han 提出 changelog/顺序/`has_boost` 建议。 - sched-20261202-011：Felipe Infante de Castro 在 Surface Laptop 7（X1E-80-100）实测确认 bug：boos"
+  },
+  {
+    "title": "sched/deadline: Do not register offline runqueues in cpupri/cpudl",
+    "id": "sched-20261218-009",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "deadline",
+      "rt",
+      "affinity"
+    ],
+    "authors": [
+      "Keisuke Nishimura"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-009-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261207-019：Keisuke Nishimura 发单补丁修 SCHED_DEADLINE 在 CPU 离线 rq 上错误更新 cpupri/cpudl（`inc_dl_deadline()`/`dec_dl_deadline()` 不查 `rq->online` 覆盖 `CPUPRI_INVALID`；rq 换 root domain后 stale 值留存，任务被放到已离线 CPU）。 - sched-20261217-028：Juri Lelli 详细 review 并给条件 `Reviewed-by`——要求 changelo"
+  },
+  {
+    "title": "sched/deadline: Use active CPUs of root domain for DL affinity checks",
+    "id": "sched-20261218-010",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "deadline",
+      "affinity",
+      "rt"
+    ],
+    "authors": [
+      "Keisuke Nishimura"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-010-sched-deadline-use-active-cpus-of-root-domain-for-dl-affinit.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261207-018：Keisuke Nishimura 发单补丁修 SCHED_DEADLINE affinity 检查：isolated CPU 下线移入 `def_root_domain` 后其 `span` 仍含离线 CPU，partition 内任务 affinity 不可能覆盖它，导致在 `def_root_domain` 上无法创建 DL 任务。 - sched-20261217-026：Juri Lelli 肯定方向但指出 `rd->online` 的两个问题（离线 CPU 上睡眠的 DL 任务使 `def_root_dom"
+  },
+  {
+    "title": "sched/cache: Fixes for Cache-Aware Scheduling scan and footprint",
+    "id": "sched-20261218-011",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "cfs",
+      "topology"
+    ],
+    "authors": [
+      "Chen Yu",
+      "Tim Chen",
+      "Hang Zhengyang",
+      "Jemmy Wong"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-011-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261109-016 至 sched-20261211-001：cache-aware scheduling 的 scan/footprint 修复线收敛——Jemmy Wong 的 exec 记账修复、Chen Yu 的 RSS/footprint 门控（v4 17/22）、Hang Zhengyang 的 `task_cache_work()` 冻结 bug 修复、Tim Chen 的即时记账；11 月结论：RSS bound + within-sweep 累积后 NAS MG D +58%→+0.3%、MG C +28%→-0.2%。"
+  },
+  {
+    "title": "kcov: Keep timer and scheduler noise out of task coverage",
+    "id": "sched-20261218-012",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "low",
+    "tags": [
+      "sched_clock",
+      "preempt"
+    ],
+    "authors": [
+      "Karl Mehltretter"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-012-kcov-keep-timer-and-scheduler-noise-out-of-task-coverage.html",
+    "tldr": "Karl Mehltretter 的 v5 0/6 系列消除 KCOV 任务覆盖里的定时器与调度器噪音：`kernel/sched/` 本身不插桩，但它调用的 `sched_clock()`、CPU capacity helpers、deferred hrtimer rearm 等被插桩代码在任务上下文执行并记进当时恰好位于内核的任务——相同 syscall 报告不同覆盖，syzkaller 花大量执行复查伪覆盖（Pi 400 +PREEMPT_RT 上 triage 从 26-34% 降到 10%），`KCOV_SELFTEST` 在基线上 5/5 启动失败。方案：新增可嵌套 `KCOV_P"
+  },
+  {
+    "title": "sched/eevdf: Add min slice check when selecting CPU",
+    "id": "sched-20261218-013",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "under_review",
+    "severity": "none",
+    "tags": [
+      "eevdf",
+      "cfs"
+    ],
+    "authors": [
+      "Vincent Guittot"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-013-sched-eevdf-add-min-slice-check-when-selecting-cpu.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20260921-001 至 sched-20261125-016：Vincent Guittot 的「Improving latency of short slice tasks」系列 v1（8 补丁）→ v3/v4（20 补丁），min slice 选 CPU 并入 `select_idle_capacity()`/`select_idle_cpu()`，逐步吸收正 lag 衰减、per-CPU min_slice 缓存、fair push 与 feec() OPP cost 改造；Tim Chen/Kayra Cizmeci/Chen Y"
+  },
+  {
+    "title": "sched/fair: Use one EM table per performance domain in EAS",
+    "id": "sched-20261218-014",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "under_review",
+    "severity": "none",
+    "tags": [
+      "cfs",
+      "cpufreq"
+    ],
+    "authors": [
+      "Lukasz Luba",
+      "Vincent Guittot"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-014-sched-fair-use-one-em-table-per-performance-domain-in-eas.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261217-018：Lukasz Luba（EM 维护者）在 patch 1/2 线程表示要等 Rafael Wysocki 对 patch 2/2 的 ACK，这样整个系列可经 `tip/sched/core` 合入、与 Vincent 的 v4 EEVDF 工作并行推进；当日缓存内补丁本体未获取到，合入可能性保守为 unknown。 - sched-20261218-014（今天）：**Dietmar Eggemann（Arm，EAS 维护者）在 1/2 线程连发两条技术 review**：① 指出 EM 在 `base_energy"
+  },
+  {
+    "title": "tools/sched_ext: scx_flatcg: Fix a sync wakeup stall and a cgv_node stash error",
+    "id": "sched-20261218-015",
+    "date": "2026-12-18",
+    "type": "bug",
+    "status": "under_review",
+    "severity": "high",
+    "tags": [
+      "sched_ext",
+      "hang"
+    ],
+    "authors": [
+      "Mahdi Alizadeh"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-015-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261217-006：Mahdi Alizadeh 的 2 补丁系列修 `scx_flatcg` 的两个问题：① `SCX_WAKE_SYNC` 唤醒停顿（唤醒任务插入运行中 waker 的 CPU local DSQ，`ops.dispatch()` 不再被调、pin 在该 CPU 的任务无限等待）；② `cgv_node_stash` 在 cgroup exit 时未释放 kptr，`fcg_cgroup_init()` 复用该 map 元素时触发 `scx_bpf_error`（空 cgroup 创建/删除循环第 6 次稳定复现）。 "
+  },
+  {
+    "title": "sched: Fix the sysrq-n resets and the rt/dl wait statistics",
+    "id": "sched-20261218-016",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "deadline",
+      "rt",
+      "sched_debug"
+    ],
+    "authors": [
+      "Mathieu Desnoyers"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-016-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261210-011：Mathieu Desnoyers 发 v1 七补丁系列，修 sysrq-n（`normalize_rt_tasks()`）与 RT/DL schedstats 的两类统计错误：sysrq-n 仍把用户任务的 `exec_start` 与 schedstats 起始时间清零（自 `3e51f33fcc7f` 起 rq clock 不再清零，运行中任务被按「开机以来时间」计费）；开启 schedstats 时 `/proc/<pid>/sched` 可把 RT/DL 等待显示为近似 uptime、漏掉 deadline "
+  },
+  {
+    "title": "sched_ext: Skip put_prev_task_scx() ENQ_LAST warning under core scheduling",
+    "id": "sched-20261218-017",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "merged_stable",
+    "severity": "low",
+    "tags": [
+      "sched_ext",
+      "core_sched"
+    ],
+    "authors": [
+      "Kuba Piecuch"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-017-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261214-012：Kuba Piecuch 发 6.18.y 稳定分支补丁（stable-only）：core scheduling 下 `put_prev_task_scx()` 的 `ENQ_LAST` 警告由 `sched_cpu_cookie_match(rq, p)` 把关，但 `@p` 与 core 都为 cookie 0 时也能被 forced idle——误报 WARN_ON_ONCE。 - sched-20261215-019：Sasha Levin 审核后**未接受、要求 v2**：`d954004205c1` 首次"
+  },
+  {
+    "title": "sched/core: Renumber WF_MIGRATED and WF_RQ_SELECTED consecutively",
+    "id": "sched-20261218-018",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "under_review",
+    "severity": "none",
+    "tags": [
+      "sched_ext"
+    ],
+    "authors": [
+      "Kuba Piecuch"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-018-sched-core-renumber-wf-migrated-and-wf-rq-selected-consecutive.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261124-006：Kuba Piecuch 的 2 补丁系列修 `SCX_ENQ_CPU_SELECTED` 经 wakelist 投递丢失：`task_struct` 新增 `sched_rq_selected` 位跨 wakelist 传递 `WF_RQ_SELECTED`（Tejun Acked-by、Andrea Reviewed-by）。 - sched-20261201-004：v3 发出，Tejun 再次请求经 sched_ext 收取。 - sched-20261217-029：Kuba 给出多编译器代码生成测试——`W"
+  },
+  {
+    "title": "sched_ext, sched/fair: Flush removed fair load on scx_switched_all",
+    "id": "sched-20261218-019",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "sched_ext",
+      "cfs",
+      "cgroup",
+      "regression"
+    ],
+    "authors": [
+      "Peng Huang"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261122-004 至 sched-20261202-007：Peng Huang 修 sched_ext 全量接管下 PELT 冻结问题（陈旧 `rq->cfs.avg.util_sum` 冻结 `rq_clock_pelt()` 连带 RT/DL）——从 pelt.h workaround 演进为在 `scx_enable()` 的 per-CPU 循环里调用 `__sched_balance_update_blocked_averages()` 一次性 flush 空 cfs_rq 的 removed 条目并传播到 `rq->cfs"
+  },
+  {
+    "title": "sched_ext: Add p->scx.bpf_priv for O(1) task context lookup",
+    "id": "sched-20261218-020",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "under_review",
+    "severity": "none",
+    "tags": [
+      "sched_ext"
+    ],
+    "authors": [
+      "Changwoo Min"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-020-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261201-010 至 sched-20261206-002：Changwoo Min 的系列为 sched_ext 增加 `p->scx.bpf_priv`（opaque u64，通常是 task context 的 arena 指针），替代每次回调中的 `bpf_task_storage_get()`；v1→v3 按 Andrea Righi 与 Tejun Heo 的意见迭代（改名 bpf_priv、值生命周期限定在 init_task 到 exit_task、所有权检查、sub-scheduler handoff selftest"
+  },
+  {
+    "title": "sched/cache: Avoid cache-aware scheduling for memory-heavy processes",
+    "id": "sched-20261218-021",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "cfs",
+      "topology"
+    ],
+    "authors": [
+      "Chen Yu",
+      "Tim Chen"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-021-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261118-018：Chen Yu（Intel）在 cache-aware scheduling v4（22 补丁）系列中提出 patch 17/22：对 RSS 超过 LLC 容量的 memory-heavy 进程暂停 cache-aware 聚合（RSS/footprint 门控 + 迟滞）；Red Hat 复测确认修复 VM 用例 20% 打包收益回归，代价约 16s 启动延迟。 - sched-20261211：Jirka Hladky 汇总 11 月结论（NAS MG D +58%→+0.3%、MG C +28%→-0.2%）；"
+  },
+  {
+    "title": "cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo",
+    "id": "sched-20261218-022",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "under_review",
+    "severity": "none",
+    "tags": [
+      "topology"
+    ],
+    "authors": [
+      "Shrikanth Hegde"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-022-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261119-010 至 sched-20261127-019：Shrikanth Hegde（IBM）的系列让 PowerPC 填充 generic cacheinfo，从而让 cache-aware scheduling 在 POWER 上拿到真实 LLC 大小（v1 删过期注释 → v2 加完整 teardown/rebuild 支持 LPM/DLPAR）。 - sched-20261211-010：v3 后作者审视 LPM/DLPAR 锁设计、Sashiko 提醒 split L2/L3 cache 的启动风险；请 Thorsten"
+  },
+  {
+    "title": "sched/psi: Check CAP_SYS_RESOURCE in the initial user namespace",
+    "id": "sched-20261218-023",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "medium",
+    "tags": [
+      "psi"
+    ],
+    "authors": [
+      "Hungyu Lin"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-023-sched-psi-check-cap-sys-resource-in-the-initial-user-namespa.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261106-013：Hungyu Lin 修 PSI trigger 权限检查回归（`cap_raised()` 替换 `capable()` 丢失 userns 检查与 LSM hook）。 - sched-20261110-013：获 LSM 维护者 Mickaël Salaün 与报告者 Sieun Yang 的 `Reviewed-by`/`Tested-by`。 - sched-20261120-010：v2 发出——无代码改动，收集 `Reported-by`/`Tested-by`/`Reviewed-by` tag；`Fi"
+  },
+  {
+    "title": "sched: move stack_canary to the start of the randomizable region",
+    "id": "sched-20261218-024",
+    "date": "2026-12-18",
+    "type": "fix",
+    "status": "under_review",
+    "severity": "low",
+    "tags": [
+      "riscv",
+      "preempt"
+    ],
+    "authors": [
+      "Valentin Schneider",
+      "Ruidong Tian"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-024-sched-move-stack-canary-to-the-start-of-the-randomizable-reg.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261106-014：RISC-V 的 `task_struct` 增长使 per-task stack canary 偏移超界、构建失败（把 `stack_canary` 挪到「可随机化区域」起始处的方案）；历经 Ruidong Tian（5 月 v1）与 Charles Mirabile（8 月 v2）未入主线。 - sched-20261107-010：Peter Zijlstra 否掉「挪到可随机化区起始」，给出 per-arch canary 偏移的结构化方案。 - sched-20261109-014：Valentin Schn"
+  },
+  {
+    "title": "sched/psi: add a tracepoint to psi_avgs_work()",
+    "id": "sched-20261218-025",
+    "date": "2026-12-18",
+    "type": "feature",
+    "status": "under_review",
+    "severity": "none",
+    "tags": [
+      "psi",
+      "cgroup"
+    ],
+    "authors": [
+      "Roman Gushchin",
+      "Ben Gardon"
+    ],
+    "url": "/lkm/2026/12/18/sched-20261218-025-sched-psi-add-a-tracepoint-to-psi-avgs-work.html",
+    "tldr": "本文为增量更新，完整脉络见下。  - sched-20261203-012：Ben Gardon 的 bpf-next v4 系列中两枚 PSI 补丁（06/17、07/17）：`psi_avgs_work()` 加 bare tracepoint（`DECLARE_TRACE(psi_avgs_work_tp)`）+ `psi_group` 加 `cgroup_id` 字段；v3→v4 把 tracepoint 从 `TRACE_EVENT()` 改为 bare `DECLARE_TRACE()` 避免导出仅指针的 tracefs 事件 ABI。当日无 review。 - sched-202"
+  },
+  {
     "title": "LPC 2020 议题总览（调度 / 内存 / 性能 / Android / 体系结构）",
     "id": "lpc-2020-index",
     "date": "2026-09-22",

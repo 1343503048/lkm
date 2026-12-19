@@ -2,9 +2,10 @@
 layout: default
 tag: "sched_debug"
 title: "标签: sched_debug"
-article_count: 95
+article_count: 96
 ---
 
+- [sched-20261218-016](/lkm/2026/12/18/sched-20261218-016-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.html) `fix/medium/under_review` — sched: Fix the sysrq-n resets and the rt/dl wait statistics
 - [sched-20261217-004](/lkm/2026/12/17/sched-20261217-004-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.html) `fix/none/under_review` — sched: Replace nr_pinned offset hack with a dedicated per-CPU counter
 - [sched-20261217-007](/lkm/2026/12/17/sched-20261217-007-sched-add-support-for-long-task-name.html) `feature/none/under_review` — sched: Add support for long task name
 - [sched-20261216-022](/lkm/2026/12/16/sched-20261216-022-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.html) `fix/none/under_review` — sched: Replace nr_pinned offset hack with a dedicated per-CPU counter

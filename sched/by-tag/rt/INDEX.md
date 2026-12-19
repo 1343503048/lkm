@@ -1,7 +1,11 @@
 # tag: rt
 
-共 113 篇
+共 117 篇
 
+- [sched-20261218-016](../../2026/12/sched-20261218-016-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-010](../../2026/12/sched-20261218-010-sched-deadline-use-active-cpus-of-root-domain-for-dl-affinit.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-009](../../2026/12/sched-20261218-009-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-001](../../2026/12/sched-20261218-001-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-028](../../2026/12/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-026](../../2026/12/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-021](../../2026/12/sched-20261217-021-0aabd2a8cd-warning-at-kernel-sched-core-c-ttwu-do-wakeup.md) `bug/medium/rfc` — 本文为增量更新，完整脉络见下。

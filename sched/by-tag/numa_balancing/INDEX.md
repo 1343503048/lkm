@@ -1,7 +1,8 @@
 # tag: numa_balancing
 
-共 115 篇
+共 116 篇
 
+- [sched-20261218-005](../../2026/12/sched-20261218-005-sched-numa-stop-vma-scan-filters-from-gating-promotion.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-025](../../2026/12/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-011](../../2026/12/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.md) `bug/high/under_review` — samera liu 报告一个 x86-64 KVM host 上 `task_numa_group()` 的 general protection fault：在基于 Linux 6.6 的 vendor 内核（下行含 DAMOS migration 实现）上，把 `kernel.numa_balancing` 从 3 改为 1（关闭 memory tiering）时，两个仍生效的 DAMOS 
 - [sched-20261216-023](../../2026/12/sched-20261216-023-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。

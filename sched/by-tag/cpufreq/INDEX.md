@@ -1,7 +1,9 @@
 # tag: cpufreq
 
-共 134 篇
+共 136 篇
 
+- [sched-20261218-014](../../2026/12/sched-20261218-014-sched-fair-use-one-em-table-per-performance-domain-in-eas.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-008](../../2026/12/sched-20261218-008-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-023](../../2026/12/sched-20261217-023-sched-cpufreq-improve-update-hw-load-avg-comments.md) `fix/merged_tip` — Ingo Molnar 提交并被 tip-bot2 合入 `tip/sched/core` 的纯注释改进：修正 `kernel/sched/pelt.c` 中 `update_hw_load_avg()` 上方注释的拼写、语法、大小写、空格与措辞，删除注释与函数定义之间多余空行；同时把描述精确化为「util_avg is not supported and is meaningless」及「del
 - [sched-20261217-022](../../2026/12/sched-20261217-022-sched-cpufreq-fix-typos-grammar-and-a-stale-function-name-in.md) `fix/merged_tip` — Ingo Molnar 提交并被 tip-bot2 合入 `tip/sched/core` 的文档/帮助文本修正：修正 `init/Kconfig` 中 `CONFIG_SCHED_HW_PRESSURE` 帮助文本的语法，并把过时的 `arch_scale_thermal_pressure()` 函数名更新为 `arch_scale_hw_pressure()`（该函数在 `d4dbc99171
 - [sched-20261217-019](../../2026/12/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.md) `feature/under_review` — 本文为增量更新，完整脉络见下。

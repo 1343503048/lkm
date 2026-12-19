@@ -2,9 +2,16 @@
 layout: default
 tag: "cfs"
 title: "标签: cfs"
-article_count: 489
+article_count: 496
 ---
 
+- [sched-20261218-006](/lkm/2026/12/18/sched-20261218-006-rwsem-priority-boost-for-holders-blocking-high-priority-wa.html) `feature/none/rfc` — rwsem: priority boost for holders blocking high-priority waiters
+- [sched-20261218-007](/lkm/2026/12/18/sched-20261218-007-sched-fair-clear-h-load-next-when-unregistering-a-cgroup.html) `bug/high/merged_tip` — sched/fair: Clear ->h_load_next when unregistering a cgroup
+- [sched-20261218-011](/lkm/2026/12/18/sched-20261218-011-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261218-013](/lkm/2026/12/18/sched-20261218-013-sched-eevdf-add-min-slice-check-when-selecting-cpu.html) `feature/none/under_review` — sched/eevdf: Add min slice check when selecting CPU
+- [sched-20261218-014](/lkm/2026/12/18/sched-20261218-014-sched-fair-use-one-em-table-per-performance-domain-in-eas.html) `feature/none/under_review` — sched/fair: Use one EM table per performance domain in EAS
+- [sched-20261218-019](/lkm/2026/12/18/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261218-021](/lkm/2026/12/18/sched-20261218-021-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
 - [sched-20261217-001](/lkm/2026/12/17/sched-20261217-001-sched-fair-ignore-marginal-capacity-gaps-in-asym-idle-select.html) `fix/medium/under_review` — sched/fair: Ignore marginal capacity gaps in asym idle selection
 - [sched-20261217-002](/lkm/2026/12/17/sched-20261217-002-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/medium/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
 - [sched-20261217-010](/lkm/2026/12/17/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle

@@ -1,7 +1,8 @@
 # tag: sched_debug
 
-共 95 篇
+共 96 篇
 
+- [sched-20261218-016](../../2026/12/sched-20261218-016-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-007](../../2026/12/sched-20261217-007-sched-add-support-for-long-task-name.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-004](../../2026/12/sched-20261217-004-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.md) `fix/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261216-022](../../2026/12/sched-20261216-022-sched-replace-nr-pinned-offset-hack-with-a-dedicated-per-cpu.md) `fix/under_review` — 本文为增量更新，完整脉络见下。

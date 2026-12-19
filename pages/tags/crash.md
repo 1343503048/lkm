@@ -2,9 +2,10 @@
 layout: default
 tag: "crash"
 title: "标签: crash"
-article_count: 75
+article_count: 76
 ---
 
+- [sched-20261218-007](/lkm/2026/12/18/sched-20261218-007-sched-fair-clear-h-load-next-when-unregistering-a-cgroup.html) `bug/high/merged_tip` — sched/fair: Clear ->h_load_next when unregistering a cgroup
 - [sched-20261217-011](/lkm/2026/12/17/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.html) `bug/high/under_review` — [BUG] sched/numa: GPF in task_numa_group after disabling memory tiering
 - [sched-20261214-011](/lkm/2026/12/14/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.html) `fix/high/merged_tip` — sched/mmcid: fixes for execve, mode switches and affinity
 - [sched-20261211-012](/lkm/2026/12/11/sched-20261211-012-sched-rt-fix-lost-rt-group-entity-on-enqueue-restore.html) `fix/high/under_review` — sched/rt: Fix lost RT group entity on ENQUEUE_RESTORE

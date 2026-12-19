@@ -1,7 +1,8 @@
 # tag: core_sched
 
-共 99 篇
+共 100 篇
 
+- [sched-20261218-017](../../2026/12/sched-20261218-017-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.md) `fix/low/merged_stable` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-027](../../2026/12/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261216-014](../../2026/12/sched-20261216-014-sched-proxy-add-deactivated-sleeping-owner-handling-to-find.md) `fix/medium/rfc` — 本文为增量更新，完整脉络见下。
 - [sched-20261215-019](../../2026/12/sched-20261215-019-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.md) `fix/low/under_review` — 这是一个面向 **6.18.y stable** 的 sched_ext 回补补丁（`[PATCH 6.18.y]`）：在 core scheduling 下跳过 `put_prev_task_scx()` 的 `ENQ_LAST` 警告（6.18.y-only，提交说明称 mainline v7.2+ 已通过 `d954004205c1` 应用该改动、其余 hunk 依赖 `4c95380701

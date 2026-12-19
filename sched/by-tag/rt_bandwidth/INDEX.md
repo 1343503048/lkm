@@ -1,7 +1,9 @@
 # tag: rt_bandwidth
 
-共 34 篇
+共 36 篇
 
+- [sched-20261218-002](../../2026/12/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-001](../../2026/12/sched-20261218-001-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-020](../../2026/12/sched-20261217-020-sched-move-dl-s-admission-control-to-sysfs.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-003](../../2026/12/sched-20261217-003-docs-sched-update-deadline-and-rt-group-with-new-default-ban.md) `fix/superseded` — Matteo Martelli 的文档补丁把 `Documentation/scheduler/sched-deadline.rst` 与 `sched-rt-group.rst` 更新到 commit `c2e390197ad1`（"sched/rt: Update default bandwidth for real-time tasks to ONE"）之后的新默认带宽语义，并补充 fair

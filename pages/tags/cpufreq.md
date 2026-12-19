@@ -2,9 +2,11 @@
 layout: default
 tag: "cpufreq"
 title: "标签: cpufreq"
-article_count: 134
+article_count: 136
 ---
 
+- [sched-20261218-008](/lkm/2026/12/18/sched-20261218-008-sched-cpufreq-fix-schedutil-s-boost-frequency-handling.html) `fix/medium/under_review` — sched/cpufreq: fix schedutil's boost frequency handling
+- [sched-20261218-014](/lkm/2026/12/18/sched-20261218-014-sched-fair-use-one-em-table-per-performance-domain-in-eas.html) `feature/none/under_review` — sched/fair: Use one EM table per performance domain in EAS
 - [sched-20261217-018](/lkm/2026/12/17/sched-20261217-018-sched-fair-use-one-em-table-per-performance-domain-in-eas.html) `feature/none/under_review` — sched/fair: Use one EM table per performance domain in EAS
 - [sched-20261217-019](/lkm/2026/12/17/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.html) `feature/none/under_review` — sched/fair: Rework feec() to use cost instead of spare capacity
 - [sched-20261217-022](/lkm/2026/12/17/sched-20261217-022-sched-cpufreq-fix-typos-grammar-and-a-stale-function-name-in.html) `fix/none/merged_tip` — sched/cpufreq: Fix typos, grammar and a stale function name in the CONFIG_SCHED_HW_PRESSURE help text

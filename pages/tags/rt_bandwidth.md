@@ -2,9 +2,11 @@
 layout: default
 tag: "rt_bandwidth"
 title: "标签: rt_bandwidth"
-article_count: 34
+article_count: 36
 ---
 
+- [sched-20261218-001](/lkm/2026/12/18/sched-20261218-001-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261218-002](/lkm/2026/12/18/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.html) `fix/critical/under_review` — sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)
 - [sched-20261217-003](/lkm/2026/12/17/sched-20261217-003-docs-sched-update-deadline-and-rt-group-with-new-default-ban.html) `fix/none/superseded` — docs: sched: Update deadline and rt-group with new default bandwidth
 - [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261217-020](/lkm/2026/12/17/sched-20261217-020-sched-move-dl-s-admission-control-to-sysfs.html) `feature/medium/under_review` — sched: Move DL's admission control to sysfs

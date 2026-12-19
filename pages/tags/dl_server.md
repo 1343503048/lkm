@@ -2,9 +2,11 @@
 layout: default
 tag: "dl_server"
 title: "标签: dl_server"
-article_count: 68
+article_count: 70
 ---
 
+- [sched-20261218-001](/lkm/2026/12/18/sched-20261218-001-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261218-002](/lkm/2026/12/18/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.html) `fix/critical/under_review` — sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)
 - [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261216-002](/lkm/2026/12/16/sched-20261216-002-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261216-003](/lkm/2026/12/16/sched-20261216-003-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.html) `fix/medium/under_review` — sched/deadline: Update the tick dependency when a dl_server is (de)queued

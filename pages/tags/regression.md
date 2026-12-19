@@ -2,9 +2,10 @@
 layout: default
 tag: "regression"
 title: "标签: regression"
-article_count: 103
+article_count: 104
 ---
 
+- [sched-20261218-019](/lkm/2026/12/18/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
 - [sched-20261217-002](/lkm/2026/12/17/sched-20261217-002-sched-fair-use-the-idle-hint-to-bypass-sis-util-on-smt-asym.html) `fix/medium/under_review` — sched/fair: Use the idle hint to bypass SIS_UTIL on !SMT asym systems
 - [sched-20261217-009](/lkm/2026/12/17/sched-20261217-009-sched-ext-keep-the-pm-bypass-balanced-across-root-replacemen.html) `fix/medium/under_review` — sched_ext: Keep the PM bypass balanced across root replacement
 - [sched-20261217-016](/lkm/2026/12/17/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all

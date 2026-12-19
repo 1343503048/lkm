@@ -1,7 +1,9 @@
 # tag: affinity
 
-共 137 篇
+共 139 篇
 
+- [sched-20261218-010](../../2026/12/sched-20261218-010-sched-deadline-use-active-cpus-of-root-domain-for-dl-affinit.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-009](../../2026/12/sched-20261218-009-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-028](../../2026/12/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-026](../../2026/12/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。

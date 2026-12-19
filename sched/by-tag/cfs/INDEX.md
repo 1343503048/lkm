@@ -1,7 +1,14 @@
 # tag: cfs
 
-共 489 篇
+共 496 篇
 
+- [sched-20261218-021](../../2026/12/sched-20261218-021-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-019](../../2026/12/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-014](../../2026/12/sched-20261218-014-sched-fair-use-one-em-table-per-performance-domain-in-eas.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-013](../../2026/12/sched-20261218-013-sched-eevdf-add-min-slice-check-when-selecting-cpu.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-011](../../2026/12/sched-20261218-011-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-007](../../2026/12/sched-20261218-007-sched-fair-clear-h-load-next-when-unregistering-a-cgroup.md) `bug/high/merged_tip` — Meta 在生产环境持续命中 `update_cfs_rq_h_load()` 的 NULL 解引用（arm64 KVM 宿主、Neoverse V2，6.18 与 7.3 都出现、7.3 更频繁）：cgroup 注销后其 `cfs_rq->h_load_next` 仍指向已释放的 sched_entity，唤醒路径拿着 `p->pi_lock` 走 `task_h_load()` 时踩空。修复（
+- [sched-20261218-006](../../2026/12/sched-20261218-006-rwsem-priority-boost-for-holders-blocking-high-priority-wa.md) `feature/rfc` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-027](../../2026/12/sched-20261217-027-sched-fair-stop-core-scheduled-siblings-trading-rescheduling.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-025](../../2026/12/sched-20261217-025-sched-cache-use-the-rss-as-the-footprint-floor-until-the-sec.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-019](../../2026/12/sched-20261217-019-sched-fair-rework-feec-to-use-cost-instead-of-spare-capacity.md) `feature/under_review` — 本文为增量更新，完整脉络见下。

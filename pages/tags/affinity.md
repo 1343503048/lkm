@@ -2,9 +2,11 @@
 layout: default
 tag: "affinity"
 title: "标签: affinity"
-article_count: 137
+article_count: 139
 ---
 
+- [sched-20261218-009](/lkm/2026/12/18/sched-20261218-009-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl
+- [sched-20261218-010](/lkm/2026/12/18/sched-20261218-010-sched-deadline-use-active-cpus-of-root-domain-for-dl-affinit.html) `fix/medium/under_review` — sched/deadline: Use active CPUs of root domain for DL affinity checks
 - [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261217-026](/lkm/2026/12/17/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.html) `fix/medium/under_review` — sched/deadline: Use rd->online for DL affinity checks
 - [sched-20261217-028](/lkm/2026/12/17/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl

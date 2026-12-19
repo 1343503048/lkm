@@ -2,9 +2,10 @@
 layout: default
 tag: "sched_clock"
 title: "标签: sched_clock"
-article_count: 18
+article_count: 19
 ---
 
+- [sched-20261218-012](/lkm/2026/12/18/sched-20261218-012-kcov-keep-timer-and-scheduler-noise-out-of-task-coverage.html) `fix/low/under_review` — kcov: Keep timer and scheduler noise out of task coverage
 - [sched-20261209-006](/lkm/2026/12/09/sched-20261209-006-x86-kvmclock-preserve-the-scheduler-clock-across-hibernation.html) `fix/medium/under_review` — x86/kvmclock: Preserve the scheduler clock across hibernation
 - [sched-20261208-014](/lkm/2026/12/08/sched-20261208-014-sched-clock-potential-timestamp-inconsistency-during-sched-c.html) `bug/medium/under_review` — sched_clock: Potential timestamp inconsistency during sched_clock_poll() after resume
 - [sched-20261118-021](/lkm/2026/11/18/sched-20261118-021-softirq-treat-an-interrupted-idle-task-as-idle-in-tick.html) `fix/low/merged_tip` — softirq: Treat an interrupted idle task as idle in tick_irq_exit()

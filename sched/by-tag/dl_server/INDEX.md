@@ -1,7 +1,9 @@
 # tag: dl_server
 
-共 68 篇
+共 70 篇
 
+- [sched-20261218-002](../../2026/12/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-001](../../2026/12/sched-20261218-001-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-008](../../2026/12/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261216-021](../../2026/12/sched-20261216-021-sched-rt-throttling-cleanup-and-a-bit-of-documentation.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261216-003](../../2026/12/sched-20261216-003-sched-deadline-update-the-tick-dependency-when-a-dl-server-i.md) `fix/medium/under_review` — Michal Blaszczyk 发单补丁修复 dl_server 排入/移出 runqueue 时不更新 tick dependency 的回归：commit 52d15521eb75 为修 CPU hotplug stall 让 dl_server 不再计入 `rq->nr_running`（`inc_dl_tasks()`/`dec_dl_tasks()` 对 server 跳过 `add_

@@ -1,7 +1,13 @@
 # tag: sched_ext
 
-共 462 篇
+共 468 篇
 
+- [sched-20261218-020](../../2026/12/sched-20261218-020-sched-ext-add-p-scx-bpf-priv-for-o-1-task-context-lookup.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-019](../../2026/12/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-018](../../2026/12/sched-20261218-018-sched-core-renumber-wf-migrated-and-wf-rq-selected-consecutive.md) `feature/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-017](../../2026/12/sched-20261218-017-sched-ext-skip-put-prev-task-scx-enq-last-warning-under-core.md) `fix/low/merged_stable` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-015](../../2026/12/sched-20261218-015-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-003](../../2026/12/sched-20261218-003-sched-proxy-handle-retained-donors-on-scheduling-class-tran.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-029](../../2026/12/sched-20261217-029-sched-core-preserve-wf-rq-selected-across-queued-wakeups.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-016](../../2026/12/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-014](../../2026/12/sched-20261217-014-kernel-sched-ext-ext-c-7890-scx-enable-warn-inconsistent-ind.md) `bug/low/rfc` — kernel test robot（smatch）报告一条代码风格/静态检查警告：`kernel/sched/ext/ext.c:7890` 的 `scx_enable()` 存在 `warn: inconsistent indenting`。该行是 `#ifdef CONFIG_EXT_SUB_SCHED` 条件编译下 `if/else` 的 `else` 分支 `kthread_init_wo

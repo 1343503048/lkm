@@ -1,7 +1,13 @@
 # tag: deadline
 
-共 150 篇
+共 156 篇
 
+- [sched-20261218-016](../../2026/12/sched-20261218-016-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-010](../../2026/12/sched-20261218-010-sched-deadline-use-active-cpus-of-root-domain-for-dl-affinit.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-009](../../2026/12/sched-20261218-009-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-004](../../2026/12/sched-20261218-004-a-few-proxy-deadline-offline-migration-fixes.md) `fix/medium/rfc` — John Stultz（Google/Android）发 RFC 0/4，修 CPU offline 路径上 proxy/deadline 迁移的四个边界 bug：`push_cpu_stop()` 不检查任务是否仍在队列（可复活 TASK_DEAD 任务触发 `do_task_dead()` BUG）、`dl_task_offline_migration()` 在锁间隙后不复验任务状态（rbtr
+- [sched-20261218-003](../../2026/12/sched-20261218-003-sched-proxy-handle-retained-donors-on-scheduling-class-tran.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-002](../../2026/12/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.md) `fix/critical/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-028](../../2026/12/sched-20261217-028-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-026](../../2026/12/sched-20261217-026-sched-deadline-use-rd-online-for-dl-affinity-checks.md) `fix/medium/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-020](../../2026/12/sched-20261217-020-sched-move-dl-s-admission-control-to-sysfs.md) `feature/medium/under_review` — 本文为增量更新，完整脉络见下。

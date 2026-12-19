@@ -1,7 +1,9 @@
 # tag: preempt
 
-共 121 篇
+共 123 篇
 
+- [sched-20261218-024](../../2026/12/sched-20261218-024-sched-move-stack-canary-to-the-start-of-the-randomizable-reg.md) `fix/low/under_review` — 本文为增量更新，完整脉络见下。
+- [sched-20261218-012](../../2026/12/sched-20261218-012-kcov-keep-timer-and-scheduler-noise-out-of-task-coverage.md) `fix/low/under_review` — Karl Mehltretter 的 v5 0/6 系列消除 KCOV 任务覆盖里的定时器与调度器噪音：`kernel/sched/` 本身不插桩，但它调用的 `sched_clock()`、CPU capacity helpers、deferred hrtimer rearm 等被插桩代码在任务上下文执行并记进当时恰好位于内核的任务——相同 syscall 报告不同覆盖，syzkaller 花大
 - [sched-20261217-012](../../2026/12/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261214-011](../../2026/12/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
 - [sched-20261214-004](../../2026/12/sched-20261214-004-sched-rt-do-not-account-migrate-disabled-tasks-as-pushable.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。

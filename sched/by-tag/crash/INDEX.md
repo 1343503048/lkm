@@ -1,7 +1,8 @@
 # tag: crash
 
-共 75 篇
+共 76 篇
 
+- [sched-20261218-007](../../2026/12/sched-20261218-007-sched-fair-clear-h-load-next-when-unregistering-a-cgroup.md) `bug/high/merged_tip` — Meta 在生产环境持续命中 `update_cfs_rq_h_load()` 的 NULL 解引用（arm64 KVM 宿主、Neoverse V2，6.18 与 7.3 都出现、7.3 更频繁）：cgroup 注销后其 `cfs_rq->h_load_next` 仍指向已释放的 sched_entity，唤醒路径拿着 `p->pi_lock` 走 `task_h_load()` 时踩空。修复（
 - [sched-20261217-011](../../2026/12/sched-20261217-011-bug-sched-numa-gpf-in-task-numa-group-after-disabling-memory.md) `bug/high/under_review` — samera liu 报告一个 x86-64 KVM host 上 `task_numa_group()` 的 general protection fault：在基于 Linux 6.6 的 vendor 内核（下行含 DAMOS migration 实现）上，把 `kernel.numa_balancing` 从 3 改为 1（关闭 memory tiering）时，两个仍生效的 DAMOS 
 - [sched-20261214-011](../../2026/12/sched-20261214-011-sched-mmcid-fixes-for-execve-mode-switches-and-affinity.md) `fix/high/merged_tip` — 本文为增量更新，完整脉络见下。
 - [sched-20261211-012](../../2026/12/sched-20261211-012-sched-rt-fix-lost-rt-group-entity-on-enqueue-restore.md) `fix/high/under_review` — Karl Mehltretter 发单补丁修复 `CONFIG_RT_GROUP_SCHED` 下一个导致 `pick_next_rt_entity()` 命中 `BUG_ON` 的缺陷：当 PI-boosted 任务在 throttled 的 RT group 中被 requeue 且没有 `DEQUEUE_MOVE` 时，dequeue 会把 `rt_nr_boosted` 降为 0 并把 t

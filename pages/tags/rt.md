@@ -2,9 +2,13 @@
 layout: default
 tag: "rt"
 title: "标签: rt"
-article_count: 113
+article_count: 117
 ---
 
+- [sched-20261218-001](/lkm/2026/12/18/sched-20261218-001-sched-rt-throttling-cleanup-and-a-bit-of-documentation.html) `feature/none/under_review` — sched: RT throttling cleanup and a bit of documentation
+- [sched-20261218-009](/lkm/2026/12/18/sched-20261218-009-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl
+- [sched-20261218-010](/lkm/2026/12/18/sched-20261218-010-sched-deadline-use-active-cpus-of-root-domain-for-dl-affinit.html) `fix/medium/under_review` — sched/deadline: Use active CPUs of root domain for DL affinity checks
+- [sched-20261218-016](/lkm/2026/12/18/sched-20261218-016-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.html) `fix/medium/under_review` — sched: Fix the sysrq-n resets and the rt/dl wait statistics
 - [sched-20261217-003](/lkm/2026/12/17/sched-20261217-003-docs-sched-update-deadline-and-rt-group-with-new-default-ban.html) `fix/none/superseded` — docs: sched: Update deadline and rt-group with new default bandwidth
 - [sched-20261217-020](/lkm/2026/12/17/sched-20261217-020-sched-move-dl-s-admission-control-to-sysfs.html) `feature/medium/under_review` — sched: Move DL's admission control to sysfs
 - [sched-20261217-021](/lkm/2026/12/17/sched-20261217-021-0aabd2a8cd-warning-at-kernel-sched-core-c-ttwu-do-wakeup.html) `bug/medium/rfc` — 0aabd2a8cd: WARNING:at_kernel/sched/core.c:#ttwu_do_wakeup

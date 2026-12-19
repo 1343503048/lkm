@@ -2,9 +2,12 @@
 layout: default
 tag: "topology"
 title: "标签: topology"
-article_count: 240
+article_count: 243
 ---
 
+- [sched-20261218-011](/lkm/2026/12/18/sched-20261218-011-sched-cache-fixes-for-cache-aware-scheduling-scan-and-footpr.html) `fix/medium/under_review` — sched/cache: Fixes for Cache-Aware Scheduling scan and footprint
+- [sched-20261218-021](/lkm/2026/12/18/sched-20261218-021-sched-cache-avoid-cache-aware-scheduling-for-memory-heavy-pr.html) `fix/medium/under_review` — sched/cache: Avoid cache-aware scheduling for memory-heavy processes
+- [sched-20261218-022](/lkm/2026/12/18/sched-20261218-022-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/none/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
 - [sched-20261217-015](/lkm/2026/12/17/sched-20261217-015-cacheinfo-powerpc-sched-move-powerpc-to-generic-cacheinfo.html) `feature/none/under_review` — cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
 - [sched-20261217-024](/lkm/2026/12/17/sched-20261217-024-sched-topology-fix-sd-share-id-of-cpus-without-a-cluster-dom.html) `fix/low/under_review` — sched/topology: Fix sd_share_id of CPUs without a cluster domain
 - [sched-20261216-011](/lkm/2026/12/16/sched-20261216-011-x86-sched-mm-speed-up-cpu-hotplug-on-large-systems.html) `feature/none/under_review` — x86, sched, mm: Speed up CPU hotplug on large systems

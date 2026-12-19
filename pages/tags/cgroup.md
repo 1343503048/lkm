@@ -2,9 +2,13 @@
 layout: default
 tag: "cgroup"
 title: "标签: cgroup"
-article_count: 257
+article_count: 261
 ---
 
+- [sched-20261218-002](/lkm/2026/12/18/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.html) `fix/critical/under_review` — sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)
+- [sched-20261218-007](/lkm/2026/12/18/sched-20261218-007-sched-fair-clear-h-load-next-when-unregistering-a-cgroup.html) `bug/high/merged_tip` — sched/fair: Clear ->h_load_next when unregistering a cgroup
+- [sched-20261218-019](/lkm/2026/12/18/sched-20261218-019-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all
+- [sched-20261218-025](/lkm/2026/12/18/sched-20261218-025-sched-psi-add-a-tracepoint-to-psi-avgs-work.html) `feature/none/under_review` — sched/psi: add a tracepoint to psi_avgs_work()
 - [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261217-010](/lkm/2026/12/17/sched-20261217-010-sched-eevdf-reset-lag-at-wakeup-when-prev-cpu-has-been-idle.html) `feature/none/under_review` — sched/eevdf: Reset lag at wakeup when prev CPU has been idle
 - [sched-20261217-016](/lkm/2026/12/17/sched-20261217-016-sched-ext-sched-fair-flush-removed-fair-load-on-scx-switched.html) `fix/medium/under_review` — sched_ext, sched/fair: Flush removed fair load on scx_switched_all

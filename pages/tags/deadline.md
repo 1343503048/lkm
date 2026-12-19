@@ -2,9 +2,15 @@
 layout: default
 tag: "deadline"
 title: "标签: deadline"
-article_count: 150
+article_count: 156
 ---
 
+- [sched-20261218-002](/lkm/2026/12/18/sched-20261218-002-sched-deadline-second-bandwidth-accounting-fixes-and-sel.html) `fix/critical/under_review` — sched/deadline: second bandwidth accounting fixes and selftests (Xmas edition)
+- [sched-20261218-003](/lkm/2026/12/18/sched-20261218-003-sched-proxy-handle-retained-donors-on-scheduling-class-tran.html) `fix/medium/under_review` — sched/proxy: Handle retained donors on scheduling class transitions
+- [sched-20261218-004](/lkm/2026/12/18/sched-20261218-004-a-few-proxy-deadline-offline-migration-fixes.html) `fix/medium/rfc` — A few proxy/deadline offline-migration fixes
+- [sched-20261218-009](/lkm/2026/12/18/sched-20261218-009-sched-deadline-do-not-register-offline-runqueues-in-cpupri-c.html) `fix/medium/under_review` — sched/deadline: Do not register offline runqueues in cpupri/cpudl
+- [sched-20261218-010](/lkm/2026/12/18/sched-20261218-010-sched-deadline-use-active-cpus-of-root-domain-for-dl-affinit.html) `fix/medium/under_review` — sched/deadline: Use active CPUs of root domain for DL affinity checks
+- [sched-20261218-016](/lkm/2026/12/18/sched-20261218-016-sched-fix-the-sysrq-n-resets-and-the-rt-dl-wait-statistics.html) `fix/medium/under_review` — sched: Fix the sysrq-n resets and the rt/dl wait statistics
 - [sched-20261217-003](/lkm/2026/12/17/sched-20261217-003-docs-sched-update-deadline-and-rt-group-with-new-default-ban.html) `fix/none/superseded` — docs: sched: Update deadline and rt-group with new default bandwidth
 - [sched-20261217-008](/lkm/2026/12/17/sched-20261217-008-sched-deadline-bandwidth-accounting-fixes-and-selftests.html) `fix/critical/under_review` — sched/deadline: bandwidth accounting fixes and selftests
 - [sched-20261217-013](/lkm/2026/12/17/sched-20261217-013-sched-ext-fix-proxy-donor-blocking-on-class-switches.html) `fix/medium/under_review` — sched_ext: Fix proxy donor blocking on class switches

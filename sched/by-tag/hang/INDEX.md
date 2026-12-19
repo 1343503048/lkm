@@ -1,7 +1,8 @@
 # tag: hang
 
-共 35 篇
+共 36 篇
 
+- [sched-20261218-015](../../2026/12/sched-20261218-015-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.md) `bug/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-012](../../2026/12/sched-20261217-012-sched-livepatch-fix-transition-stall-for-cpu-bound-tasks.md) `fix/high/under_review` — 本文为增量更新，完整脉络见下。
 - [sched-20261217-006](../../2026/12/sched-20261217-006-tools-sched-ext-scx-flatcg-fix-a-sync-wakeup-stall-and-a-cgv.md) `bug/high/under_review` — Mahdi Alizadeh 的 2 补丁系列修 `scx_flatcg` 的两个问题：① 与 `scx_simple`/`scx_sdt` 同源的 `SCX_WAKE_SYNC` 唤醒停顿——唤醒任务被插入仍在运行 waker 的 CPU local DSQ，使 `ops.dispatch()` 不再被调用、FALLBACK_DSQ/DSQ 中的任务（尤其 pin 在该 CPU 的任务）无限等待
 - [sched-20261217-005](../../2026/12/sched-20261217-005-tools-sched-ext-scx-simple-scx-sdt-clear-scx-wake-sync-in-se.md) `bug/high/under_review` — Mahdi Alizadeh 修 sched_ext 示例调度器 `scx_simple` 与 `scx_sdt` 的一个唤醒停顿（runnable task stall）：`SCX_WAKE_SYNC` 唤醒时 `scx_bpf_select_cpu_dfl()` 会返回仍在运行 waker 的 CPU 且置 `is_idle`，wakee 被放进该 CPU 的 local DSQ；两个互相唤醒
